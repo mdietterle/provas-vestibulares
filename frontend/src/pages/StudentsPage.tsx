@@ -523,8 +523,8 @@ export default function StudentsPage() {
         {filtered.length > 0 && (
           <div className="px-6 py-3 border-t border-[#EEF2F7] dark:border-[#464554] flex items-center justify-between bg-[#F4F6F9] dark:bg-slate-800">
             <p className="text-xs text-[#64748B]">
-              Mostrando <span className="font-semibold text-[#1E293B]">{filtered.length}</span> de{' '}
-              <span className="font-semibold text-[#1E293B]">{students.length}</span> alunos
+              Mostrando <span className="font-semibold text-[#1E293B]">{filtered.length ?? 0}</span> de{' '}
+              <span className="font-semibold text-[#1E293B]">{students.length ?? 0}</span> alunos
             </p>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
