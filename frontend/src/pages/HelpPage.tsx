@@ -113,7 +113,7 @@ export default function HelpPage() {
 
         <p className="text-center text-sm text-[#64748B] mt-16">
           Não encontrou o que precisava?{' '}
-          <Link to="/contact" className="text-slate-500 dark:text-slate-400 font-semibold hover:underline">Fale com a gente</Link>.
+          <Link to="/contact" className="text-slate-500 dark:text-slate-400 font-semibold hover:underline">Fale com a gente.</Link>
         </p>
 
         <div className="mt-12">
