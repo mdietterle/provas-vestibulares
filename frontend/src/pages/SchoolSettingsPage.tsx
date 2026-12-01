@@ -190,8 +190,7 @@ export default function SchoolSettingsPage() {
 
           <div className="space-y-3 flex-1">
             <p className="text-sm text-gray-500 leading-relaxed">
-              PNG, JPEG ou WebP — máximo <strong>2 MB</strong>.<br />
-              Recomendado: fundo transparente, 200 × 200 px.
+              PNG, JPEG ou WebP — máximo <span className="font-semibold text-[#1E293B] dark:text-[#F8FAFC]">2 MB</span>. Recomendado: fundo transparente, 200 × 200 px.
             </p>
             <div className="flex gap-2">
               <button
