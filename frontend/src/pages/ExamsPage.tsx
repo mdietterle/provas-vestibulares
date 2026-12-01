@@ -297,10 +297,10 @@ export default function ExamsPage() {
           criteria: redacaoForm.criteria || undefined,
         })
         if (publishNow) await examPublishApi.publish(r.data.id)
-        const failedClasses = await applyToExtraClasses(r.data.id, redacaoExtraClassIds)
-        reportCreationResult('Avaliação de redação', 1 + redacaoExtraClassIds.length - failedClasses.length, failedClasses.length)
         setShowModal(false)
         load()
+        const failedClasses = await applyToExtraClasses(r.data.id, redacaoExtraClassIds)
+        reportCreationResult('Avaliação de redação', 1 + redacaoExtraClassIds.length - failedClasses.length, failedClasses.length)
       } catch (err: any) {
         toast.error(err.response?.data?.detail || 'Erro ao criar avaliação')
       } finally {
@@ -311,10 +311,10 @@ export default function ExamsPage() {
     try {
       const r = await examsApi.create(form)
       if (publishNow) await examPublishApi.publish(r.data.id)
-      const failedClasses = await applyToExtraClasses(r.data.id, extraClassIds)
-      reportCreationResult(publishNow ? 'Prova' : 'Rascunho de prova', 1 + extraClassIds.length - failedClasses.length, failedClasses.length)
       setShowModal(false)
       load()
+      const failedClasses = await applyToExtraClasses(r.data.id, extraClassIds)
+      reportCreationResult(publishNow ? 'Prova' : 'Rascunho de prova', 1 + extraClassIds.length - failedClasses.length, failedClasses.length)
     } catch (err: any) {
       toast.error(err.response?.data?.detail || 'Erro ao criar prova')
     } finally {
