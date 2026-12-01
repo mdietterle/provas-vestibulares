@@ -100,6 +100,7 @@ function AppRoutes() {
           <Route path="subjects" element={<SubjectsPage />} />
           <Route path="classes" element={<ClassesPage />} />
           <Route path="questions" element={<QuestionsPage />} />
+          <Route path="question-banks" element={<Navigate to="/questions" replace />} />
           <Route path="exams" element={<ExamsPage />} />
           <Route path="exams/:id" element={<ExamDetailPage />} />
           <Route path="school" element={<SchoolSettingsPage />} />
