@@ -128,7 +128,7 @@ function PlanCard({
 
   return (
     <div
-      className={`relative flex flex-col rounded-2xl border p-6 shadow-prova-card ${highlight ? 'shadow-lg' : ''} ${highlight ? 'border-prova-primary dark:border-prova-primary bg-prova-surface dark:bg-prova-surface' : 'border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface'}`}
+      className={`relative flex flex-col rounded-2xl border p-6 shadow-prova-card ${highlight ? 'shadow-prova-card' : ''} ${highlight ? 'border-prova-primary dark:border-prova-primary bg-prova-surface dark:bg-prova-surface' : 'border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface'}`}
     >
       {/* Highlight bar */}
       {highlight && (
@@ -480,13 +480,13 @@ export default function PlansPage() {
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link
               to="/contato"
-              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-900 hover:bg-prova-surface-muted transition-all border prova-line"
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-900 hover:bg-prova-surface-muted transition-all border border-prova-line"
             >
               Falar com a gente
             </Link>
             <Link
               to="/orcamento"
-              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface/20 text-white hover:bg-prova-surface/30 transition-all border prova-line/30"
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface/20 text-white hover:bg-prova-surface/30 transition-all border border-prova-line/30"
             >
               Agendar demonstração
             </Link>

@@ -42,7 +42,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface text-ink-700 dark:text-ink-500 font-sans">
+    <div className="min-h-screen bg-prova-bg dark:bg-prova-bg text-prova-ink-700 dark:text-prova-ink-500 font-sans">
       <Seo
         title="Entrar | Prova Online"
         description="Acesse sua conta de professor ou administrador no Prova Online."
@@ -53,13 +53,13 @@ export default function LoginPage() {
       {/* Alerta persistente de sessão expirada dentro do card */}
       {expired && (
         <div className="max-w-2xl mx-auto px-6 mb-6">
-          <div className="card-sm rounded-xl border border-amber-soft p-4 flex items-start gap-3" style={{ backgroundColor: '#FEF3C7' }}>
-            <svg className="w-5 h-5 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <div className="card-sm rounded-xl border border-prova-warning p-4 flex items-start gap-3 bg-prova-warning-soft">
+            <svg className="w-5 h-5 shrink-0 text-prova-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div>
-              <p className="text-sm font-semibold text-[#92400e]">Sua sessão expirou por segurança.</p>
-              <p className="text-xs text-[#92400e]">
+              <p className="text-sm font-semibold text-prova-amber-600">Sua sessão expirou por segurança.</p>
+              <p className="text-xs text-prova-amber-600">
                 Entre novamente para continuar{retorno ? ` — voltaremos para ${retorno}` : ''}.
               </p>
             </div>
@@ -72,14 +72,14 @@ export default function LoginPage() {
         <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:max-w-4xl mx-auto min-h-[500px]">
           {/* Coluna esquerda: formulário */}
           <div className="lg:col-span-1">
-            <div className="card rounded-2xl p-8 shadow-lg">
+            <div className="card rounded-2xl p-8 shadow-prova-card">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="font-display font-bold text-2xl text-ink-900 dark:text-ink-900">
+                <h2 className="font-display font-bold text-2xl text-prova-ink-900 dark:text-prova-ink-900">
                   Entrar na Prova Online
                 </h2>
                 <Link
                   to="/criar-conta"
-                  className="text-sm font-medium text-primary hover:text-primary-hover underline underline-offset-4"
+                  className="text-sm font-medium text-prova-primary hover:text-prova-primary-hover underline underline-offset-4"
                 >
                   Criar conta grátis
                 </Link>
@@ -91,8 +91,8 @@ export default function LoginPage() {
                   onClick={() => setProfile('inst')}
                   className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all border-2 ${
                     !isAluno
-                      ? 'border-primary bg-primary-soft text-primary'
-                      : 'border-line bg-transparent text-ink-700 dark:text-ink-400 hover:border-primary-hover'
+                      ? 'border-prova-primary bg-prova-primary-soft text-prova-primary'
+                      : 'border-prova-line dark:border-prova-line bg-transparent text-prova-ink-700 dark:text-prova-ink-400 hover:border-prova-primary-hover'
                   }`}
                 >
                   Instituição / Professor
@@ -101,8 +101,8 @@ export default function LoginPage() {
                   onClick={() => setProfile('aluno')}
                   className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all border-2 ${
                     isAluno
-                      ? 'border-primary bg-primary-soft text-primary'
-                      : 'border-line bg-transparent text-ink-700 dark:text-ink-400 hover:border-primary-hover'
+                      ? 'border-prova-primary bg-prova-primary-soft text-prova-primary'
+                      : 'border-prova-line dark:border-prova-line bg-transparent text-prova-ink-700 dark:text-prova-ink-400 hover:border-prova-primary-hover'
                   }`}
                 >
                   Aluno
@@ -111,7 +111,7 @@ export default function LoginPage() {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-ink-500 uppercase tracking-wide mb-1">
+                  <label className="block text-xs font-semibold text-prova-ink-500 uppercase tracking-wide mb-1">
                     E-mail institucional
                   </label>
                   <Input
@@ -127,16 +127,16 @@ export default function LoginPage() {
                 </div>
                 <div className="relative">
                   <div className="flex justify-between mb-1">
-                    <label className="block text-xs font-semibold text-ink-500 uppercase tracking-wide">
+                    <label className="block text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">
                       Senha
                     </label>
-                    <Link to="/recuperar-senha" className="text-xs text-primary hover:text-primary-hover hover:underline">
+                    <Link to="/recuperar-senha" className="text-xs text-prova-primary hover:text-prova-primary-hover hover:underline">
                       Esqueci minha senha
                     </Link>
                   </div>
                   <input
                     type={showPassword ? 'text' : 'password'}
-                    className="w-full border border-line rounded-input px-3 py-3 text-sm bg-surface text-ink-900 dark:text-ink-900 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                    className="w-full border border-prova-line rounded-input px-3 py-3 text-sm bg-prova-surface dark:bg-prova-surface text-prova-ink-900 dark:text-prova-ink-900 placeholder-prova-ink-400 dark:placeholder-prova-ink-400 focus:outline-none focus:ring-2 focus:ring-prova-focus focus:border-transparent transition-all"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Sua senha"
@@ -147,7 +147,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPassword(s => !s)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 px-2 text-ink-400 hover:text-ink-900 dark:hover:text-ink-900 transition-colors shrink-0"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 px-2 text-prova-ink-400 hover:text-prova-ink-900 dark:hover:text-prova-ink-900 transition-colors shrink-0"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -158,9 +158,9 @@ export default function LoginPage() {
                     type="checkbox"
                     checked={remember}
                     onChange={e => setRemember(e.target.checked)}
-                    className="w-4 h-4 rounded border-line text-primary focus:ring-primary bg-surface dark:bg-surface accent-primary"
+                    className="w-4 h-4 rounded border-prova-line text-prova-primary focus:ring-prova-focus bg-prova-surface dark:bg-prova-surface accent-prova-focus"
                   />
-                  <label htmlFor="remember" className="text-sm text-ink-500 dark:text-ink-400 cursor-pointer select-none">
+                  <label htmlFor="remember" className="text-sm text-prova-ink-500 dark:text-prova-ink-400 cursor-pointer select-none">
                     Manter conectado neste dispositivo
                   </label>
                 </div>
@@ -175,14 +175,14 @@ export default function LoginPage() {
                 </Button>
               </form>
 
-              <p className="text-center text-xs text-ink-500 dark:text-ink-400 mt-6">
+              <p className="text-center text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-6">
                 Ainda não tem conta?{' '}
-                <Link to="/criar-conta" className="text-primary font-semibold hover:underline">
+                <Link to="/criar-conta" className="text-prova-primary font-semibold hover:underline">
                   Criar conta grátis
                 </Link>
               </p>
-              <p className="text-center text-xs text-ink-500 dark:text-ink-400 mt-2">
-                <Link to="/ajuda" className="text-ink-400 hover:underline">
+              <p className="text-center text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-2">
+                <Link to="/ajuda" className="text-prova-ink-400 hover:underline">
                   Precisa de ajuda para entrar?
                 </Link>
               </p>
@@ -192,29 +192,29 @@ export default function LoginPage() {
           {/* Coluna direita: boas-vindas (apenas desktop) */}
           <div className="hidden lg:block lg:col-span-1 flex flex-col justify-between p-8">
             <div>
-              <h2 className="font-display font-bold text-2xl text-ink-900 mb-4">
+              <h2 className="font-display font-bold text-2xl text-prova-ink-900 mb-4">
                 Avaliações corrigidas com IA, tempo de sobra para o professor
               </h2>
-              <ul className="space-y-3 text-ink-500 dark:text-ink-400 text-sm">
+              <ul className="space-y-3 text-prova-ink-500 dark:text-prova-ink-400 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-primary">✓</span> Corrija provas e redações em segundos
+                  <span className="text-prova-primary">✓</span> Corrija provas e redações em segundos
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary">✓</span> Simulados de vestibular alinhados ao ENEM
+                  <span className="text-prova-primary">✓</span> Simulados de vestibular alinhados ao ENEM
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary">✓</span> Banco de questões por disciplina e série
+                  <span className="text-prova-primary">✓</span> Banco de questões por disciplina e série
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary">✓</span> Dashboard de desempenho por turma
+                  <span className="text-prova-primary">✓</span> Dashboard de desempenho por turma
                 </li>
               </ul>
             </div>
-            <div className="mt-8 p-6 rounded-2xl border border-line bg-surface-muted">
-              <p className="text-xs font-semibold text-ink-700 dark:text-ink-400 mb-2">
+            <div className="mt-8 p-6 rounded-2xl border border-prova-line bg-prova-surface-muted">
+              <p className="text-xs font-semibold text-prova-ink-700 dark:text-prova-ink-400 mb-2">
                 Novo por aqui?
               </p>
-              <p className="text-sm text-ink-500 dark:text-ink-400">
+              <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">
                 Crie sua conta e comece a usar a Prova Online gratuitamente.
               </p>
             </div>
@@ -222,18 +222,18 @@ export default function LoginPage() {
         </div>
 
         {/* Mobile welcome card */}
-        <div className="lg:hidden mt-8 p-6 rounded-2xl border border-line bg-surface-muted">
-          <h2 className="font-display font-bold text-xl text-ink-900 mb-3">
+        <div className="lg:hidden mt-8 p-6 rounded-2xl border border-prova-line bg-prova-surface-muted">
+          <h2 className="font-display font-bold text-xl text-prova-ink-900 mb-3">
             Avaliações corrigidas com IA
           </h2>
-          <p className="text-sm text-ink-500 dark:text-ink-400 mb-4">
+          <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400 mb-4">
             Corrija provas e redações em segundos, monte simulados de vestibular
             e acompanhe o desempenho da turma em um só lugar.
           </p>
           <Link
             to="/criar-conta"
-            className="inline-block w-full py-3 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5 shadow-[0_2px_10px_rgba(0,35,111,0.25)]"
-            style={{ background: 'linear-gradient(135deg, #0B5FA5 0%, #094E88 100%)' }}
+            className="inline-block w-full py-3 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5 shadow-prova-card"
+            style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}
           >
             Criar conta grátis
           </Link>

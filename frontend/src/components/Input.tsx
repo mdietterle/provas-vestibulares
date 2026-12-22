@@ -13,10 +13,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && <label className="label">{label}</label>}
         <input
           ref={ref}
-          className={`${baseClasses} ${className} ${error ? 'border-red-500 focus:ring-red-500/40' : ''}`}
+          className={`${baseClasses} ${className} ${error ? 'border-prova-danger focus:ring-prova-danger' : ''}`}
           {...props}
         />
-        {error && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{error}</p>}
+        {error && <p className="text-xs text-prova-danger dark:text-prova-danger mt-1">{error}</p>}
       </div>
     )
   }

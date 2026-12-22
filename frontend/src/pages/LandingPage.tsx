@@ -9,7 +9,7 @@ const ADSENSE_SLOT_PUBLIC = (import.meta.env.VITE_ADSENSE_SLOT_PUBLIC as string 
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <div className="group rounded-2xl border prova-line p-6 bg-prova-surface dark:bg-prova-surface transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-lg">
+    <div className="group rounded-2xl border-prova-line p-6 bg-prova-surface dark:bg-prova-surface transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-prova-card">
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white shadow-prova-icon transition-transform duration-300 group-hover:scale-110"
         style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)' }}
@@ -24,7 +24,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode; titl
 
 function AudienceCard({ icon, audience, description, to, cta }: { icon: React.ReactNode; audience: string; description: string; to: string; cta: string }) {
   return (
-    <div className="group relative rounded-2xl border prova-line p-6 bg-prova-surface dark:bg-prova-surface flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-lg">
+    <div className="group relative rounded-2xl border-prova-line p-6 bg-prova-surface dark:bg-prova-surface flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-prova-card">
       <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full opacity-[0.06] transition-transform duration-500 group-hover:scale-125" style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }} />
       <div className="relative w-10 h-10 rounded-xl flex items-center justify-center bg-prova-primary-soft text-prova-primary dark:bg-prova-primary-soft dark:text-prova-primary">
         {icon}
@@ -45,7 +45,7 @@ function StepCard({ number, title, description }: { number: string; title: strin
   return (
     <div className="relative flex-1">
       <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-white text-base mb-4 shadow-lg"
+        className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-white text-base mb-4 shadow-prova-card"
         style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}
       >
         {number}
@@ -103,14 +103,14 @@ export default function LandingPage() {
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link
               to="/entrar?perfil=aluno"
-              className="px-6 py-3 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-xl"
+              className="px-6 py-3 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5 shadow-prova-card hover:shadow-xl"
               style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)' }}
             >
               Sou aluno, quero praticar
             </Link>
             <Link
               to="/orcamento"
-              className="px-6 py-3 rounded-xl text-sm font-bold border prova-line bg-prova-surface dark:bg-prova-surface text-prova-ink-700 dark:text-prova-ink-700 hover:bg-prova-surface dark:hover:bg-prova-surface hover:border-prova-primary dark:hover:border-prova-primary hover:-translate-y-0.5 transition-all"
+              className="px-6 py-3 rounded-xl text-sm font-bold border-prova-line bg-prova-surface dark:bg-prova-surface text-prova-ink-700 dark:text-prova-ink-700 hover:bg-prova-surface dark:hover:bg-prova-surface hover:border-prova-primary dark:hover:border-prova-primary hover:-translate-y-0.5 transition-all"
             >
               Sou professor ou escola
             </Link>
@@ -217,13 +217,13 @@ export default function LandingPage() {
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <Link
                 to="/precos"
-                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-700 hover:bg-prova-surface-muted hover:-translate-y-0.5 transition-all border prova-line"
+                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-700 hover:bg-prova-surface-muted hover:-translate-y-0.5 transition-all border-prova-line"
               >
                 Ver planos e preços
               </Link>
               <Link
                 to="/contato"
-                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface/20 text-white hover:bg-prova-surface/30 hover:-translate-y-0.5 transition-all border prova-line/30"
+                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface/20 text-white hover:bg-prova-surface/30 hover:-translate-y-0.5 transition-all border-prova-line/30"
               >
                 Falar com especialista
               </Link>
