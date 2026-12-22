@@ -34,7 +34,7 @@ type NavEntry = NavLeaf | NavGroup
 const nav: NavEntry[] = [
   {
     kind: 'item',
-    to: '/',
+    to: '/painel',
     label: 'Dashboard',
     roles: ['admin', 'professor', 'student'],
     icon: (
@@ -710,7 +710,7 @@ export default function Layout() {
     document.title = title
   }, [location.pathname])
 
-  const handleLogout = () => { logout(); navigate('/login') }
+  const handleLogout = () => { logout(); navigate('/entrar') }
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {

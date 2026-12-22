@@ -192,7 +192,7 @@ export default function StudentAuthPage() {
   }, [classCode, mode])
 
   // Já autenticado → vai direto para o dashboard do aluno
-  if (!authLoading && user) return <Navigate to="/" replace />
+  if (!authLoading && user) return <Navigate to="/painel" replace />
 
   const switchMode = (next: Mode) => {
     setMode(next)
@@ -452,7 +452,7 @@ export default function StudentAuthPage() {
 
         <p className="text-center text-xs text-[#64748B] dark:text-slate-300 mt-6">
           É professor ou administrador?{' '}
-          <Link to="/login" className="text-[#f59e0b] dark:text-slate-400 font-semibold hover:underline">Acesse por aqui</Link>
+          <Link to="/entrar" className="text-[#f59e0b] dark:text-slate-400 font-semibold hover:underline">Acesse por aqui</Link>
         </p>
         <p className="text-center text-xs text-[#64748B] dark:text-slate-300 mt-2">
           Precisa de ajuda?{' '}

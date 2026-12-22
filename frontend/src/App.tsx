@@ -5,8 +5,10 @@ import { ThemeProvider } from './contexts/ThemeContext'
 import Layout from './components/Layout'
 import FeedbackWidget from './components/FeedbackWidget'
 import { publicRoutes } from './publicRoutes'
+import EstilosPage from './pages/EstilosPage'
 
 // ── Lazy-loaded pages ────────────────────────────────────────────────────────
+const LandingPage = lazy(() => import('./pages/LandingPage'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const ProfessorsPage = lazy(() => import('./pages/ProfessorsPage'))
@@ -56,6 +58,7 @@ const MindMapsListPage = lazy(() => import('./pages/MindMapsListPage'))
 const MindMapEditorPage = lazy(() => import('./pages/MindMapEditorPage'))
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'))
+const CadastroPage = lazy(() => import('./pages/CadastroPage'))
 
 function LoadingFallback() {
   return (
@@ -70,15 +73,15 @@ function LoadingFallback() {
 function RootRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
   if (loading) return <LoadingFallback />
-  if (!user) return <Navigate to="/login?expired=1" replace />
+  if (!user) return <Navigate to="/entrar?expirado=1" replace />
   return <>{children}</>
 }
 
 function OwnerRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
   if (loading) return <LoadingFallback />
-  if (!user) return <Navigate to="/login" replace />
-  if (user.role !== 'owner') return <Navigate to="/" replace />
+  if (!user) return <Navigate to="/entrar" replace />
+  if (user.role !== 'owner') return <Navigate to="/painel" replace />
   return <>{children}</>
 }
 
@@ -87,13 +90,24 @@ function AppRoutes() {
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Routes>
-        <Route path="/login" element={user ? <Navigate to={user.role === 'owner' ? '/billing' : '/'} replace /> : <LoginPage />} />
-        <Route path="/aluno" element={user ? <Navigate to="/" replace /> : <StudentAuthPage />} />
+        {/* Fase 0: raiz = home pública (marketing). Não há mais home = login. */}
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<Navigate to="/entrar" replace />} />
+        <Route path="/entrar" element={user ? <Navigate to={user.role === 'owner' ? '/billing' : '/painel'} replace /> : <LoginPage />} />
+        <Route path="/criar-conta" element={<CadastroPage />} />
+        <Route path="/aluno" element={user ? <Navigate to="/painel" replace /> : <StudentAuthPage />} />
         <Route path="/convite/:token" element={<InvitationPage />} />
         <Route path="/esqueci-senha" element={<ForgotPasswordPage />} />
         <Route path="/redefinir-senha/:token" element={<ResetPasswordPage />} />
+        {/* Fase 0: redirects 301 das rotas antigas (seção 4.2) */}
+        <Route path="/plans" element={<Navigate to="/precos" replace />} />
+        <Route path="/quote" element={<Navigate to="/orcamento" replace />} />
+        <Route path="/contact" element={<Navigate to="/contato" replace />} />
+        <Route path="/esqueci-senha" element={<Navigate to="/recuperar-senha" replace />} />
+        {/* Fase 1: página interna de guia de estilo */}
+        <Route path="/dev/estilos" element={<EstilosPage />} />
         {publicRoutes()}
-        <Route path="/" element={<RootRoute><Layout /></RootRoute>}>
+        <Route path="/painel" element={<RootRoute><Layout /></RootRoute>}>
           <Route index element={<DashboardPage />} />
           <Route path="professors" element={<ProfessorsPage />} />
           <Route path="students" element={<StudentsPage />} />
@@ -143,7 +157,7 @@ function AppRoutes() {
           <Route path="stats" element={<OwnerStatsPage />} />
           <Route path="importers" element={<OwnerImportersPage />} />
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/painel" replace />} />
       </Routes>
     </Suspense>
   )

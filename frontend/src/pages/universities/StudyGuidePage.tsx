@@ -8,15 +8,15 @@ import type { GuideSection, StudyGuide, StudyTopic } from '../../data/studyGuide
 
 const ADSENSE_SLOT_PUBLIC = (import.meta.env.VITE_ADSENSE_SLOT_PUBLIC as string | undefined) || ''
 
-const CARD = 'bg-white dark:bg-[#191b23] border border-[#E2E8F0] dark:border-[#464554] rounded-2xl shadow-sm'
+const CARD = 'bg-prova-surface dark:bg-prova-surface border border-prova-line dark:border-prova-line rounded-2xl shadow-sm'
 
 function TopicItem({ topic }: { topic: StudyTopic }) {
   return (
     <li className="py-4 first:pt-0 last:pb-0">
-      <h4 className="font-semibold text-[#1E293B] dark:text-white">{topic.title}</h4>
-      <p className="mt-1 text-[#555] dark:text-[#b4b6c4]">{topic.summary}</p>
+      <h4 className="font-semibold text-prova-ink-900 dark:text-prova-ink-900">{topic.title}</h4>
+      <p className="mt-1 text-prova-ink-700 dark:text-prova-ink-400">{topic.summary}</p>
       {topic.links.length > 0 && (
-        <p className="mt-2 text-xs text-[#64748B] dark:text-[#908fa0]">
+        <p className="mt-2 text-xs text-prova-ink-500 dark:text-prova-ink-400">
           <span className="font-semibold">Onde estudar: </span>
           {topic.links.map((l, i) => (
             <span key={l.url}>
@@ -25,7 +25,7 @@ function TopicItem({ topic }: { topic: StudyTopic }) {
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-slate-400 font-medium hover:underline"
+                className="text-prova-ink-500 dark:text-prova-ink-400 font-medium hover:underline"
               >
                 {l.label}
               </a>
@@ -52,9 +52,9 @@ function Section({ section }: { section: GuideSection }) {
   return (
     <section
       id={section.id}
-      className={`${CARD} p-6 mb-8 text-sm leading-relaxed text-[#333] dark:text-[#c7ccd9] scroll-mt-24`}
+      className={`${CARD} p-6 mb-8 text-sm leading-relaxed text-prova-ink-700 dark:text-prova-ink-400 scroll-mt-24`}
     >
-      <h2 className="text-lg font-bold mb-3 text-[#1E293B] dark:text-white">{section.title}</h2>
+      <h2 className="text-lg font-bold mb-3 text-prova-ink-900 dark:text-prova-ink-900">{section.title}</h2>
       {section.paragraphs?.map(p => (
         <p key={p} className="mb-3 last:mb-0">
           {p}
@@ -63,7 +63,7 @@ function Section({ section }: { section: GuideSection }) {
       {section.list && (
         <>
           {section.listTitle && (
-            <h3 className="font-semibold text-[#1E293B] dark:text-white mt-4 mb-2">{section.listTitle}</h3>
+            <h3 className="font-semibold text-prova-ink-900 dark:text-prova-ink-900 mt-4 mb-2">{section.listTitle}</h3>
           )}
           <List className={`${section.ordered ? 'list-decimal' : 'list-disc'} pl-5 space-y-1.5`}>
             {section.list.map(item => (
@@ -76,7 +76,7 @@ function Section({ section }: { section: GuideSection }) {
         <ul className="mt-4 list-disc pl-5 space-y-1.5">
           {section.sources.map(l => (
             <li key={l.url}>
-              <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 font-medium hover:underline">
+              <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-prova-ink-500 dark:text-prova-ink-400 font-medium hover:underline">
                 {l.label}
               </a>
             </li>
@@ -85,13 +85,13 @@ function Section({ section }: { section: GuideSection }) {
       )}
       {section.link && (
         <p className="mt-4">
-          <Link to={section.link.to} className="font-semibold text-slate-500 dark:text-slate-400 hover:underline">
+          <Link to={section.link.to} className="font-semibold text-prova-ink-500 dark:text-prova-ink-400 hover:underline">
             {section.link.label} &rarr;
           </Link>
         </p>
       )}
       {section.topics && (
-        <ul className="mt-4 divide-y divide-[#E2E8F0] dark:divide-[#464554]">
+        <ul className="mt-4 divide-y divide-prova-line dark:divide-prova-line">
           {section.topics.map(t => (
             <TopicItem key={t.id} topic={t} />
           ))}
@@ -114,7 +114,7 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] font-sans">
+    <div className="min-h-screen bg-prova-bg dark:bg-prova-surface font-sans">
       <Seo title={guide.seoTitle} description={guide.seoDescription} path={guide.path} jsonLd={jsonLd} />
       <PublicHeader />
 
@@ -122,13 +122,13 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
         <Breadcrumb items={guide.breadcrumb} />
 
         <header className={`${CARD} p-6 sm:p-8 mb-8`}>
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-[#f1ecfc] dark:bg-[#241f3d] rounded-full px-3 py-1">
+          <span className="text-xs font-bold uppercase tracking-wider text-prova-ink-500 dark:text-prova-ink-400 bg-prova-primary-soft dark:bg-prova-primary-soft rounded-full px-3 py-1">
             {guide.badge}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E293B] dark:text-white mt-3 mb-3">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-prova-ink-900 dark:text-prova-ink-900 mt-3 mb-3">
             {guide.headline}
           </h1>
-          <p className="text-sm text-[#64748B] dark:text-[#b4b6c4] leading-relaxed">
+          <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400 leading-relaxed">
             {guide.intro}{' '}
             <a href={guide.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
               {guide.sourceLabel}
@@ -147,7 +147,7 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
 
         {guide.subjects.length > 0 && (
         <nav aria-label="Matérias" className={`${CARD} p-6 mb-8`}>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-prova-ink-500 dark:text-prova-ink-400 mb-3">
             Matérias do guia
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -155,7 +155,7 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-block px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F4F6F9] dark:bg-[#1d1f27] border border-[#E2E8F0] dark:border-[#464554] text-[#1E293B] dark:text-[#e1e7f5] hover:border-slate-500 transition-colors"
+                  className="inline-block px-3 py-1.5 rounded-lg text-xs font-medium bg-prova-surface-muted dark:bg-prova-surface border border-prova-line dark:border-prova-line text-prova-ink-900 dark:text-prova-ink-900 hover:border-prova-ink-400 transition-colors"
                 >
                   {s.name}
                 </a>
@@ -165,31 +165,31 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
         </nav>
         )}
 
-        <div className="space-y-8 text-sm leading-relaxed text-[#333] dark:text-[#c7ccd9]">
+        <div className="space-y-8 text-sm leading-relaxed text-prova-ink-700 dark:text-prova-ink-400">
           {guide.subjects.map(subject => (
             <section key={subject.id} id={subject.id} className={`${CARD} p-6 scroll-mt-24`}>
-              <p className="text-xs font-semibold text-[#64748B] dark:text-[#908fa0] mb-1">{subject.group}</p>
-              <h2 className="text-xl font-bold mb-2 text-[#1E293B] dark:text-white">{subject.name}</h2>
-              <p className="mb-5 text-[#555] dark:text-[#b4b6c4]">{subject.intro}</p>
+              <p className="text-xs font-semibold text-prova-ink-500 dark:text-prova-ink-400 mb-1">{subject.group}</p>
+              <h2 className="text-xl font-bold mb-2 text-prova-ink-900 dark:text-prova-ink-900">{subject.name}</h2>
+              <p className="mb-5 text-prova-ink-700 dark:text-prova-ink-400">{subject.intro}</p>
 
-              <div className="rounded-xl border-l-4 border-slate-500 dark:border-slate-400 bg-slate-50 dark:bg-slate-950/20 p-4 mb-6">
-                <h3 className="font-bold text-[#1E293B] dark:text-white mb-2">Orientações</h3>
-                <ul className="list-disc pl-5 space-y-1.5 text-[#475569] dark:text-slate-300">
+              <div className="rounded-xl border-l-4 border-prova-line dark:border-prova-line bg-prova-surface-muted dark:bg-prova-surface-muted p-4 mb-6">
+                <h3 className="font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-2">Orientações</h3>
+                <ul className="list-disc pl-5 space-y-1.5 text-prova-ink-700 dark:text-prova-ink-400">
                   {subject.orientacoes.map(o => (
                     <li key={o}>{o}</li>
                   ))}
                 </ul>
               </div>
 
-              <h3 className="font-bold text-[#1E293B] dark:text-white mb-3">O que estudar</h3>
+              <h3 className="font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-3">O que estudar</h3>
               {groupTopics(subject.topics).map(block => (
                 <div key={block.group ?? 'all'} className="mb-4 last:mb-0">
                   {block.group && (
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-prova-ink-500 dark:text-prova-ink-400 mb-2">
                       {block.group}
                     </h3>
                   )}
-                  <ul className="divide-y divide-[#E2E8F0] dark:divide-[#464554]">
+                  <ul className="divide-y divide-prova-line dark:divide-prova-line">
                     {block.items.map(t => (
                       <TopicItem key={t.id} topic={t} />
                     ))}
@@ -198,10 +198,10 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
               ))}
 
               {subject.extra && (
-                <div className="mt-6 pt-5 border-t border-[#E2E8F0] dark:border-[#464554]">
-                  <h3 className="font-bold text-[#1E293B] dark:text-white mb-1">{subject.extra.title}</h3>
-                  <p className="mb-3 text-[#555] dark:text-[#b4b6c4]">{subject.extra.intro}</p>
-                  <ul className="divide-y divide-[#E2E8F0] dark:divide-[#464554]">
+                <div className="mt-6 pt-5 border-t border-prova-line dark:border-prova-line">
+                  <h3 className="font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-1">{subject.extra.title}</h3>
+                  <p className="mb-3 text-prova-ink-700 dark:text-prova-ink-400">{subject.extra.intro}</p>
+                  <ul className="divide-y divide-prova-line dark:divide-prova-line">
                     {subject.extra.items.map(t => (
                       <TopicItem key={t.id} topic={t} />
                     ))}
@@ -211,21 +211,21 @@ export default function StudyGuidePage({ guide }: { guide: StudyGuide }) {
             </section>
           ))}
 
-          <section className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-slate-600 to-slate-500 text-white p-6 rounded-2xl shadow-md">
+          <section className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-prova-navy-700 to-prova-primary text-white p-6 rounded-2xl shadow-md">
             <div>
               <h3 className="font-bold text-lg mb-1">{guide.ctaTitle}</h3>
               <p className="text-xs text-white/80">{guide.ctaText}</p>
             </div>
             <Link
-              to="/aluno"
-              className="px-5 py-2.5 rounded-xl bg-white text-slate-600 font-bold text-xs hover:bg-white/90 transition-colors shrink-0"
+              to="/entrar?perfil=aluno"
+              className="px-5 py-2.5 rounded-xl bg-white text-prova-ink-900 font-bold text-xs hover:bg-white/90 transition-colors shrink-0"
             >
               Criar Simulado
             </Link>
           </section>
 
           <p>
-            <Link to={guide.backTo} className="font-semibold text-slate-500 dark:text-slate-400 hover:underline">
+            <Link to={guide.backTo} className="font-semibold text-prova-ink-500 dark:text-prova-ink-400 hover:underline">
               &larr; {guide.backLabel}
             </Link>
           </p>

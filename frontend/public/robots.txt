@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cognition-ai-edu.vercel.app/sitemap.xml
+Sitemap: https://prova-online.vercel.app/sitemap.xml

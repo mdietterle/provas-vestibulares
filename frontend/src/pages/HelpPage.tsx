@@ -17,14 +17,14 @@ function ManualCard({
   href: string
 }) {
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] p-6 bg-white flex flex-col gap-3">
-      <h3 className="font-display text-lg font-bold text-[#1E293B]">{audience}</h3>
-      <p className="text-sm text-[#64748B] leading-relaxed flex-1">{description}</p>
+    <div className="rounded-2xl border border-prova-line p-6 bg-prova-surface flex flex-col gap-3">
+      <h3 className="font-display text-lg font-bold text-prova-ink-900">{audience}</h3>
+      <p className="text-sm text-prova-ink-500 leading-relaxed flex-1">{description}</p>
       <a
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-prova-ink-500 dark:text-prova-ink-400 hover:underline"
       >
         Ler o manual completo →
       </a>
@@ -35,15 +35,15 @@ function ManualCard({
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-[#1E293B] mb-1">{q}</p>
-      <p className="text-sm text-[#64748B] leading-relaxed">{a}</p>
+      <p className="text-sm font-semibold text-prova-ink-900 mb-1">{q}</p>
+      <p className="text-sm text-prova-ink-500 leading-relaxed">{a}</p>
     </div>
   )
 }
 
 export default function HelpPage() {
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] font-sans">
+    <div className="min-h-screen bg-prova-bg dark:bg-prova-surface font-sans">
       <Seo
         title="Central de Ajuda — Prova Online"
         description="Tire dúvidas sobre como usar o Prova Online: correção de provas com IA, simulados de vestibular, cadastro de turmas e planos."
@@ -54,8 +54,8 @@ export default function HelpPage() {
       <div className="max-w-4xl mx-auto px-6 py-14">
         <Breadcrumb items={[{ label: 'Início', to: '/' }, { label: 'Ajuda' }]} />
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h1 className="font-display text-3xl font-bold text-[#1E293B] mb-3">Central de Ajuda</h1>
-          <p className="text-[#64748B] leading-relaxed">
+          <h1 className="font-display text-3xl font-bold text-prova-ink-900 mb-3">Central de Ajuda</h1>
+          <p className="text-prova-ink-500 leading-relaxed">
             A Prova Online é uma plataforma de avaliações que ajuda instituições de ensino a aplicar provas,
             corrigir redações com apoio de Inteligência Artificial e preparar alunos para vestibulares como
             ENEM, UFPR e ACAFE através de simulados com questões reais. Reunimos aqui os manuais completos
@@ -82,7 +82,7 @@ export default function HelpPage() {
         </div>
 
         <div>
-          <h2 className="font-display text-xl font-bold text-[#1E293B] mb-6 text-center">Perguntas frequentes</h2>
+          <h2 className="font-display text-xl font-bold text-prova-ink-900 mb-6 text-center">Perguntas frequentes</h2>
           <div className="grid md:grid-cols-2 gap-x-10 gap-y-6">
             <FaqItem
               q="Como um aluno cria uma conta?"
@@ -111,9 +111,9 @@ export default function HelpPage() {
           </div>
         </div>
 
-        <p className="text-center text-sm text-[#64748B] mt-16">
+        <p className="text-center text-sm text-prova-ink-500 mt-16">
           Não encontrou o que precisava?{' '}
-          <Link to="/contact" className="text-slate-500 dark:text-slate-400 font-semibold hover:underline">Fale com a gente.</Link>
+          <Link to="/contato" className="text-prova-ink-500 dark:text-prova-ink-400 font-semibold hover:underline">Fale com a gente.</Link>
         </p>
 
         <div className="mt-12">
