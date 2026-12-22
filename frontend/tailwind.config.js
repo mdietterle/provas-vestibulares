@@ -39,6 +39,14 @@ export default {
         sm: '0 1px 2px rgb(14 27 46 / 0.06)',
         md: '0 8px 24px rgb(14 27 46 / 0.08)',
         lg: '0 24px 48px rgb(14 27 46 / 0.12)',
+        'prova-icon': '0 4px 14px rgb(11,95,165 / 0.28)',
+        'prova-badge': '0 2px 10px rgb(11,95,165 / 0.12)',
+        'prova-cta': '0 20px 60px -15px rgb(0,0,0 / 0.35)',
+        'prova-success': '0 4px 24px rgb(0,35,111 / 0.08)',
+        'prova-card': '0 4px 20px rgb(11,37,71 / 0.06)',
+      },
+      accentColor: {
+        'prova-focus': 'var(--color-focus)',
       },
       borderRadius: {
         input: 'var(--radius-input)',

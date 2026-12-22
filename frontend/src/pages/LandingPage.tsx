@@ -11,7 +11,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode; titl
   return (
     <div className="group rounded-2xl border prova-line p-6 bg-prova-surface dark:bg-prova-surface transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-lg">
       <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white shadow-[0_4px_14px_rgba(107,56,212,0.28)] transition-transform duration-300 group-hover:scale-110"
+        className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white shadow-prova-icon transition-transform duration-300 group-hover:scale-110"
         style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)' }}
       >
         {icon}
@@ -79,8 +79,7 @@ export default function LandingPage() {
 
         <div className="relative max-w-4xl mx-auto px-6 pt-20 sm:pt-28 pb-16 text-center animate-fade-in-up">
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 ring-1 ring-inset bg-prova-primary-soft dark:bg-prova-primary text-prova-primary dark:text-white"
-            style={{ boxShadow: '0 2px 10px rgba(107,56,212,0.12)' }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 ring-1 ring-inset bg-prova-primary-soft dark:bg-prova-primary text-prova-primary dark:text-white shadow-prova-badge"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -204,8 +203,7 @@ export default function LandingPage() {
       {/* CTA banner */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
         <div
-          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 text-center"
-          style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)', boxShadow: '0 20px 60px -15px rgba(0,0,0,0.35)' }}
+          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 text-center shadow-prova-cta"
         >
           <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full opacity-10 animate-float" style={{ background: 'radial-gradient(circle, var(--color-navy-900), transparent 70%)' }} />
           <div className="absolute -left-10 bottom-[-30px] w-40 h-40 rounded-full opacity-10 animate-float" style={{ background: 'radial-gradient(circle, var(--color-primary), transparent 70%)', animationDelay: '2s' }} />

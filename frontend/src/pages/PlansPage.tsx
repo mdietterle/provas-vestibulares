@@ -117,7 +117,7 @@ function PlanCard({
       ? 'w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90'
       : ctaStyle === 'primary'
       ? 'w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90'
-      : 'w-full py-3 rounded-xl text-sm font-bold transition-all border-[1.5px] border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface text-prova-ink-700 dark:text-prova-ink-700 hover:bg-prova-prova-surface dark:hover:bg-prova-prova-surface'
+      : 'w-full py-3 rounded-xl text-sm font-bold transition-all border-[1.5px] border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface text-prova-ink-700 dark:text-prova-ink-700 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'
 
   const ctaInlineStyle =
     ctaStyle === 'gradient'
@@ -128,16 +128,7 @@ function PlanCard({
 
   return (
     <div
-      className={`relative flex flex-col rounded-2xl border p-6 ${
-        highlight
-          ? 'border-prova-primary dark:border-prova-primary shadow-lg bg-prova-surface dark:bg-prova-surface'
-          : 'border-prova-line dark:border-prova-line bg-white dark:bg-[#1d1f27]'
-      }`}
-      style={{
-        boxShadow: highlight
-          ? '0 8px 40px rgba(11,37,71,0.15)'
-          : '0 4px 20px rgba(11,37,71,0.06)',
-      }}
+      className={`relative flex flex-col rounded-2xl border p-6 shadow-prova-card ${highlight ? 'shadow-lg' : ''} ${highlight ? 'border-prova-primary dark:border-prova-primary bg-prova-surface dark:bg-prova-surface' : 'border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface'}`}
     >
       {/* Highlight bar */}
       {highlight && (
@@ -381,10 +372,7 @@ export default function PlansPage() {
       </div>
 
       {/* Professor solo strip */}
-      <div
-        className="rounded-2xl border border-prova-line dark:border-prova-line px-6 py-4 flex items-center justify-between flex-wrap gap-4 bg-prova-bg dark:bg-prova-bg"
-        style={{ boxShadow: '0 2px 8px rgba(11,37,71,0.04)' }}
-      >
+      <div className="rounded-2xl border border-prova-line dark:border-prova-line px-6 py-4 flex items-center justify-between flex-wrap gap-4 bg-prova-bg dark:bg-prova-bg shadow-prova-card">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-prova-primary-soft dark:bg-prova-primary text-prova-primary dark:text-white">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -416,8 +404,7 @@ export default function PlansPage() {
       {/* Add-ons */}
       <div className="grid lg:grid-cols-2 gap-6">
         <div
-          className="rounded-2xl border border-prova-line dark:border-prova-line bg-white dark:bg-[#1d1f27] p-6"
-          style={{ boxShadow: '0 4px 20px rgba(11,37,71,0.06)' }}
+          className="rounded-2xl border border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface p-6 shadow-prova-card"
         >
           <div className="flex items-center gap-2 mb-4">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-prova-primary-soft dark:bg-prova-primary text-prova-primary dark:text-white">
@@ -442,8 +429,7 @@ export default function PlansPage() {
 
         {/* FAQ / notes */}
         <div
-          className="rounded-2xl border border-prova-line dark:border-prova-line bg-white dark:bg-[#1d1f27] p-6"
-          style={{ boxShadow: '0 4px 20px rgba(11,37,71,0.06)' }}
+          className="rounded-2xl border border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface p-6 shadow-prova-card"
         >
           <h2 className="font-display text-base font-semibold text-prova-ink-900 dark:text-prova-ink-900 mb-1">
             Perguntas frequentes
@@ -481,10 +467,7 @@ export default function PlansPage() {
       </div>
 
       {/* CTA banner */}
-      <div
-        className="relative overflow-hidden rounded-2xl p-8 text-center"
-        style={{ background: 'linear-gradient(135deg, var(--color-navy-700) 0%, var(--color-navy-900) 100%)', boxShadow: '0 8px 32px rgba(11,95,165,0.25)' }}
-      >
+      <div className="relative overflow-hidden rounded-2xl p-8 text-center shadow-prova-cta">
         <div className="absolute -right-10 -top-10 w-48 h-48 rounded-full opacity-10" style={{ background: 'var(--color-primary)' }} />
         <div className="absolute -left-6 bottom-[-20px] w-32 h-32 rounded-full opacity-10" style={{ background: 'var(--color-primary)' }} />
         <div className="relative">
@@ -497,7 +480,7 @@ export default function PlansPage() {
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link
               to="/contato"
-              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-900 hover:bg-prova-prova-surface transition-all border prova-line"
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-900 hover:bg-prova-surface-muted transition-all border prova-line"
             >
               Falar com a gente
             </Link>
