@@ -153,8 +153,8 @@ function AdminDashboard() {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Relatório Gerencial PDF
           </button>
-          <QuickAction to="/professors" label="Novo Professor" icon={<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>} />
-          <QuickAction to="/school" label="Configurações" gradient icon={<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>} />
+          <QuickAction to="professors" label="Novo Professor" icon={<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>} />
+          <QuickAction to="school" label="Configurações" gradient icon={<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>} />
         </div>
       </div>
 
@@ -310,7 +310,7 @@ function AdminDashboard() {
         <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Pipeline de Correções</SectionTitle>
-            <Link to="/corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver todas →</Link>
+            <Link to="corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver todas →</Link>
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">
             {(['pending','correcting','done','released'] as const).map(key => {
@@ -370,7 +370,7 @@ function AdminDashboard() {
         <div className="lg:col-span-2 bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Atividade Recente</SectionTitle>
-            <Link to="/corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver correções →</Link>
+            <Link to="corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver correções →</Link>
           </div>
           {(stats?.recent_activity ?? []).length === 0 ? (
             <div className="rounded-xl border border-dashed border-prova-line dark:border-prova-line p-6 text-center text-sm text-prova-ink-500">
@@ -498,7 +498,7 @@ function ProfessorDashboard() {
         </div>
         <div className="flex gap-3">
           <QuickAction to="exams?new=1" label="Nova Prova" icon={<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>} />
-          <QuickAction to="/questions" label="✦ Criar com IA" gradient icon={null} />
+          <QuickAction to="questions" label="✦ Criar com IA" gradient icon={null} />
         </div>
       </div>
 
@@ -617,13 +617,13 @@ function ProfessorDashboard() {
       <div>
         <SectionTitle>Ações Rápidas</SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <ActionTile to="/questions" label="Banco de Questões" sub="Criar e gerenciar questões com IA"
+          <ActionTile to="questions" label="Banco de Questões" sub="Criar e gerenciar questões com IA"
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>} />
           <ActionTile to="exams?new=1" label="Criar Nova Prova" sub="Monte e publique sua próxima avaliação"
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>} />
-          <ActionTile to="/corrections" label="Painel de Correções" sub="Revisar respostas e liberar resultados"
+          <ActionTile to="corrections" label="Painel de Correções" sub="Revisar respostas e liberar resultados"
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>} />
-          <ActionTile to="/classes" label="Minhas Turmas" sub="Ver alunos, atribuições e desempenho"
+          <ActionTile to="classes" label="Minhas Turmas" sub="Ver alunos, atribuições e desempenho"
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>} />
         </div>
       </div>
