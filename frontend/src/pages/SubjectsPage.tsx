@@ -45,7 +45,7 @@ function CardActionsMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: (
           </button>
           <button
             onClick={() => { onDelete(); setOpen(false) }}
-            className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-prova-danger dark:text-prova-danger-soft hover:bg-prova-danger-soft dark:hover:bg-red-900/20 transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -59,14 +59,14 @@ function CardActionsMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: (
 }
 
 const PALETTES = [
-  { color: '#0d9488', bg: 'slate-50', icon: '#4059aa' },
-  { color: '#f59e0b', bg: '#e9ddff', icon: '#8455ef' },
-  { color: '#065f46', bg: '#d1fae5', icon: '#27c38a' },
-  { color: '#78350f', bg: '#fef3c7', icon: '#d97706' },
-  { color: '#7f1d1d', bg: '#fee2e2', icon: '#dc2626' },
-  { color: '#0c4a6e', bg: '#dbeafe', icon: '#0284c7' },
-  { color: '#4a1d96', bg: '#ede9fe', icon: '#7c3aed' },
-  { color: '#134e4a', bg: '#ccfbf1', icon: '#0d9488' },
+  { color: 'var(--color-prova-ink-500)', bg: 'prova-surface-soft', icon: 'var(--color-prova-ink-500)' },
+  { color: 'prova-amber-600', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
+  { color: 'var(--color-prova-ink-500)', bg: 'var(--color-prova-ink-500)', icon: 'var(--color-prova-ink-500)' },
 ]
 
 function subjectIcon(name: string) {
@@ -165,7 +165,7 @@ export default function SubjectsPage() {
         <div className="flex gap-2 shrink-0">
           <button
             onClick={() => exportSubjects(subjects)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#E2E8F0] bg-white text-[#0d9488] hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-[prova-line] bg-white text-[prova-ink-500] hover:bg-[prova-primary-soft] transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Exportar PDF
@@ -174,7 +174,7 @@ export default function SubjectsPage() {
             <button
               onClick={openCreate}
               className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90"
-              style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+              style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -187,7 +187,7 @@ export default function SubjectsPage() {
 
       {/* Search */}
       <div className="relative max-w-sm">
-        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[prova-ink-500]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
@@ -195,15 +195,15 @@ export default function SubjectsPage() {
           placeholder="Buscar matéria..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="input w-full pl-9 pr-4 py-2 focus:ring-2 focus:ring-[#0d9488] focus:border-transparent"
+          className="input w-full pl-9 pr-4 py-2 focus:ring-2 focus:ring-[prova-ink-500] focus:border-transparent"
         />
       </div>
 
       {/* Grid */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 gap-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#EFF6FF] flex items-center justify-center">
-            <svg className="w-7 h-7 text-[#b6c4ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <div className="w-14 h-14 rounded-2xl bg-[prova-primary-soft] flex items-center justify-center">
+            <svg className="w-7 h-7 text-[prova-primary-soft]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253z"/>
             </svg>
           </div>
@@ -211,7 +211,7 @@ export default function SubjectsPage() {
             {search ? 'Nenhuma matéria encontrada' : 'Nenhuma matéria cadastrada'}
           </p>
           {!search && isAdmin && (
-            <button onClick={openCreate} className="text-sm font-semibold text-[#f59e0b] hover:underline">
+            <button onClick={openCreate} className="text-sm font-semibold text-[prova-amber-600] hover:underline">
               Cadastrar primeira matéria →
             </button>
           )}
@@ -224,7 +224,7 @@ export default function SubjectsPage() {
             return (
               <div
                 key={s.id}
-                className="group bg-white rounded-xl border border-[#E2E8F0] p-5 flex flex-col gap-4 transition-all hover:-translate-y-0.5"
+                className="group bg-white rounded-xl border border-[prova-line] p-5 flex flex-col gap-4 transition-all hover:-translate-y-0.5"
                 style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}
                 onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,35,111,0.12)')}
                 onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,35,111,0.06)')}
@@ -257,14 +257,14 @@ export default function SubjectsPage() {
           {isAdmin && (
             <button
               onClick={openCreate}
-              className="group bg-white rounded-xl border-2 border-dashed border-[#c5c5d3] dark:border-[#3a4a6e] p-5 flex flex-col items-center justify-center gap-3 transition-all hover:border-[#f59e0b] dark:hover:border-[#4a5f8f] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947] min-h-[140px]"
+              className="group bg-white rounded-xl border-2 border-dashed border-[prova-ink-500] dark:border-[prova-ink-500] p-5 flex flex-col items-center justify-center gap-3 transition-all hover:border-[prova-amber-600] dark:hover:border-[prova-ink-500] hover:bg-[prova-surface-soft] dark:hover:bg-[prova-surface-muted] min-h-[140px]"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] flex items-center justify-center transition-colors group-hover:bg-[#e9ddff]">
-                <svg className="w-5 h-5 text-[#b6c4ff] group-hover:text-[#f59e0b] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="w-10 h-10 rounded-xl bg-[prova-primary-soft] flex items-center justify-center transition-colors group-hover:bg-[prova-ink-500]">
+                <svg className="w-5 h-5 text-[prova-primary-soft] group-hover:text-[prova-amber-600] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
               </div>
-              <p className="text-xs font-semibold text-[#64748B] group-hover:text-[#f59e0b] transition-colors">Nova Matéria</p>
+              <p className="text-xs font-semibold text-[prova-ink-500] group-hover:text-[prova-amber-600] transition-colors">Nova Matéria</p>
             </button>
           )}
         </div>
@@ -274,15 +274,15 @@ export default function SubjectsPage() {
 
       {/* AI Insights */}
       {subjects.length > 0 && (
-        <div className="rounded-xl p-4 flex items-start gap-3 border bg-[#EFF6FF] border-[#b6c4ff] dark:bg-[#182543] dark:border-[#464554]">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)', color: '#fff' }}>
+        <div className="rounded-xl p-4 flex items-start gap-3 border bg-[prova-primary-soft] border-[prova-primary-soft] dark:bg-[prova-ink-500] dark:border-[prova-ink-700]">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#0d9488,prova-amber-600)', color: 'var(--color-prova-ink-500)' }}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#0d9488] dark:text-[#2dd4bf]">Insights da IA</p>
-            <p className="text-xs text-[#334155] dark:text-slate-300 mt-0.5">
+            <p className="text-sm font-semibold text-[prova-ink-500] dark:text-[prova-ink-500]">Insights da IA</p>
+            <p className="text-xs text-[prova-ink-700] dark:text-prova-ink-300 mt-0.5">
               Você tem <strong>{subjects.length}</strong> {subjects.length === 1 ? 'matéria cadastrada' : 'matérias cadastradas'}.
               {' '}Use o Banco de Questões para criar avaliações segmentadas por disciplina e obter análises de desempenho por matéria.
             </p>
@@ -313,7 +313,7 @@ export default function SubjectsPage() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-[#334155] bg-[#EFF6FF] hover:bg-[#E2E8F0]"
+                className="px-4 py-2 rounded-lg text-sm font-medium text-[prova-ink-700] bg-[prova-primary-soft] hover:bg-[prova-line]"
               >
                 Cancelar
               </button>
@@ -321,7 +321,7 @@ export default function SubjectsPage() {
                 type="submit"
                 disabled={saving}
                 className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-60"
-                style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)' }}
+                style={{ background: 'linear-gradient(135deg,#0d9488,prova-amber-600)' }}
               >
                 {saving ? 'Salvando...' : 'Salvar'}
               </button>

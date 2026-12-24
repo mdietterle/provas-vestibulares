@@ -13,7 +13,7 @@ function Input({ id, ...props }: React.InputHTMLAttributes<HTMLInputElement> & {
   return (
     <input
       id={id}
-      className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#10131a] text-prova-ink-900 dark:text-prova-ink-900 placeholder-[#9ca3af] dark:placeholder-[#908fa0] focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all"
+      className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[prova-ink-500] text-prova-ink-900 dark:text-prova-ink-900 placeholder-[prova-ink-500] dark:placeholder-[prova-ink-500] focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] focus:border-transparent transition-all"
       {...props}
     />
   )
@@ -23,7 +23,7 @@ function Select({ id, children, ...props }: React.SelectHTMLAttributes<HTMLSelec
   return (
     <select
       id={id}
-      className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#10131a] text-prova-ink-900 dark:text-prova-ink-900 focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all"
+      className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[prova-ink-500] text-prova-ink-900 dark:text-prova-ink-900 focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] focus:border-transparent transition-all"
       {...props}
     >
       {children}
@@ -111,8 +111,8 @@ export default function QuotePage() {
           </div>
 
           {/* Plans quick ref */}
-          <div className="rounded-xl border border-[#E2E8F0] overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E2E8F0] bg-prova-bg dark:bg-prova-bg">
+          <div className="rounded-xl border border-[prova-line] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[prova-line] bg-prova-bg dark:bg-prova-bg">
               <p className="text-xs font-semibold text-prova-ink-900 dark:text-prova-ink-900 uppercase tracking-wide">Referência de preços</p>
             </div>
             {[
@@ -121,13 +121,13 @@ export default function QuotePage() {
               { plan: 'Inteligente', price: 'R$ 399 + R$ 24,90/prof' },
               { plan: 'Institucional', price: 'R$ 799/unid + R$ 19,90/prof' },
             ].map(p => (
-              <div key={p.plan} className="flex items-center justify-between px-4 py-2.5 border-b border-[#f0f0f8] dark:border-[#464554] last:border-b-0 bg-white dark:bg-[#1d1f27]">
-                <span className="text-xs text-[#334155] dark:text-slate-300">{p.plan}</span>
-                <span className="text-xs font-semibold text-[#0d9488]">{p.price}</span>
+              <div key={p.plan} className="flex items-center justify-between px-4 py-2.5 border-b border-[prova-ink-500] dark:border-[prova-ink-700] last:border-b-0 bg-white dark:bg-[prova-surface-muted]">
+                <span className="text-xs text-[prova-ink-700] dark:text-prova-ink-300">{p.plan}</span>
+                <span className="text-xs font-semibold text-[prova-ink-500]">{p.price}</span>
               </div>
             ))}
             <div className="px-4 py-2.5 bg-prova-bg dark:bg-prova-bg">
-              <Link to="/plans" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver todos os planos →</Link>
+              <Link to="/plans" className="text-xs font-semibold text-[prova-amber-600] hover:underline">Ver todos os planos →</Link>
             </div>
           </div>
         </div>
@@ -135,23 +135,23 @@ export default function QuotePage() {
         {/* Right — form */}
         <div className="lg:col-span-3">
           {sent ? (
-            <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] p-10 text-center" style={{ boxShadow: '0 4px 24px rgba(0,35,111,0.08)' }}>
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-green-100 dark:bg-green-900/30">
+            <div className="bg-white dark:bg-[prova-surface-muted] rounded-2xl border border-[prova-line] p-10 text-center" style={{ boxShadow: '0 4px 24px rgba(0,35,111,0.08)' }}>
+              <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-prova-success-soft dark:bg-prova-success-soft/30">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#27c38a" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="font-display text-xl font-bold text-[#1E293B] mb-2">Solicitação recebida!</h2>
+              <h2 className="font-display text-xl font-bold text-[prova-ink-900] mb-2">Solicitação recebida!</h2>
               <p className="text-sm text-prova-ink-500 leading-relaxed mb-6">
                 Obrigado! Nossa equipe analisará suas necessidades e entrará em contato em até 1 dia útil com uma proposta personalizada.
               </p>
-              <Link to="/entrar" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
+              <Link to="/entrar" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90" style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}>
                 Voltar à página inicial
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] p-8 space-y-6" style={{ boxShadow: '0 4px 24px rgba(0,35,111,0.08)' }}>
-              <h2 className="font-display text-lg font-bold text-[#1E293B]">Dados do solicitante</h2>
+            <form onSubmit={handleSubmit} className="bg-white dark:bg-[prova-surface-muted] rounded-2xl border border-[prova-line] p-8 space-y-6" style={{ boxShadow: '0 4px 24px rgba(0,35,111,0.08)' }}>
+              <h2 className="font-display text-lg font-bold text-[prova-ink-900]">Dados do solicitante</h2>
 
               {/* Contact info */}
               <div className="grid sm:grid-cols-2 gap-4">
@@ -185,8 +185,8 @@ export default function QuotePage() {
                 <Input id="institution" required placeholder="Escola / Rede / Universidade" value={form.institution} onChange={set('institution')} />
               </div>
 
-              <div className="border-t border-[#E2E8F0] pt-6">
-                <h2 className="font-display text-lg font-bold text-[#1E293B] mb-4">Dimensionamento</h2>
+              <div className="border-t border-[prova-line] pt-6">
+                <h2 className="font-display text-lg font-bold text-[prova-ink-900] mb-4">Dimensionamento</h2>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div>
                     <Label>Professores *</Label>
@@ -254,8 +254,8 @@ export default function QuotePage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#E2E8F0] pt-6">
-                <h2 className="font-display text-lg font-bold text-[#1E293B] mb-4">Preferências</h2>
+              <div className="border-t border-[prova-line] pt-6">
+                <h2 className="font-display text-lg font-bold text-[prova-ink-900] mb-4">Preferências</h2>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <Label>Plano de interesse</Label>
@@ -293,7 +293,7 @@ export default function QuotePage() {
                 <div className="mt-4">
                   <Label>Observações adicionais</Label>
                   <textarea
-                    className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#10131a] text-prova-ink-900 dark:text-prova-ink-900 placeholder-[#9ca3af] dark:placeholder-[#908fa0] focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all resize-none"
+                    className="w-full border border-prova-line dark:border-prova-line rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[prova-ink-500] text-prova-ink-900 dark:text-prova-ink-900 placeholder-[prova-ink-500] dark:placeholder-[prova-ink-500] focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] focus:border-transparent transition-all resize-none"
                     rows={3}
                     placeholder="Descreva necessidades específicas, integrações desejadas, prazos, etc."
                     value={form.message}
@@ -306,11 +306,11 @@ export default function QuotePage() {
                 type="submit"
                 disabled={loading}
                 className="w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
               >
                 {loading ? 'Enviando...' : 'Solicitar orçamento gratuito →'}
               </button>
-              <p className="text-center text-xs text-[#9ca3af] dark:text-[#908fa0]">
+              <p className="text-center text-xs text-[prova-ink-500] dark:text-[prova-ink-500]">
                 Sem compromisso. Resposta em até 1 dia útil.
               </p>
             </form>

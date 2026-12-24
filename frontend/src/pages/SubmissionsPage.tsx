@@ -52,22 +52,22 @@ function ImageLightbox({ src, onClose }: { src: string; onClose: () => void }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setScale(s => Math.max(0.5, s - 0.25))}
-            className="w-8 h-8 rounded-full bg-white dark:bg-[#1d1f27]/10 hover:bg-white dark:bg-[#1d1f27]/20 text-white text-lg flex items-center justify-center"
+            className="w-8 h-8 rounded-full bg-prova-surface dark:bg-prova-surface-muted/10 hover:bg-prova-surface dark:hover:bg-prova-surface-muted/20 text-white text-lg flex items-center justify-center"
           >−</button>
           <span className="text-white text-sm w-14 text-center">{Math.round(scale * 100)}%</span>
           <button
             onClick={() => setScale(s => Math.min(8, s + 0.25))}
-            className="w-8 h-8 rounded-full bg-white dark:bg-[#1d1f27]/10 hover:bg-white dark:bg-[#1d1f27]/20 text-white text-lg flex items-center justify-center"
+            className="w-8 h-8 rounded-full bg-prova-surface dark:bg-prova-surface-muted/10 hover:bg-prova-surface dark:hover:bg-prova-surface-muted/20 text-white text-lg flex items-center justify-center"
           >+</button>
           <button
             onClick={reset}
-            className="ml-2 px-3 py-1 rounded-full bg-white dark:bg-[#1d1f27]/10 hover:bg-white dark:bg-[#1d1f27]/20 text-white text-xs"
+            className="ml-2 px-3 py-1 rounded-full bg-prova-surface dark:bg-prova-surface-muted/10 hover:bg-prova-surface dark:hover:bg-prova-surface-muted/20 text-white text-xs"
           >Resetar</button>
         </div>
         <button
           onClick={onClose}
           aria-label="Fechar"
-          className="w-8 h-8 rounded-full bg-white dark:bg-[#1d1f27]/10 hover:bg-white dark:bg-[#1d1f27]/20 text-white text-xl flex items-center justify-center"
+          className="w-8 h-8 rounded-full bg-prova-surface dark:bg-prova-surface-muted/10 hover:bg-prova-surface dark:hover:bg-prova-surface-muted/20 text-white text-xl flex items-center justify-center"
         >×</button>
       </div>
 
@@ -322,7 +322,7 @@ export default function SubmissionsPage() {
 
   if (!exam) return (
     <div className="flex items-center justify-center py-20">
-      <div className="w-6 h-6 border-2 border-[#0d9488] border-t-transparent rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-prova-primary border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
@@ -352,7 +352,7 @@ export default function SubmissionsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/exams')}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8490b0] dark:text-slate-400 hover:bg-white dark:bg-[#1d1f27] hover:text-[#0d9488] border border-[#e8eeff] dark:border-[#464554] transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-prova-ink-500 dark:text-prova-ink-400 hover:bg-white dark:bg-[#1d1f27] hover:text-prova-primary border border-prova-line dark:border-prova-line transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -366,8 +366,8 @@ export default function SubmissionsPage() {
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* IA status */}
-          <div className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg ${ollamaOk ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${ollamaOk ? 'bg-emerald-500' : 'bg-red-400'}`} />
+          <div className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg ${ollamaOk ? 'bg-prova-success-soft text-prova-success' : 'bg-prova-danger-soft text-prova-danger'}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${ollamaOk ? 'bg-prova-success' : 'bg-prova-danger'}`} />
             {ollamaOk ? 'Correção por IA' : 'IA Offline'}
           </div>
 
@@ -393,7 +393,7 @@ export default function SubmissionsPage() {
               disabled={releasing}
               title="Libera a nota para todos os alunos já corrigidos"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90 disabled:opacity-60"
-              style={{ background: 'linear-gradient(135deg, #27c38a 0%, #059669 100%)' }}
+              style={{ background: 'linear-gradient(135deg, var(--color-prova-success) 0%, var(--color-prova-success) 100%)' }}
             >
               {releasing ? 'Liberando…' : `Liberar notas (${submissions.filter(s => s.status === 'done').length})`}
             </button>
@@ -409,25 +409,25 @@ export default function SubmissionsPage() {
       </div>
 
       {/* Progress summary */}
-      <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#e8eeff] dark:border-[#464554] p-4 flex items-center gap-6"
+      <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-2xl border border-prova-line dark:border-prova-line p-4 flex items-center gap-6"
         style={{ boxShadow: '0 1px 3px rgba(0,35,111,0.04)' }}>
         <div className="flex-1">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-sm font-medium text-[#1E293B] dark:text-slate-100">
+            <p className="text-sm font-medium text-prova-ink-900 dark:text-prova-ink-100">
               Turma {exam.class_?.name ?? "—"} · {exam.class_?.year ?? ""}
             </p>
-            <p className="text-sm font-bold text-[#0d9488]">{deliveredPct}%</p>
+            <p className="text-sm font-bold text-prova-primary">{deliveredPct}%</p>
           </div>
-          <div className="h-2 bg-[#edf0fb] dark:bg-[#2a2d3a] rounded-full overflow-hidden">
+          <div className="h-2 bg-prova-surface-muted dark:bg-prova-surface-muted rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-500"
               style={{
                 width: `${deliveredPct}%`,
-                background: deliveredPct === 100 ? '#27c38a' : 'linear-gradient(90deg, #475569, #64748b)',
+                background: deliveredPct === 100 ? 'var(--color-prova-success)' : 'linear-gradient(90deg, var(--color-prova-ink-700), var(--color-prova-ink-500))',
               }}
             />
           </div>
-          <p className="text-xs text-[#8490b0] dark:text-slate-400 mt-1.5">
+          <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-1.5">
             {delivered} de {total} aluno{total !== 1 ? 's' : ''} entregou{total !== 1 ? 'ram' : ''}
           </p>
         </div>
@@ -439,8 +439,8 @@ export default function SubmissionsPage() {
             const cfg = STATUS_CONFIG[status]
             return (
               <div key={status}>
-                <p className="text-lg font-bold text-[#1E293B] dark:text-slate-100">{count}</p>
-                <p className="text-[10px] text-[#8490b0] dark:text-slate-400 mt-0.5">{cfg.label}</p>
+                <p className="text-lg font-bold text-prova-ink-900 dark:text-prova-ink-100">{count}</p>
+                <p className="text-[10px] text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">{cfg.label}</p>
               </div>
             )
           })}
@@ -459,8 +459,8 @@ export default function SubmissionsPage() {
             onClick={() => setFilterStatus(tab.key)}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               filterStatus === tab.key
-                ? 'bg-[#0d9488] text-white'
-                : 'bg-white dark:bg-[#1d1f27] text-[#5a6480] dark:text-slate-300 border border-[#e8eeff] dark:border-[#464554] hover:bg-[#f4f6fb] dark:hover:bg-[#1a2947]'
+                ? 'bg-prova-primary text-white'
+                : 'bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400 border border-prova-line dark:border-prova-line hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'
             }`}
           >
             {tab.label}
@@ -485,18 +485,18 @@ export default function SubmissionsPage() {
               <tr>
                 <td colSpan={5}>
                   <div className="empty-state">
-                    <svg className="w-10 h-10 text-[#c5d0ea] mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.2}>
+                    <svg className="w-10 h-10 text-prova-ink-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <p className="text-sm font-medium text-[#374060] dark:text-slate-300">Nenhuma submissão encontrada</p>
+                    <p className="text-sm font-medium text-prova-ink-700 dark:text-prova-ink-300">Nenhuma submissão encontrada</p>
                   </div>
                 </td>
               </tr>
             ) : (
               merged.map(({ student, submission: sub }) => (
                 <tr key={student.id} className={`table-row ${sub === null ? 'opacity-60' : ''}`}>
-                  <td className="table-cell font-medium text-[#1E293B] dark:text-slate-100">{student.name}</td>
-                  <td className="table-cell text-[#8490b0] dark:text-slate-400">
+                  <td className="table-cell font-medium text-prova-ink-900 dark:text-prova-ink-100">{student.name}</td>
+                  <td className="table-cell text-prova-ink-500 dark:text-prova-ink-400">
                     {sub ? formatDateTime(sub.submitted_at) : '—'}
                   </td>
                   <td className="table-cell">
@@ -508,7 +508,7 @@ export default function SubmissionsPage() {
                       if (mins == null || mins < STUCK_THRESHOLD_MIN) return null
                       return (
                         <span
-                          className="ml-1.5 text-[10px] font-semibold text-slate-700"
+                          className="ml-1.5 text-[10px] font-semibold text-prova-ink-700"
                           title="Corrigindo há mais tempo que o normal — pode ter travado numa questão. Use Finalizar para destravar."
                         >
                           há {mins} min ⚠
@@ -518,9 +518,9 @@ export default function SubmissionsPage() {
                   </td>
                   <td className="table-cell">
                     {sub?.total_score != null ? (
-                      <span className="font-semibold text-[#1E293B] dark:text-slate-100">
+                      <span className="font-semibold text-prova-ink-900 dark:text-prova-ink-100">
                         {sub.total_score}
-                        <span className="text-[#8490b0] dark:text-slate-400 font-normal"> / {totalPossible}</span>
+                        <span className="text-prova-ink-500 dark:text-prova-ink-400 font-normal"> / {totalPossible}</span>
                       </span>
                     ) : '—'}
                   </td>
@@ -532,7 +532,7 @@ export default function SubmissionsPage() {
                             onClick={() => handleCorrectOne(sub)}
                             disabled={correctingId === sub.id}
                             title="Corrige esta submissão"
-                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-[#eef2ff] dark:bg-slate-800 text-[#0d9488] dark:text-slate-400 hover:bg-[#e0e7ff] dark:hover:bg-[#1e2d4a] transition-colors disabled:opacity-60 whitespace-nowrap"
+                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-400 hover:bg-prova-primary-soft dark:hover:bg-prova-surface-muted transition-colors disabled:opacity-60 whitespace-nowrap"
                           >
                             {correctingId === sub.id ? 'Corrigindo…' : 'Corrigir'}
                           </button>
@@ -542,7 +542,7 @@ export default function SubmissionsPage() {
                             onClick={() => handleFinalize(sub)}
                             disabled={finalizingId === sub.id}
                             title="Encerra a correção, pontuando com 0 qualquer resposta ainda sem nota"
-                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors disabled:opacity-60 whitespace-nowrap"
+                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-prova-surface-muted text-prova-ink-700 hover:bg-prova-surface-muted transition-colors disabled:opacity-60 whitespace-nowrap"
                           >
                             {finalizingId === sub.id ? 'Finalizando…' : 'Finalizar'}
                           </button>
@@ -552,14 +552,14 @@ export default function SubmissionsPage() {
                             onClick={() => handleReleaseOne(sub)}
                             disabled={releasingId === sub.id}
                             title="Libera a nota só para este aluno"
-                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors disabled:opacity-60 whitespace-nowrap"
+                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-prova-success-soft text-prova-success hover:bg-prova-success-soft transition-colors disabled:opacity-60 whitespace-nowrap"
                           >
                             {releasingId === sub.id ? 'Liberando…' : 'Liberar'}
                           </button>
                         )}
                         <button
                           onClick={() => openDetail(sub.id)}
-                          className="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 text-[#2845b5] dark:text-slate-400 hover:bg-[#e5edff] dark:hover:bg-[#1e2d4a] transition-colors whitespace-nowrap"
+                          className="text-xs font-medium px-2.5 py-1 rounded-lg bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-400 hover:bg-prova-primary-soft dark:hover:bg-prova-surface-muted transition-colors whitespace-nowrap"
                         >
                           Ver detalhes
                         </button>
@@ -578,14 +578,14 @@ export default function SubmissionsPage() {
         <Modal title={`Respostas — ${detail.student.name}`} onClose={() => setDetail(null)} size="xl">
           <div className="space-y-5">
             {/* Header */}
-            <div className="flex items-center justify-between bg-[#f7f9ff] dark:bg-[#1d1f27] rounded-xl p-3.5 border border-[#edf0fb] dark:border-[#464554]">
+            <div className="flex items-center justify-between bg-prova-surface-muted dark:bg-prova-surface-muted rounded-xl p-3.5 border border-prova-line dark:border-prova-line">
               <span className={`${STATUS_CONFIG[detail.status]?.cls ?? 'badge-neutral'}`}>
                 {STATUS_CONFIG[detail.status]?.label}
               </span>
-              <span className="font-bold text-[#1E293B] dark:text-slate-100">
+              <span className="font-bold text-prova-ink-900 dark:text-prova-ink-100">
                 {detail.total_score != null
-                  ? <>{detail.total_score} <span className="text-[#8490b0] dark:text-slate-400 font-normal">/ {totalPossible} pts</span></>
-                  : <span className="text-[#8490b0] dark:text-slate-400 font-normal">Em correção</span>}
+                  ? <>{detail.total_score} <span className="text-prova-ink-500 dark:text-prova-ink-400 font-normal">/ {totalPossible} pts</span></>
+                  : <span className="text-prova-ink-500 dark:text-prova-ink-400 font-normal">Em correção</span>}
               </span>
             </div>
 
@@ -595,31 +595,31 @@ export default function SubmissionsPage() {
               const ov = overrides[ans.id] ?? { score: '', feedback: '' }
 
               return (
-                <div key={ans.id} className="border border-[#edf0fb] dark:border-[#464554] rounded-xl p-4 space-y-3">
+                <div key={ans.id} className="border border-prova-line dark:border-prova-line rounded-xl p-4 space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-[#1E293B] dark:text-slate-100">
+                    <span className="text-sm font-semibold text-prova-ink-900 dark:text-prova-ink-100">
                       Questão {i + 1}
-                      <span className="text-[#8490b0] dark:text-slate-400 font-normal ml-1.5">· {eq.points} pts</span>
+                      <span className="text-prova-ink-500 dark:text-prova-ink-400 font-normal ml-1.5">· {eq.points} pts</span>
                     </span>
                     {ans.score != null && (
-                      <span className="text-sm font-bold text-[#2845b5]">{ans.score} pts</span>
+                      <span className="text-sm font-bold text-prova-primary">{ans.score} pts</span>
                     )}
                   </div>
 
-                  <div className="text-sm text-[#374060] dark:text-slate-300 rich-statement" dangerouslySetInnerHTML={{ __html: q.statement }} />
+                  <div className="text-sm text-prova-ink-700 dark:text-prova-ink-300 rich-statement" dangerouslySetInnerHTML={{ __html: q.statement }} />
 
                   {q.question_type !== 'essay' ? (
                     <div className="space-y-1">
                       {seededShuffle([...q.options], detail.student_id + eq.id).map((opt, j) => (
                         <div key={opt.id} className={`text-xs flex gap-2 px-3 py-2 rounded-lg ${
-                          opt.is_correct ? 'bg-emerald-50 text-emerald-800 font-medium' :
-                          ans.selected_option_id === opt.id ? 'bg-red-50 text-red-700' : 'text-[#6b7a9a] bg-[#f7f9ff] dark:bg-[#1d1f27]'
+                          opt.is_correct ? 'bg-prova-success-soft text-prova-success font-medium' :
+                          ans.selected_option_id === opt.id ? 'bg-prova-danger-soft text-prova-danger' : 'text-prova-ink-500 bg-prova-surface-muted dark:bg-prova-surface-muted'
                         }`}>
                           <span className="font-medium shrink-0">{LETTERS[j]})</span>
                           <span className="flex-1 rich-statement" dangerouslySetInnerHTML={{ __html: opt.text }} />
-                          {opt.is_correct && <span className="shrink-0 font-semibold text-emerald-700">✓</span>}
-                          {ans.selected_option_id === opt.id && !opt.is_correct && <span className="shrink-0 text-red-500">← aluno</span>}
-                          {ans.selected_option_id === opt.id && opt.is_correct && <span className="shrink-0 text-emerald-600">← aluno ✓</span>}
+                          {opt.is_correct && <span className="shrink-0 font-semibold text-prova-success">✓</span>}
+                          {ans.selected_option_id === opt.id && !opt.is_correct && <span className="shrink-0 text-prova-danger">← aluno</span>}
+                          {ans.selected_option_id === opt.id && opt.is_correct && <span className="shrink-0 text-prova-success">← aluno ✓</span>}
                         </div>
                       ))}
                     </div>
@@ -627,33 +627,33 @@ export default function SubmissionsPage() {
                     <>
                       {ans.essay_image_base64 && (
                         <div className="mb-3">
-                          <p className="text-[10px] font-semibold text-[#8490b0] dark:text-slate-400 uppercase tracking-wide mb-1.5">
+                          <p className="text-[10px] font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide mb-1.5">
                             Foto da redação
-                            <span className="ml-2 normal-case font-normal text-[#b0bbd8]">— clique para ampliar</span>
+                            <span className="ml-2 normal-case font-normal text-prova-ink-400">— clique para ampliar</span>
                           </p>
                           <img
                             src={ans.essay_image_base64}
                             alt="Foto da redação do aluno"
                             onClick={() => setLightboxSrc(ans.essay_image_base64!)}
-                            className="w-full max-h-72 object-contain rounded-xl border border-[#edf0fb] dark:border-[#464554] bg-gray-50 dark:bg-[#2a2d38] cursor-zoom-in hover:opacity-90 transition-opacity"
+                            className="w-full max-h-72 object-contain rounded-xl border border-prova-line dark:border-prova-line bg-prova-surface-muted dark:bg-prova-surface-muted cursor-zoom-in hover:opacity-90 transition-opacity"
                           />
                         </div>
                       )}
-                      <div className="bg-[#f7f9ff] dark:bg-[#1d1f27] rounded-xl px-4 py-3 border border-[#edf0fb] dark:border-[#464554]">
-                        <p className="text-[10px] font-semibold text-[#8490b0] dark:text-slate-400 uppercase tracking-wide mb-1.5">
+                      <div className="bg-prova-surface-muted dark:bg-prova-surface-muted rounded-xl px-4 py-3 border border-prova-line dark:border-prova-line">
+                        <p className="text-[10px] font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide mb-1.5">
                           {ans.essay_image_base64 ? 'Transcrição da IA' : 'Resposta do aluno'}
                         </p>
-                        <p className="text-sm text-[#374060] dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
-                          {ans.essay_text || <span className="italic text-[#9da5bc]">Sem resposta</span>}
+                        <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300 leading-relaxed whitespace-pre-wrap">
+                          {ans.essay_text || <span className="italic text-prova-ink-400">Sem resposta</span>}
                         </p>
                       </div>
 
                       {ans.ai_feedback && (
-                        <div className="bg-slate-50 rounded-xl px-4 py-3 border border-[#e5edff]">
-                          <p className="text-[10px] font-semibold text-[#5a78c0] uppercase tracking-wide mb-1.5">
+                        <div className="bg-prova-surface-muted rounded-xl px-4 py-3 border border-prova-line">
+                          <p className="text-[10px] font-semibold text-prova-primary uppercase tracking-wide mb-1.5">
                             {ans.is_auto_corrected ? 'Feedback da IA' : 'Observação'}
                           </p>
-                          <p className="text-sm text-[#374060] dark:text-slate-300">{ans.ai_feedback}</p>
+                          <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300">{ans.ai_feedback}</p>
                         </div>
                       )}
 
@@ -661,7 +661,7 @@ export default function SubmissionsPage() {
                       {ans.essay_image_base64 && (
                         <button
                           onClick={() => handleAiCorrect(detail.id, ans.id)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-sm bg-slate-600 hover:bg-slate-700 text-white transition-colors"
+                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-sm bg-prova-primary hover:bg-prova-primary text-white transition-colors"
                         >
                           <span>✨</span>
                           {ans.is_auto_corrected ? 'Re-corrigir redação com IA' : 'Corrigir redação com IA'}

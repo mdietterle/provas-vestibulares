@@ -180,68 +180,68 @@ function QuestionImportPanel() {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-5">
+    <div className="bg-white rounded-xl border border-[prova-line] p-5">
       <div className="mb-4">
-        <h2 className="text-base font-bold text-[#1E293B]">Importação de Questões</h2>
-        <p className="text-sm text-[#64748B]">
+        <h2 className="text-base font-bold text-[prova-ink-900]">Importação de Questões</h2>
+        <p className="text-sm text-[prova-ink-500]">
           Importação em massa de bancos de vestibulares para a plataforma. Exclusivo do proprietário do sistema.
           A operação é idempotente — rodar de novo não duplica questões já carregadas.
         </p>
       </div>
 
       <div className="max-w-xl">
-        <label className="block text-xs font-semibold text-[#334155] mb-1.5">Universidade</label>
+        <label className="block text-xs font-semibold text-[prova-ink-700] mb-1.5">Universidade</label>
         <select
           value={selectedKey}
           onChange={e => setSelectedKey(e.target.value)}
-          className="w-full border border-[#c5c5d3] rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
+          className="w-full border border-[prova-ink-500] rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-prova-primary-soft0 focus:ring-1 focus:ring-prova-primary-soft0 disabled:opacity-50"
         >
           {IMPORT_SOURCES.map(src => (
             <option key={src.key} value={src.key}>{src.label}</option>
           ))}
         </select>
-        <p className="text-xs text-[#64748B] mt-1.5">{selected.description}</p>
+        <p className="text-xs text-[prova-ink-500] mt-1.5">{selected.description}</p>
 
         <div className="mt-4 flex items-center gap-3">
           <div>
-            <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1 tracking-wider">Ano Inicial</label>
+            <label className="block text-[10px] uppercase font-bold text-[prova-ink-500] mb-1 tracking-wider">Ano Inicial</label>
             <input
               type="number"
               value={sinceYear}
               onChange={e => setSinceYear(e.target.value ? Number(e.target.value) : '')}
-              className="w-28 border border-[#E2E8F0] rounded-md px-3 py-1.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="w-28 border border-[prova-line] rounded-md px-3 py-1.5 text-sm outline-none focus:border-prova-primary-soft0 focus:ring-1 focus:ring-prova-primary-soft0"
               placeholder="Ex: 2019"
             />
           </div>
-          <span className="text-[#a0a3af] mt-5">-</span>
+          <span className="text-[prova-ink-500] mt-5">-</span>
           <div>
-            <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1 tracking-wider">Ano Final</label>
+            <label className="block text-[10px] uppercase font-bold text-[prova-ink-500] mb-1 tracking-wider">Ano Final</label>
             <input
               type="number"
               value={untilYear}
               onChange={e => setUntilYear(e.target.value ? Number(e.target.value) : '')}
-              className="w-28 border border-[#E2E8F0] rounded-md px-3 py-1.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="w-28 border border-[prova-line] rounded-md px-3 py-1.5 text-sm outline-none focus:border-prova-primary-soft0 focus:ring-1 focus:ring-prova-primary-soft0"
               placeholder="Ex: 2026"
             />
           </div>
         </div>
-        <p className="text-xs text-[#9ca3af] mt-1">
+        <p className="text-xs text-[prova-ink-500] mt-1">
           Limita a importação para provas dentro do intervalo especificado (depende de suporte no importador). Deixe em branco para importar tudo.
         </p>
 
         {supportsVersions && (
           <div className="mt-3">
-            <label className="block text-xs font-semibold text-[#94a3b8] mb-1">Versão da prova</label>
+            <label className="block text-xs font-semibold text-[prova-ink-500] mb-1">Versão da prova</label>
             <select
               value={selectedExamName}
               onChange={e => setSelectedExamName(e.target.value)}
-              className="w-full rounded-lg border border-[#475569] bg-[#1e293b] px-3 py-2 text-sm text-[#e2e8f0] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-[prova-ink-700] bg-[prova-ink-900] px-3 py-2 text-sm text-[prova-line] focus:border-prova-primary-soft0 focus:ring-1 focus:ring-prova-primary-soft0 focus:outline-none"
               disabled={examVersions.length === 0}
             >
               <option value="">{examVersions.length === 0 ? 'Nenhuma versão disponível para este ano' : 'Todas as versões'}</option>
               {examVersions.map(v => <option key={v} value={v}>{v}</option>)}
             </select>
-            <p className="text-xs text-[#9ca3af] mt-1">
+            <p className="text-xs text-[prova-ink-500] mt-1">
               {examVersions.length === 0
                 ? 'Nenhuma versão encontrada no banco para o ano selecionado. A importação buscará todas as versões disponíveis.'
                 : 'Selecione uma versão específica para importar apenas essa edição.'}
@@ -250,12 +250,12 @@ function QuestionImportPanel() {
         )}
 
 
-        <label className="mt-3 flex items-center gap-2 text-sm text-[#cbd5e1] cursor-pointer select-none">
+        <label className="mt-3 flex items-center gap-2 text-sm text-[prova-ink-500] cursor-pointer select-none">
           <input
             type="checkbox"
             checked={forceReimport}
             onChange={e => setForceReimport(e.target.checked)}
-            className="rounded border-[#475569] bg-[#1e293b] text-blue-600 focus:ring-blue-500 focus:ring-offset-0"
+            className="rounded border-[prova-ink-700] bg-[prova-ink-900] text-blue-600 focus:ring-prova-primary-soft0 focus:ring-offset-0"
           />
           Forçar reimportação (apaga questões existentes antes de importar)
         </label>
@@ -264,14 +264,14 @@ function QuestionImportPanel() {
           <button
             onClick={() => handleImport(selected)}
             disabled={running === selected.key}
-            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-600 text-white text-sm font-semibold hover:bg-[#001a54] transition-colors disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-prova-ink-500 text-white text-sm font-semibold hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
           >
             {running === selected.key ? 'Importando…' : 'Importar'}
           </button>
           <button
             onClick={() => handleDelete(selected)}
             disabled={running === selected.key}
-            className="flex items-center justify-center px-3 py-2 rounded-lg border border-red-200 dark:border-red-800/60 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 text-sm font-semibold hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors disabled:opacity-50"
+            className="flex items-center justify-center px-3 py-2 rounded-lg border border-red-200 dark:border-red-800/60 text-prova-danger dark:text-prova-danger-soft bg-prova-danger-soft dark:bg-red-900/30 text-sm font-semibold hover:bg-prova-danger-soft dark:hover:bg-red-900/50 transition-colors disabled:opacity-50"
             title={`Remover questões de ${selected.label}`}
           >
             Remover
@@ -285,19 +285,19 @@ function QuestionImportPanel() {
             <>
               {task && task.status === 'running' && (
                 <div className="mt-4">
-                  <MiniBar value={task.current} max={task.total} color="bg-emerald-500" />
+                  <MiniBar value={task.current} max={task.total} color="bg-prova-success-500" />
                   {task.items_done != null && (
-                    <p className="mt-1 text-xs font-semibold text-[#1E293B]">
+                    <p className="mt-1 text-xs font-semibold text-[prova-ink-900]">
                       {task.items_done} questões importadas
                     </p>
                   )}
-                  <div className="mt-2 text-xs text-[#64748B] max-h-40 overflow-y-auto space-y-1">
+                  <div className="mt-2 text-xs text-[prova-ink-500] max-h-40 overflow-y-auto space-y-1">
                     {[...task.logs].reverse().map((l, idx) => <p key={idx} className="truncate" title={l.message}>{l.message}</p>)}
                   </div>
                 </div>
               )}
               {msg && (!task || task.status !== 'running') && (
-                <p className={`mt-3 text-sm font-medium ${msg.ok ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                <p className={`mt-3 text-sm font-medium ${msg.ok ? 'text-prova-success dark:text-prova-success-soft' : 'text-prova-danger dark:text-prova-danger-soft'}`}>
                   {msg.text}
                 </p>
               )}
@@ -386,36 +386,36 @@ function GenericPdfUploadPanel() {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-5">
+    <div className="bg-white rounded-xl border border-[prova-line] p-5">
       <div className="mb-4">
-        <h2 className="text-base font-bold text-[#1E293B]">Importar prova via PDF</h2>
-        <p className="text-sm text-[#64748B]">
+        <h2 className="text-base font-bold text-[prova-ink-900]">Importar prova via PDF</h2>
+        <p className="text-sm text-[prova-ink-500]">
           Envie o PDF da prova e, opcionalmente, o gabarito. Selecione o vestibular e o ano correspondente.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-4">
-        <label className="text-xs font-semibold text-[#334155]">
+        <label className="text-xs font-semibold text-[prova-ink-700]">
           Vestibular
           <select
             value={examType}
             onChange={e => setExamType(e.target.value)}
-            className="mt-1 w-full border border-[#c5c5d3] rounded-lg px-2 py-1.5 text-sm"
+            className="mt-1 w-full border border-[prova-ink-500] rounded-lg px-2 py-1.5 text-sm"
           >
             {PDF_UPLOAD_VESTIBULARES.map(v => (
               <option key={v.key} value={v.key}>{v.label}</option>
             ))}
           </select>
         </label>
-        <label className="text-xs font-semibold text-[#334155]">
+        <label className="text-xs font-semibold text-[prova-ink-700]">
           Ano
           <input
             type="number"
             value={year}
             onChange={e => setYear(Number(e.target.value))}
-            className="mt-1 w-full border border-[#c5c5d3] rounded-lg px-2 py-1.5 text-sm"
+            className="mt-1 w-full border border-[prova-ink-500] rounded-lg px-2 py-1.5 text-sm"
           />
         </label>
-        <label className="text-xs font-semibold text-[#334155]">
+        <label className="text-xs font-semibold text-[prova-ink-700]">
           PDF da prova
           <input
             type="file"
@@ -424,7 +424,7 @@ function GenericPdfUploadPanel() {
             className="mt-1 block w-full text-xs"
           />
         </label>
-        <label className="text-xs font-semibold text-[#334155]">
+        <label className="text-xs font-semibold text-[prova-ink-700]">
           Gabarito (opcional)
           <input
             type="file"
@@ -434,31 +434,31 @@ function GenericPdfUploadPanel() {
           />
         </label>
       </div>
-      <label className="flex items-center gap-2 text-sm text-[#334155] mb-3 cursor-pointer select-none">
+      <label className="flex items-center gap-2 text-sm text-[prova-ink-700] mb-3 cursor-pointer select-none">
         <input
           type="checkbox"
           checked={forceReimport}
           onChange={e => setForceReimport(e.target.checked)}
-          className="rounded border-[#c5c5d3] text-blue-600 focus:ring-blue-500"
+          className="rounded border-[prova-ink-500] text-blue-600 focus:ring-prova-primary-soft0"
         />
         Forçar reimportação (apaga questões existentes antes de importar)
       </label>
       <button
         onClick={handleSubmit}
         disabled={submitting}
-        className="px-4 py-2 rounded-lg bg-slate-600 text-white text-sm font-semibold hover:bg-[#001a54] transition-colors disabled:opacity-50"
+        className="px-4 py-2 rounded-lg bg-prova-ink-500 text-white text-sm font-semibold hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
       >
         {submitting ? 'Importando… isso pode levar alguns minutos' : 'Importar PDF'}
       </button>
-      {error && <p className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="mt-3 text-sm font-medium text-prova-danger dark:text-prova-danger-soft">{error}</p>}
       {result && (
-        <div className="mt-3 text-sm text-[#1E293B] bg-[#EFF6FF] rounded-lg p-3">
+        <div className="mt-3 text-sm text-[prova-ink-900] bg-[prova-primary-soft] rounded-lg p-3">
           <p className="font-semibold">{result.exam_name ?? result.exam_type}</p>
           <p>
             {result.total_added ?? 0} questões importadas · {result.skipped_existing ?? 0} já existiam · {result.total_parsed ?? 0} lidas do PDF.
           </p>
           {(result.parse_errors?.length ?? 0) > 0 && (
-            <p className="text-slate-700 dark:text-slate-400 mt-1">
+            <p className="text-prova-ink-700 dark:text-prova-ink-400 mt-1">
               Não foi possível extrair as alternativas das questões: {result.parse_errors!.join(', ')}. Revise manualmente.
             </p>
           )}
@@ -524,41 +524,41 @@ function BatchImportPanel() {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-5">
+    <div className="bg-white rounded-xl border border-[prova-line] p-5">
       <div className="mb-4">
-        <h2 className="text-base font-bold text-[#1E293B]">Importação em Lote</h2>
-        <p className="text-sm text-[#64748B]">
+        <h2 className="text-base font-bold text-[prova-ink-900]">Importação em Lote</h2>
+        <p className="text-sm text-[prova-ink-500]">
           Selecione um ano e marque os vestibulares para importar em sequência. Erros individuais não interrompem o lote.
         </p>
       </div>
 
       <div className="flex items-center gap-3 mb-4">
         <div>
-          <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1 tracking-wider">Ano</label>
+          <label className="block text-[10px] uppercase font-bold text-[prova-ink-500] mb-1 tracking-wider">Ano</label>
           <input
             type="number"
             value={year}
             onChange={e => setYear(Number(e.target.value))}
-            className="w-28 border border-[#E2E8F0] rounded-md px-3 py-1.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            className="w-28 border border-[prova-line] rounded-md px-3 py-1.5 text-sm outline-none focus:border-prova-primary-soft0 focus:ring-1 focus:ring-prova-primary-soft0"
           />
         </div>
-        <label className="flex items-center gap-2 text-sm text-[#334155] cursor-pointer select-none mt-5">
+        <label className="flex items-center gap-2 text-sm text-[prova-ink-700] cursor-pointer select-none mt-5">
           <input
             type="checkbox"
             checked={forceReimport}
             onChange={e => setForceReimport(e.target.checked)}
-            className="rounded border-[#c5c5d3] text-blue-600 focus:ring-blue-500"
+            className="rounded border-[prova-ink-500] text-blue-600 focus:ring-prova-primary-soft0"
           />
           Forçar reimportação
         </label>
       </div>
 
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-xs font-semibold text-[#334155]">Vestibulares ({selected.size}/{PDF_UPLOAD_VESTIBULARES.length})</span>
+        <span className="text-xs font-semibold text-[prova-ink-700]">Vestibulares ({selected.size}/{PDF_UPLOAD_VESTIBULARES.length})</span>
         <button
           onClick={selectAll}
           disabled={running}
-          className="text-xs text-blue-600 hover:text-blue-800 font-medium disabled:opacity-50"
+          className="text-xs text-blue-600 hover:text-prova-primary font-medium disabled:opacity-50"
         >
           {selected.size === PDF_UPLOAD_VESTIBULARES.length ? 'Desmarcar todos' : 'Selecionar todos'}
         </button>
@@ -570,15 +570,15 @@ function BatchImportPanel() {
             key={v.key}
             className={`flex items-center gap-2 px-2 py-1.5 rounded-md border text-xs cursor-pointer select-none transition-colors ${
               selected.has(v.key)
-                ? 'border-blue-500 bg-blue-50 text-blue-800'
-                : 'border-[#E2E8F0] text-[#475569] hover:border-blue-300'
+                ? 'border-prova-primary-soft0 bg-prova-primary-soft text-prova-primary'
+                : 'border-[prova-line] text-[prova-ink-700] hover:border-blue-300'
             } ${running ? 'opacity-50 pointer-events-none' : ''}`}
           >
             <input
               type="checkbox"
               checked={selected.has(v.key)}
               onChange={() => toggle(v.key)}
-              className="rounded border-[#c5c5d3] text-blue-600 focus:ring-blue-500 focus:ring-offset-0"
+              className="rounded border-[prova-ink-500] text-blue-600 focus:ring-prova-primary-soft0 focus:ring-offset-0"
             />
             {v.label}
           </label>
@@ -588,7 +588,7 @@ function BatchImportPanel() {
       <button
         onClick={handleBatchImport}
         disabled={running || selected.size === 0}
-        className="px-4 py-2 rounded-lg bg-slate-600 text-white text-sm font-semibold hover:bg-[#001a54] transition-colors disabled:opacity-50"
+        className="px-4 py-2 rounded-lg bg-prova-ink-500 text-white text-sm font-semibold hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
       >
         {running ? 'Importando…' : `Importar ${selected.size} vestibular(es)`}
       </button>
@@ -597,28 +597,28 @@ function BatchImportPanel() {
         <div className="mt-4">
           {task.status === 'running' && (
             <>
-              <MiniBar value={task.current} max={task.total} color="bg-emerald-500" />
+              <MiniBar value={task.current} max={task.total} color="bg-prova-success-500" />
               {task.items_done != null && (
-                <p className="mt-1 text-xs font-semibold text-[#1E293B]">
+                <p className="mt-1 text-xs font-semibold text-[prova-ink-900]">
                   {task.items_done} questões importadas
                 </p>
               )}
             </>
           )}
-          <div className="mt-2 text-xs text-[#64748B] max-h-48 overflow-y-auto space-y-1 font-mono">
+          <div className="mt-2 text-xs text-[prova-ink-500] max-h-48 overflow-y-auto space-y-1 font-mono">
             {[...task.logs].reverse().map((l, idx) => (
-              <p key={idx} className={`${l.message.startsWith('❌') ? 'text-red-600' : l.message.startsWith('✅') ? 'text-green-700' : ''}`}>
+              <p key={idx} className={`${l.message.startsWith('❌') ? 'text-prova-danger' : l.message.startsWith('✅') ? 'text-prova-success' : ''}`}>
                 {l.message}
               </p>
             ))}
           </div>
           {task.status === 'completed' && task.result && (
-            <p className="mt-2 text-sm font-medium text-green-700">
+            <p className="mt-2 text-sm font-medium text-prova-success">
               ✅ {task.result.success_count}/{task.result.total_vestibulares} OK · {task.result.total_added} questões · {task.result.errors?.length ?? 0} erros
             </p>
           )}
           {task.status === 'error' && (
-            <p className="mt-2 text-sm font-medium text-red-600">❌ {task.error}</p>
+            <p className="mt-2 text-sm font-medium text-prova-danger">❌ {task.error}</p>
           )}
         </div>
       )}
@@ -629,11 +629,11 @@ function BatchImportPanel() {
 
 export default function OwnerImportersPage() {
   return (
-    <div className="min-h-screen bg-[#F4F6F9] pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[prova-surface-soft] pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#1E293B]">Importadores e Banco</h1>
-          <p className="text-sm text-[#64748B] mt-1">Gerencie a carga de questões e provas no banco de dados.</p>
+          <h1 className="text-2xl font-bold text-[prova-ink-900]">Importadores e Banco</h1>
+          <p className="text-sm text-[prova-ink-500] mt-1">Gerencie a carga de questões e provas no banco de dados.</p>
         </div>
         <BatchImportPanel />
         <QuestionImportPanel />

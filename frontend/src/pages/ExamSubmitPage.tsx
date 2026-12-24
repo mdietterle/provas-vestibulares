@@ -57,12 +57,12 @@ function EssayInput({
 
   return (
     <div>
-      <div className="flex gap-1 mb-3 bg-gray-100 rounded-lg p-1 w-fit">
+      <div className="flex gap-1 mb-3 bg-prova-surface-muted rounded-lg p-1 w-fit">
         <button
           type="button"
           onClick={() => setTab('text')}
           className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-            tab === 'text' ? 'bg-white shadow text-[#1E293B]' : 'text-gray-500 hover:text-gray-700'
+            tab === 'text' ? 'bg-prova-surface shadow text-prova-ink-900' : 'text-prova-ink-500 hover:text-prova-ink-700'
           }`}
         >
           ✏️ Digitar resposta
@@ -71,7 +71,7 @@ function EssayInput({
           type="button"
           onClick={() => setTab('image')}
           className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-            tab === 'image' ? 'bg-white shadow text-[#1E293B]' : 'text-gray-500 hover:text-gray-700'
+            tab === 'image' ? 'bg-prova-surface shadow text-prova-ink-900' : 'text-prova-ink-500 hover:text-prova-ink-700'
           }`}
         >
           📷 Foto da redação
@@ -92,20 +92,20 @@ function EssayInput({
               <img
                 src={essayImage}
                 alt="Foto da redação"
-                className="w-full max-h-80 object-contain rounded-xl border border-gray-200 bg-gray-50"
+                className="w-full max-h-80 object-contain rounded-xl border border-prova-line bg-prova-surface-muted"
               />
               <button
                 type="button"
                 onClick={() => { onImageChange(undefined); setTab('text') }}
-                className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-red-600 transition-colors"
+                className="absolute top-2 right-2 bg-prova-danger text-white rounded-full w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-prova-danger transition-colors"
               >
                 ×
               </button>
-              <p className="text-xs text-gray-500 mt-2 text-center">Imagem enviada. A IA irá ler e corrigir a redação.</p>
+              <p className="text-xs text-prova-ink-500 mt-2 text-center">Imagem enviada. A IA irá ler e corrigir a redação.</p>
             </div>
           ) : (
             <label
-              className="flex flex-col items-center justify-center border-2 border-dashed border-[#c7d3f0] dark:border-[#464554] rounded-xl p-8 cursor-pointer hover:border-[#4f63d2] dark:hover:border-[#5b6fd8] hover:bg-[#f5f7ff] dark:hover:bg-[#1a2947] transition-all"
+              className="flex flex-col items-center justify-center border-2 border-dashed border-prova-primary-soft dark:border-prova-line rounded-xl p-8 cursor-pointer hover:border-prova-primary hover:bg-prova-primary-soft dark:hover:bg-prova-surface-muted transition-all"
               onDrop={handleDrop}
               onDragOver={e => e.preventDefault()}
             >
@@ -117,9 +117,9 @@ function EssayInput({
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
               />
               <div className="text-4xl mb-3">📷</div>
-              <p className="text-sm font-semibold text-[#374060] mb-1">Tirar foto ou escolher imagem</p>
-              <p className="text-xs text-gray-400">Arraste a imagem aqui ou clique para selecionar</p>
-              <p className="text-xs text-gray-400 mt-1">JPG, PNG, WebP • máx. 10 MB</p>
+              <p className="text-sm font-semibold text-prova-ink-700 mb-1">Tirar foto ou escolher imagem</p>
+              <p className="text-xs text-prova-ink-400">Arraste a imagem aqui ou clique para selecionar</p>
+              <p className="text-xs text-prova-ink-400 mt-1">JPG, PNG, WebP • máx. 10 MB</p>
             </label>
           )}
         </div>
@@ -295,20 +295,20 @@ export default function ExamSubmitPage() {
     }
   }
 
-  if (loading) return <div className="text-center py-12 text-gray-400">Carregando...</div>
+  if (loading) return <div className="text-center py-12 text-prova-ink-400">Carregando...</div>
   if (!shuffledExam) return null
 
   // Issue #2: Full-screen success state after submission
   if (submitted) {
     return (
       <div className="max-w-3xl mx-auto flex flex-col items-center justify-center py-20 text-center">
-        <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-6">
-          <svg className="w-10 h-10 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <div className="w-20 h-20 rounded-full bg-prova-success-soft dark:bg-prova-surface-muted flex items-center justify-center mb-6">
+          <svg className="w-10 h-10 text-prova-success dark:text-prova-ink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC] mb-2">{alreadySubmitted ? 'Prova já entregue' : 'Prova entregue com sucesso!'}</h1>
-        <p className="text-[#64748B] dark:text-slate-400 mb-8 max-w-md">{alreadySubmitted ? 'Você já entregou esta prova. Acompanhe o resultado quando o professor liberar a nota.' : 'Sua prova foi enviada e está aguardando correção pelo professor. Você será notificado quando o resultado estiver disponível.'}</p>
+        <h1 className="text-2xl font-bold text-prova-ink-900 dark:text-prova-ink-100 mb-2">{alreadySubmitted ? 'Prova já entregue' : 'Prova entregue com sucesso!'}</h1>
+        <p className="text-prova-ink-500 dark:text-prova-ink-400 mb-8 max-w-md">{alreadySubmitted ? 'Você já entregou esta prova. Acompanhe o resultado quando o professor liberar a nota.' : 'Sua prova foi enviada e está aguardando correção pelo professor. Você será notificado quando o resultado estiver disponível.'}</p>
         <div className="flex gap-3">
           <button onClick={() => navigate('/exams')} className="btn-secondary px-6 py-2.5">Voltar para Provas</button>
           <button onClick={() => navigate(`/exams/${shuffledExam.id}/result`)} className="btn-primary px-6 py-2.5">Ver Resultado</button>
@@ -322,9 +322,9 @@ export default function ExamSubmitPage() {
 
   return (
     <div className="max-w-3xl pb-24">
-      <div className="card mb-6 bg-blue-50 border-blue-200">
-        <h1 className="text-xl font-bold text-blue-900">{shuffledExam.title}</h1>
-        <div className="flex gap-4 mt-2 text-sm text-blue-700">
+      <div className="card mb-6 bg-prova-primary-soft border-prova-primary-soft">
+        <h1 className="text-xl font-bold text-prova-ink-900">{shuffledExam.title}</h1>
+        <div className="flex gap-4 mt-2 text-sm text-prova-ink-500">
           <span>{shuffledExam.subject?.name}</span>
           <span>•</span>
           <span>{shuffledExam.class_?.name}</span>
@@ -339,7 +339,7 @@ export default function ExamSubmitPage() {
           const msLeft = dl.getTime() - now.getTime()
           const urgent = msLeft > 0 && msLeft < 3_600_000
           return (
-            <div className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-red-700' : 'text-blue-700'}`}>
+            <div className={`mt-2 flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-prova-danger' : 'text-prova-primary'}`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
               </svg>
@@ -348,7 +348,7 @@ export default function ExamSubmitPage() {
           )
         })()}
         {shuffledExam.instructions && (
-          <p className="mt-3 text-sm text-blue-800 italic">{shuffledExam.instructions}</p>
+          <p className="mt-3 text-sm text-prova-ink-700 italic">{shuffledExam.instructions}</p>
         )}
       </div>
 
@@ -361,23 +361,23 @@ export default function ExamSubmitPage() {
             <div
               key={eq.id}
               ref={el => { if (el) questionRefs.current.set(eq.id, el); else questionRefs.current.delete(eq.id) }}
-              className={`card transition-colors ${unansweredIds.has(eq.id) ? 'ring-2 ring-amber-400 dark:ring-amber-500' : ''}`}
+              className={`card transition-colors ${unansweredIds.has(eq.id) ? 'ring-2 ring-prova-amber-500 dark:ring-prova-amber-500' : ''}`}
             >
               <div className="flex justify-between items-start mb-3 gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-prova-ink-700">
                     Questão {i + 1}
-                    <span className="text-gray-400 font-normal text-sm ml-2">({eq.points} pts)</span>
+                    <span className="text-prova-ink-400 font-normal text-sm ml-2">({eq.points} pts)</span>
                   </span>
                   {source && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-300 border border-prova-primary-soft dark:border-prova-line">
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" /></svg>
                       {source}
                     </span>
                   )}
                 </div>
                 {ans && (
-                  <span className="badge bg-green-100 text-green-700 text-xs shrink-0">Respondida</span>
+                  <span className="badge bg-prova-success-soft text-prova-success text-xs shrink-0">Respondida</span>
                 )}
               </div>
               {q.image_base64 && (
@@ -387,7 +387,7 @@ export default function ExamSubmitPage() {
                   className="mb-4 rounded-lg border max-h-64 object-contain"
                 />
               )}
-              <div className="rich-statement text-gray-900 mb-4" dangerouslySetInnerHTML={{ __html: stripStemOptionLetters(statement) }} />
+              <div className="rich-statement text-prova-ink-900 mb-4" dangerouslySetInnerHTML={{ __html: stripStemOptionLetters(statement) }} />
 
               {q.question_type === 'summation' ? (
                 <div className="space-y-2">
@@ -398,26 +398,26 @@ export default function ExamSubmitPage() {
                       <label
                         key={opt.id}
                         className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-                          isChecked ? 'bg-orange-50 border-orange-400' : 'border-gray-200 hover:bg-gray-50'
+                          isChecked ? 'bg-prova-amber-soft border-prova-amber-500' : 'border-prova-line hover:bg-prova-surface-muted'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleProposition(eq.id, opt.order)}
-                          className="mt-0.5 accent-orange-600"
+                          className="mt-0.5 accent-prova-warning"
                           aria-label={`Proposição ${String(opt.order).padStart(2, '0')}: ${opt.text}`}
                         />
-                        <span className="font-mono font-bold text-sm shrink-0 w-6" style={{ color: isChecked ? '#c2410c' : '#9ca3af' }}>
+                        <span className="font-mono font-bold text-sm shrink-0 w-6" style={{ color: isChecked ? 'var(--color-prova-warning)' : 'var(--color-prova-ink-400)' }}>
                           {String(opt.order).padStart(2, '0')}
                         </span>
                         <span className="text-sm">{opt.text}</span>
                       </label>
                     )
                   })}
-                  <div className="mt-1 p-2 rounded-lg text-center" style={{ background: '#fff7ed' }}>
-                    <span className="text-xs text-orange-600 mr-2">Sua resposta:</span>
-                    <span className="font-mono font-bold text-lg" style={{ color: '#c2410c' }}>
+                  <div className="mt-1 p-2 rounded-lg text-center" style={{ background: 'var(--color-prova-amber-soft)' }}>
+                    <span className="text-xs text-prova-warning mr-2">Sua resposta:</span>
+                    <span className="font-mono font-bold text-lg" style={{ color: 'var(--color-prova-warning)' }}>
                       {String(Math.max(0, parseInt(ans?.essay_text ?? '0'))).padStart(2, '0')}
                     </span>
                   </div>
@@ -429,8 +429,8 @@ export default function ExamSubmitPage() {
                       key={opt.id}
                       className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
                         ans?.selected_option_id === opt.id
-                          ? 'bg-blue-50 border-blue-400'
-                          : 'border-gray-200 hover:bg-gray-50'
+                          ? 'bg-prova-primary-soft border-prova-primary'
+                          : 'border-prova-line hover:bg-prova-surface-muted'
                       }`}
                     >
                       <input
@@ -439,7 +439,7 @@ export default function ExamSubmitPage() {
                         value={opt.id}
                         checked={ans?.selected_option_id === opt.id}
                         onChange={() => setOption(eq.id, opt.id)}
-                        className="mt-0.5 accent-blue-600"
+                        className="mt-0.5 accent-prova-primary"
                         aria-label={`${LETTERS[j]}) ${opt.text}`}
                       />
                       <span className="text-sm">
@@ -465,8 +465,8 @@ export default function ExamSubmitPage() {
         })}
       </div>
 
-      <div className="sticky bottom-0 bg-white dark:bg-[var(--color-surface)] border-t mt-8 py-4 px-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] flex justify-between items-center gap-3 z-30">
-        <span className="text-sm text-gray-500 min-w-0 truncate">
+      <div className="sticky bottom-0 bg-prova-surface dark:bg-prova-surface border-t mt-8 py-4 px-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] flex justify-between items-center gap-3 z-30">
+        <span className="text-sm text-prova-ink-500 min-w-0 truncate">
           {answered} de {shuffledExam.exam_questions.length} respondidas
         </span>
         <button

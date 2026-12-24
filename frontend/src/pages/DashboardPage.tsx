@@ -15,7 +15,7 @@ import {
 } from './dashboard'
 import type { Tone } from './dashboard'
 
-function CircleProgress({ pct, size = 80, stroke = 7, color = '#f59e0b', label }: {
+function CircleProgress({ pct, size = 80, stroke = 7, color = 'var(--color-amber-600)', label }: {
   pct: number; size?: number; stroke?: number; color?: string; label?: string
 }) {
   const r = (size - stroke) / 2
@@ -24,13 +24,13 @@ function CircleProgress({ pct, size = 80, stroke = 7, color = '#f59e0b', label }
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E2E8F0" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-line)" strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke}
           strokeDasharray={`${dash} ${circ}`} strokeLinecap="round" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]" style={{ fontSize: size * 0.22 }}>{pct === 0 && !label ? '—' : `${pct}%`}</span>
-        {label && <span className="text-[#64748B] dark:text-slate-400" style={{ fontSize: size * 0.12 }}>{label}</span>}
+        <span className="font-bold text-prova-ink-900" style={{ fontSize: size * 0.22 }}>{pct === 0 && !label ? '—' : `${pct}%`}</span>
+        {label && <span className="text-prova-ink-500" style={{ fontSize: size * 0.12 }}>{label}</span>}
       </div>
     </div>
   )
@@ -38,15 +38,15 @@ function CircleProgress({ pct, size = 80, stroke = 7, color = '#f59e0b', label }
 
 function ActionTile({ to, icon, label, sub }: { to: string; icon: React.ReactNode; label: string; sub: string }) {
   return (
-    <Link to={to} className="flex items-center gap-4 bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-4 hover:border-[#b6c4ff] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947] transition-all group" style={{ boxShadow: '0 2px 12px rgba(0,35,111,0.04)' }}>
-      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#EFF6FF] dark:bg-slate-800 text-[#0d9488]">
+    <Link to={to} className="flex items-center gap-4 bg-prova-surface rounded-2xl border border-prova-line p-4 hover:border-prova-primary hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted transition-all group shadow-prova-card">
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-prova-surface-muted text-prova-teal-600">
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC]">{label}</p>
-        <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">{sub}</p>
+        <p className="text-sm font-semibold text-prova-ink-900">{label}</p>
+        <p className="text-xs text-prova-ink-500 mt-0.5">{sub}</p>
       </div>
-      <svg className="w-4 h-4 text-[#c5c5d3] group-hover:text-[#f59e0b] transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
+      <svg className="w-4 h-4 text-prova-ink-500 group-hover:text-prova-amber-600 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
     </Link>
   )
 }
@@ -56,8 +56,8 @@ function QuickAction({ to, icon, label, gradient }: { to: string; icon: React.Re
   return (
     <Link
       to={to}
-      className={gradient ? `${base} text-white` : `${base} bg-[#EFF6FF] text-[#0d9488]`}
-      style={gradient ? { background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' } : undefined}
+      className={gradient ? `${base} text-prova-bg` : `${base} bg-prova-surface-muted text-prova-teal-600`}
+      style={gradient ? { background: 'linear-gradient(135deg,var(--color-navy-900),var(--color-navy-700))' } : undefined}
     >
       {icon}
       {label}
@@ -80,14 +80,14 @@ function SubjectBar({ subject, count, max }: { subject: string; count: number; m
   const pct = max > 0 ? Math.round((count / max) * 100) : 0
   return (
     <div className="flex items-center gap-3">
-      <span className="text-xs text-[#334155] dark:text-slate-300 w-28 truncate shrink-0">{subject}</span>
-      <div className="flex-1 h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
+      <span className="text-xs text-prova-ink-700 dark:text-prova-ink-400 w-28 truncate shrink-0">{subject}</span>
+      <div className="flex-1 h-2 rounded-full bg-prova-line overflow-hidden">
         <div
           className="h-full rounded-full transition-all"
-          style={{ width: `${pct}%`, background: 'linear-gradient(90deg,#0d9488,#f59e0b)' }}
+          style={{ width: `${pct}%`, background: 'linear-gradient(90deg,var(--color-teal-600),var(--color-amber-600))' }}
         />
       </div>
-      <span className="text-xs font-semibold text-[#0d9488] w-6 text-right shrink-0">{count}</span>
+      <span className="text-xs font-semibold text-prova-teal-600 w-6 text-right shrink-0">{count}</span>
     </div>
   )
 }
@@ -117,7 +117,7 @@ function AdminDashboard() {
   const rawExamGrowth = stats?.monthly_exam_growth ?? []
   const chartData = ((chartMode === 'users' ? rawUserGrowth : rawExamGrowth) as unknown as Record<string, number>[]).slice(-chartRange)
   const chartValueKey = chartMode === 'users' ? 'new_users' : 'new_exams'
-  const chartColor = chartMode === 'users' ? '#f59e0b' : '#27c38a'
+  const chartColor = chartMode === 'users' ? 'var(--color-amber-600)' : 'var(--color-teal-600)'
   const chartTotal = chartData.reduce((s, d) => s + (Number((d as any)[chartValueKey]) || 0), 0)
   const userGrowthPct = growth.new_users_last_month > 0
     ? Math.round(((growth.new_users_this_month - growth.new_users_last_month) / growth.new_users_last_month) * 100)
@@ -130,7 +130,7 @@ function AdminDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <svg className="animate-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="animate-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-amber-600)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 12a9 9 0 1 1-6.219-8.56" />
         </svg>
       </div>
@@ -142,13 +142,13 @@ function AdminDashboard() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">Olá, {user?.name?.split(' ')[0]}! 👋</h1>
-          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-0.5 capitalize">{today}</p>
+          <h1 className="font-display text-2xl font-bold text-prova-ink-900">Olá, {user?.name?.split(' ')[0]}! 👋</h1>
+          <p className="text-sm text-prova-ink-500 mt-0.5 capitalize">{today}</p>
         </div>
         <div className="flex gap-3 flex-wrap">
           <button
             onClick={() => stats && exportDashboardReport(stats)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#E2E8F0] bg-white text-[#0d9488] hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-prova-line bg-prova-surface text-prova-success hover:bg-prova-success/10 transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Relatório Gerencial PDF
@@ -200,14 +200,14 @@ function AdminDashboard() {
         return (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Taxa de correção */}
-            <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5 flex items-center gap-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
-              <CircleProgress pct={subs.total > 0 ? correctionRate : 0} size={72} stroke={7} color={subs.total > 0 ? '#f59e0b' : '#9ca3af'} label={subs.total === 0 ? undefined : undefined} />
+            <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 flex items-center gap-5 shadow-prova-card">
+              <CircleProgress pct={subs.total > 0 ? correctionRate : 0} size={72} stroke={7} color={subs.total > 0 ? 'var(--color-warning)' : 'var(--color-ink-400)'} label={subs.total === 0 ? undefined : undefined} />
               <div>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 font-medium mb-0.5">Taxa de Correção</p>
-                <p className="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC]">
+                <p className="text-xs text-prova-ink-500 font-medium mb-0.5">Taxa de Correção</p>
+                <p className="text-sm font-semibold text-prova-ink-900">
                   {subs.total > 0 ? `${subs.done + subs.released} de ${subs.total} corrigidas` : '—'}
                 </p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-prova-ink-500 mt-0.5">
                   {subs.total > 0 ? `${subs.pending} aguardando` : 'Nenhuma submissão ainda'}
                 </p>
               </div>
@@ -215,33 +215,32 @@ function AdminDashboard() {
 
             {/* Saúde da escola */}
             <div
-              className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5 flex items-center gap-5"
-              style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}
+              className="bg-prova-surface rounded-2xl border border-prova-line p-5 flex items-center gap-5 shadow-prova-card"
               title="Média entre taxa de aprovação e taxa de entrega de cada turma (peso igual para as duas), depois calculada a média entre as turmas com dados."
             >
               <div className={`w-[72px] h-[72px] rounded-full flex items-center justify-center shrink-0 font-bold text-xl ${TONE_BADGE[healthTone]}`}>
                 {healthScore != null ? `${healthScore}` : '—'}
               </div>
               <div>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 font-medium mb-0.5">Saúde da Escola</p>
+                <p className="text-xs text-prova-ink-500 font-medium mb-0.5">Saúde da Escola</p>
                 <p className={`text-sm font-semibold ${TONE_TEXT[healthTone]}`}>{healthLabel}</p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-prova-ink-500 mt-0.5">
                   {classesWithData.length > 0 ? `${classesWithData.length} turmas com dados` : 'sem turmas com dados'}
                 </p>
               </div>
             </div>
 
             {/* Pendências críticas */}
-            <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5 flex items-center gap-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+            <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 flex items-center gap-5 shadow-prova-card">
               <div className={`w-[72px] h-[72px] rounded-full flex items-center justify-center shrink-0 font-bold text-2xl ${highAlerts > 0 ? TONE_BADGE.red : TONE_BADGE.green}`}>
                 {highAlerts > 0 ? highAlerts : '✓'}
               </div>
               <div>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 font-medium mb-0.5">Pendências Críticas</p>
+                <p className="text-xs text-prova-ink-500 font-medium mb-0.5">Pendências Críticas</p>
                 <p className={`text-sm font-semibold ${highAlerts > 0 ? TONE_TEXT.red : TONE_TEXT.green}`}>
                   {highAlerts > 0 ? `${highAlerts} alerta${highAlerts !== 1 ? 's' : ''} crítico${highAlerts !== 1 ? 's' : ''}` : (alerts.length > 0 ? `${alerts.length} alerta${alerts.length !== 1 ? 's' : ''}` : 'Tudo em dia')}
                 </p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-prova-ink-500 mt-0.5">
                   {((Array.isArray(monitoring?.alerts) ? monitoring!.alerts.length : 0)) > 0 ? `${monitoring!.alerts.length} alertas no total` : 'nenhum alerta'}
                 </p>
               </div>
@@ -251,7 +250,7 @@ function AdminDashboard() {
       })()}
 
       {/* Growth chart */}
-      <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+      <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
         <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
           <div>
             <div className="flex items-center gap-2">
@@ -262,23 +261,23 @@ function AdminDashboard() {
                 </span>
               )}
             </div>
-            <p className="text-2xl font-bold font-display text-[#1E293B] dark:text-[#F8FAFC] -mt-2">
+            <p className="text-2xl font-bold font-display text-prova-ink-900 -mt-2">
               {chartTotal}
-              <span className="text-sm font-normal text-[#64748B] dark:text-slate-400 ml-2">
+              <span className="text-sm font-normal text-prova-ink-500 ml-2">
                 {chartMode === 'users' ? 'novos usuários' : 'novas provas'} nos últimos {chartRange} meses
               </span>
             </p>
           </div>
           <div className="flex gap-2 flex-wrap">
             {/* Mode toggle */}
-            <div className="flex gap-1 p-1 rounded-xl bg-gray-100 dark:bg-[#1a2947]">
+            <div className="flex gap-1 p-1 rounded-xl bg-prova-surface-muted">
               {([['users', 'Usuários'], ['exams', 'Provas']] as const).map(([val, lbl]) => (
                 <button
                   key={val}
                   onClick={() => setChartMode(val)}
                   className={chartMode === val
-                    ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-[#464554] text-[#0d9488] dark:text-[#2dd4bf] shadow-sm'
-                    : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-500 dark:text-slate-400'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-prova-surface text-prova-teal-600 shadow-sm'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-prova-ink-500'
                   }
                 >
                   {lbl}
@@ -286,14 +285,14 @@ function AdminDashboard() {
               ))}
             </div>
             {/* Range toggle */}
-            <div className="flex gap-1 p-1 rounded-xl bg-gray-100 dark:bg-[#1a2947]">
+            <div className="flex gap-1 p-1 rounded-xl bg-prova-surface-muted">
               {([6, 12] as const).map(r => (
                 <button
                   key={r}
                   onClick={() => setChartRange(r)}
                   className={chartRange === r
-                    ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-[#464554] text-[#0d9488] dark:text-[#2dd4bf] shadow-sm'
-                    : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-500 dark:text-slate-400'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-prova-surface text-prova-teal-600 shadow-sm'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-prova-ink-500'
                   }
                 >
                   {r === 6 ? 'Semestral' : 'Anual'}
@@ -308,10 +307,10 @@ function AdminDashboard() {
       {/* Submission pipeline + Subject chart */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Submission pipeline */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Pipeline de Correções</SectionTitle>
-            <Link to="/corrections" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver todas →</Link>
+            <Link to="/corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver todas →</Link>
           </div>
           <div className="grid grid-cols-2 gap-3 mb-4">
             {(['pending','correcting','done','released'] as const).map(key => {
@@ -331,27 +330,27 @@ function AdminDashboard() {
           {subs.total > 0 && (
             <div>
               <div className="flex gap-0.5 h-2 rounded-full overflow-hidden">
-                {subs.pending > 0    && <div style={{ width: `${(subs.pending / subs.total) * 100}%`, background: '#9ca3af' }} />}
-                {subs.correcting > 0 && <div style={{ width: `${(subs.correcting / subs.total) * 100}%`, background: '#f59e0b' }} />}
-                {subs.done > 0       && <div style={{ width: `${(subs.done / subs.total) * 100}%`, background: '#3b82f6' }} />}
-                {subs.released > 0   && <div style={{ width: `${(subs.released / subs.total) * 100}%`, background: '#22c55e' }} />}
+                {subs.pending > 0    && <div className="bg-prova-surface-muted" style={{ width: `${(subs.pending / subs.total) * 100}%` }} />}
+                {subs.correcting > 0 && <div className="bg-prova-warning" style={{ width: `${(subs.correcting / subs.total) * 100}%` }} />}
+                {subs.done > 0       && <div className="bg-prova-primary" style={{ width: `${(subs.done / subs.total) * 100}%` }} />}
+                {subs.released > 0   && <div className="bg-prova-success" style={{ width: `${(subs.released / subs.total) * 100}%` }} />}
               </div>
-              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1.5">{subs.total} {subs.total !== 1 ? 'submissões' : 'submissão'} no total</p>
+              <p className="text-xs text-prova-ink-500 mt-1.5">{subs.total} {subs.total !== 1 ? 'submissões' : 'submissão'} no total</p>
             </div>
           )}
           {subs.total === 0 && (
-            <p className="text-xs text-[#9ca3af] dark:text-slate-500 text-center py-2">Nenhuma submissão ainda</p>
+            <p className="text-xs text-prova-ink-400 text-prova-ink-500 text-center py-2">Nenhuma submissão ainda</p>
           )}
         </div>
 
         {/* Exams per subject chart */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Provas por Matéria</SectionTitle>
-            <Link to="/exams" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver provas →</Link>
+            <Link to="/exams" className="text-xs font-semibold text-prova-warning hover:underline">Ver provas →</Link>
           </div>
           {(stats?.exams_by_subject ?? []).length === 0 ? (
-            <p className="text-xs text-[#9ca3af] dark:text-slate-500 text-center py-6">Nenhuma prova cadastrada</p>
+            <p className="text-xs text-prova-ink-400 text-prova-ink-500 text-center py-6">Nenhuma prova cadastrada</p>
           ) : (
             <div className="space-y-2.5">
               {(stats?.exams_by_subject ?? []).map(row => (
@@ -368,13 +367,13 @@ function AdminDashboard() {
       {/* Activity feed + Quick actions */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Recent activity */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="lg:col-span-2 bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Atividade Recente</SectionTitle>
-            <Link to="/corrections" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver correções →</Link>
+            <Link to="/corrections" className="text-xs font-semibold text-prova-warning hover:underline">Ver correções →</Link>
           </div>
           {(stats?.recent_activity ?? []).length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#c5c5d3] dark:border-[#464554] p-6 text-center text-sm text-[#64748B] dark:text-slate-400">
+            <div className="rounded-xl border border-dashed border-prova-line dark:border-prova-line p-6 text-center text-sm text-prova-ink-500">
               Nenhuma submissão recente.
             </div>
           ) : (
@@ -385,25 +384,25 @@ function AdminDashboard() {
                   ? formatDateTime(act.submitted_at)
                   : '—'
                 return (
-                  <div key={act.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#464554] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947] transition-colors">
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-[#eef2ff] text-[#0d9488] dark:bg-[#1e2547] dark:text-[#a5b4fc]">
+                  <div key={act.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-prova-line hover:bg-prova-surface-muted transition-colors">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-prova-primary-soft text-prova-primary dark:bg-prova-primary/20 dark:text-prova-primary">
                       {act.student_name.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#1E293B] dark:text-[#F8FAFC] truncate">{act.student_name}</p>
-                      <p className="text-xs text-[#64748B] dark:text-slate-400 truncate">{act.exam_title} · {act.subject_name}</p>
+                      <p className="text-sm font-medium text-prova-ink-900 truncate">{act.student_name}</p>
+                      <p className="text-xs text-prova-ink-500 truncate">{act.exam_title} · {act.subject_name}</p>
                     </div>
                     <div className="text-right shrink-0">
                       <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${TONE_BADGE[cfg.tone]}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${TONE_DOT[cfg.tone]}`} />
                         {cfg.label}
                       </span>
-                      <p className="text-xs text-[#9ca3af] dark:text-slate-500 mt-0.5">{date}</p>
+                      <p className="text-xs text-prova-ink-400 text-prova-ink-500 mt-0.5">{date}</p>
                     </div>
                     {act.total_score != null && (
                       <div className="text-right shrink-0 w-12">
-                        <span className="text-sm font-bold text-[#0d9488] dark:text-[#2dd4bf]">{act.total_score}</span>
-                        <span className="text-xs text-[#9ca3af] dark:text-slate-500"> pts</span>
+                        <span className="text-sm font-bold text-prova-success dark:text-prova-teal-600">{act.total_score}</span>
+                        <span className="text-xs text-prova-ink-400 text-prova-ink-500"> pts</span>
                       </div>
                     )}
                   </div>
@@ -416,20 +415,20 @@ function AdminDashboard() {
         {/* Right column: difficulty + quick access */}
         <div className="space-y-6">
           {/* Difficulty breakdown */}
-          <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+          <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
             <SectionTitle>Questões por Dificuldade</SectionTitle>
             <div className="space-y-2">
               {[
-                { key: 'easy',   label: 'Fácil',   tone: 'green' as Tone, fill: 'bg-green-500' },
-                { key: 'medium', label: 'Médio',   tone: 'amber' as Tone, fill: 'bg-slate-500' },
-                { key: 'hard',   label: 'Difícil', tone: 'red' as Tone,   fill: 'bg-red-500' },
+                { key: 'easy',   label: 'Fácil',   tone: 'green' as Tone, fill: 'bg-prova-success' },
+                { key: 'medium', label: 'Médio',   tone: 'amber' as Tone, fill: 'bg-prova-ink-400' },
+                { key: 'hard',   label: 'Difícil', tone: 'red' as Tone,   fill: 'bg-prova-danger' },
               ].map(d => (
                 <div key={d.key} className="flex items-center gap-2">
                   <span className={`text-xs font-medium w-14 shrink-0 ${TONE_TEXT[d.tone]}`}>{d.label}</span>
                   <div className={`flex-1 h-2 rounded-full overflow-hidden ${TONE_BG[d.tone]}`}>
                     <div className={`h-full rounded-full ${d.fill}`} style={{ width: `${diffPct(d.key)}%` }} />
                   </div>
-                  <span className="text-xs text-[#64748B] dark:text-slate-400 w-8 text-right shrink-0">
+                  <span className="text-xs text-prova-ink-500 w-8 text-right shrink-0">
                     {stats?.questions_by_difficulty?.[d.key] ?? 0}
                   </span>
                 </div>
@@ -448,9 +447,9 @@ function AdminDashboard() {
                 { to: '/exams',      label: 'Ver todas as Provas' },
                 { to: '/corrections', label: 'Painel de Correções' },
               ].map(item => (
-                <Link key={item.to} to={item.to} className="flex items-center justify-between px-4 py-2.5 rounded-lg bg-white dark:bg-[#1d1f27] border border-[#E2E8F0] dark:border-[#464554] text-sm text-[#1E293B] dark:text-[#F8FAFC] hover:bg-[#EFF6FF] dark:hover:bg-[#1a2947] hover:border-[#b6c4ff] dark:hover:border-[#464554] transition-colors">
+                <Link key={item.to} to={item.to} className="flex items-center justify-between px-4 py-2.5 rounded-lg bg-prova-surface border border-prova-line text-sm text-prova-ink-900 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted hover:border-prova-primary transition-colors">
                   {item.label}
-                  <svg className="w-4 h-4 text-[#64748B] dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  <svg className="w-4 h-4 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </Link>
               ))}
             </div>
@@ -489,8 +488,8 @@ function ProfessorDashboard() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">Olá, Prof. {user?.name?.split(' ')[0]}! 👋</h1>
-          <p className="text-sm mt-0.5 flex items-center gap-1.5 text-[#f59e0b] dark:text-[#b794f6]">
+          <h1 className="font-display text-2xl font-bold text-prova-ink-900">Olá, Prof. {user?.name?.split(' ')[0]}! 👋</h1>
+          <p className="text-sm mt-0.5 flex items-center gap-1.5 text-prova-amber-600 dark:text-prova-amber-600">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             {aiProgress > 0
               ? `Sua IA assistente já corrigiu ${aiProgress}% das provas desta semana`
@@ -532,29 +531,29 @@ function ProfessorDashboard() {
       {/* IA progress + provas */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Correções IA — arco + barras por turma */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="lg:col-span-2 bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg flex items-center justify-center text-white" style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)' }}>
+              <span className="w-7 h-7 rounded-lg flex items-center justify-center text-prova-bg" style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))' }}>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               </span>
-              <span className="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC]">Correções IA — Esta Semana</span>
+              <span className="text-sm font-semibold text-prova-ink-900">Correções IA — Esta Semana</span>
             </div>
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${TONE_BADGE.green}`}>Ao vivo</span>
           </div>
 
           <div className="flex items-center gap-6 mb-5">
-            <CircleProgress pct={aiProgress} size={88} stroke={8} color={hasData && weekSubmissions > 0 ? '#f59e0b' : '#9ca3af'} label={hasData && weekSubmissions > 0 ? 'corrigido' : undefined} />
+            <CircleProgress pct={aiProgress} size={88} stroke={8} color={hasData && weekSubmissions > 0 ? 'var(--color-amber-600)' : 'var(--color-ink-400)'} label={hasData && weekSubmissions > 0 ? 'corrigido' : undefined} />
             <div className="flex-1 space-y-1 text-sm">
-              <p className="text-[#334155] dark:text-slate-300">
+              <p className="text-prova-ink-700 dark:text-prova-ink-400">
                 {!hasData ? 'Carregando dados de correção…' : weekSubmissions === 0 ? 'Nenhuma entrega para corrigir esta semana.' : (
                   <>
-                    <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]">{aiProgress}%</span> das submissões desta semana já foram processadas pela IA.
+                    <span className="font-bold text-prova-ink-900">{aiProgress}%</span> das submissões desta semana já foram processadas pela IA.
                   </>
                 )}
               </p>
               {hasData && data!.correction_by_class && data!.correction_by_class.length > 0 && (
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                <p className="text-xs text-prova-ink-500">
                   {data!.correction_by_class.reduce((s, t) => s + t.corrigidos, 0)} de {data!.correction_by_class.reduce((s, t) => s + t.total, 0)} alunos corrigidos em {data!.correction_by_class.length} turma{data!.correction_by_class.length !== 1 ? 's' : ''}.
                 </p>
               )}
@@ -563,7 +562,7 @@ function ProfessorDashboard() {
 
           {/* Barras por turma */}
           {(data?.correction_by_class ?? []).length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#464554] p-4 text-center text-xs text-[#9ca3af] dark:text-slate-500">
+            <div className="rounded-xl border border-dashed border-prova-line p-4 text-center text-xs text-prova-ink-500">
               Nenhuma submissão registrada esta semana.
             </div>
           ) : (
@@ -571,11 +570,11 @@ function ProfessorDashboard() {
               {(data?.correction_by_class ?? []).map(t => (
                 <div key={t.turma}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-medium text-[#334155] dark:text-slate-300">{t.turma}</span>
-                    <span className="text-[#64748B] dark:text-slate-400">{t.corrigidos}/{t.total} alunos · <strong className={t.pct >= 80 ? TONE_TEXT.green : t.pct >= 50 ? TONE_TEXT.teal : TONE_TEXT.amber}>{t.pct}%</strong></span>
+                    <span className="font-medium text-prova-ink-700 dark:text-prova-ink-400">{t.turma}</span>
+                    <span className="text-prova-ink-500">{t.corrigidos}/{t.total} alunos · <strong className={t.pct >= 80 ? TONE_TEXT.green : t.pct >= 50 ? TONE_TEXT.teal : TONE_TEXT.amber}>{t.pct}%</strong></span>
                   </div>
-                  <div className="h-2 bg-[#E2E8F0] dark:bg-[#2d3748] rounded-full overflow-hidden">
-                    <div className="h-full rounded-full transition-all" style={{ width: `${t.pct}%`, background: t.pct >= 80 ? '#22c55e' : t.pct >= 50 ? '#f59e0b' : '#f59e0b' }} />
+                  <div className="h-2 bg-prova-line rounded-full overflow-hidden">
+                    <div className="h-full rounded-full transition-all" style={{ width: `${t.pct}%`, background: t.pct >= 80 ? 'var(--color-success)' : t.pct >= 50 ? 'var(--color-amber-600)' : 'var(--color-amber-600)' }} />
                   </div>
                 </div>
               ))}
@@ -584,26 +583,26 @@ function ProfessorDashboard() {
         </div>
 
         {/* Provas recentes */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-center justify-between mb-4">
             <SectionTitle>Provas Recentes</SectionTitle>
-            <Link to="/exams" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver todas →</Link>
+            <Link to="/exams" className="text-xs font-semibold text-prova-warning hover:underline">Ver todas →</Link>
           </div>
           <div className="space-y-2">
             {exams.length === 0 && (
-              <div className="rounded-xl border border-dashed border-[#c5c5d3] dark:border-[#464554] p-5 text-center text-sm text-[#64748B] dark:text-slate-400">
+              <div className="rounded-xl border border-dashed border-prova-line p-5 text-center text-sm text-prova-ink-500">
                 Nenhuma prova criada ainda.{' '}
-                <Link to="/exams" className="text-[#f59e0b] font-medium hover:underline">Criar →</Link>
+                <Link to="/exams" className="text-prova-amber-600 font-medium hover:underline">Criar →</Link>
               </div>
             )}
             {exams.map(exam => (
-              <Link key={exam.id} to={`/exams/${exam.id}`} className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] dark:border-[#464554] px-3 py-2.5 hover:border-[#b6c4ff] dark:hover:border-[#464554] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947] transition-colors">
-                <div className="w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center shrink-0 text-[#0d9488]">
+              <Link key={exam.id} to={`/exams/${exam.id}`} className="flex items-center gap-3 rounded-xl border border-prova-line px-3 py-2.5 hover:border-prova-primary hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted transition-colors">
+                <div className="w-8 h-8 rounded-lg bg-prova-surface-muted dark:bg-prova-surface-muted flex items-center justify-center shrink-0 text-prova-teal-600">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC] truncate">{exam.title}</p>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 truncate">{exam.subject?.name} · {exam.class_?.name}</p>
+                  <p className="text-sm font-semibold text-prova-ink-900 truncate">{exam.title}</p>
+                  <p className="text-xs text-prova-ink-500 truncate">{exam.subject?.name} · {exam.class_?.name}</p>
                 </div>
                 <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${TONE_BADGE.teal}`}>
                   {exam.exam_questions?.length ?? exam.question_count ?? 0}q
@@ -680,12 +679,12 @@ function StudentDashboard() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">Olá, {user?.name?.split(' ')[0]}! 👋</h1>
-          <p className="text-sm text-[#64748B] dark:text-slate-400 mt-0.5">
+          <h1 className="font-display text-2xl font-bold text-prova-ink-900">Olá, {user?.name?.split(' ')[0]}! 👋</h1>
+          <p className="text-sm text-prova-ink-500 mt-0.5">
             {loading
               ? 'Carregando avaliações…'
               : totalAssessments > 0
-                ? <>Você tem <span className="font-semibold text-[#0d9488]">{totalAssessments} avaliações</span> disponíveis
+                ? <>Você tem <span className="font-semibold text-prova-teal-600">{totalAssessments} avaliações</span> disponíveis
                   ({allExams.length} {allExams.length === 1 ? 'prova' : 'provas'}, {pendingSimulados.length} {pendingSimulados.length === 1 ? 'simulado' : 'simulados'}).</>
                 : 'Nenhuma avaliação disponível no momento.'}
           </p>
@@ -703,12 +702,12 @@ function StudentDashboard() {
       {/* Loading skeleton while server wakes up (Issue #3) */}
       {loading && (
         <div className="space-y-6 animate-pulse">
-          <div className="h-8 w-64 bg-gray-200 dark:bg-[#2a2d3a] rounded-lg" />
-          <div className="h-24 bg-gray-200 dark:bg-[#2a2d3a] rounded-2xl" />
+          <div className="h-8 w-64 bg-prova-surface-muted rounded-lg" />
+          <div className="h-24 bg-prova-surface-muted rounded-2xl" />
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-            {[1, 2, 3].map(i => <div key={i} className="h-32 bg-gray-200 dark:bg-[#2a2d3a] rounded-2xl" />)}
+            {[1, 2, 3].map(i => <div key={i} className="h-32 bg-prova-surface-muted rounded-2xl" />)}
           </div>
-          <div className="h-40 bg-gray-200 dark:bg-[#2a2d3a] rounded-2xl" />
+          <div className="h-40 bg-prova-surface-muted rounded-2xl" />
         </div>
       )}
 
@@ -717,17 +716,17 @@ function StudentDashboard() {
       {/* KPI cards */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Média geral */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-start justify-between mb-2">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${TONE_BADGE.green}`}>
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
             </div>
           </div>
-          <p className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">{avgGradeStr}</p>
-          <p className="text-sm text-[#334155] dark:text-slate-300 mt-0.5">Média Geral</p>
+          <p className="font-display text-2xl font-bold text-prova-ink-900">{avgGradeStr}</p>
+          <p className="text-sm text-prova-ink-700 dark:text-prova-ink-400 mt-0.5">Média Geral</p>
           {data?.avg_grade != null && (
-            <div className="mt-2 h-1.5 bg-[#E2E8F0] dark:bg-[#464554] rounded-full overflow-hidden">
-              <div className={`h-full rounded-full ${data.avg_grade >= 7 ? 'bg-green-500' : data.avg_grade >= 5 ? 'bg-slate-500' : 'bg-red-500'}`} style={{ width: `${(data.avg_grade / 10) * 100}%` }} />
+            <div className="mt-2 h-1.5 bg-prova-line rounded-full overflow-hidden">
+              <div className={`h-full rounded-full ${data.avg_grade >= 7 ? 'bg-prova-success' : data.avg_grade >= 5 ? 'bg-prova-surface-muted' : 'bg-prova-danger'}`} style={{ width: `${(data.avg_grade / 10) * 100}%` }} />
             </div>
           )}
           {data?.growth_pct != null && (
@@ -743,47 +742,47 @@ function StudentDashboard() {
         </div>
 
         {/* Ranking */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <div className="flex items-start justify-between mb-2">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${TONE_BADGE.teal}`}>
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
             </div>
           </div>
-          <p className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">{rankStr}</p>
-          <p className="text-sm text-[#334155] dark:text-slate-300 mt-0.5">Ranking</p>
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">{rankSub}</p>
+          <p className="font-display text-2xl font-bold text-prova-ink-900">{rankStr}</p>
+          <p className="text-sm text-prova-ink-700 dark:text-prova-ink-400 mt-0.5">Ranking</p>
+          <p className="text-xs text-prova-ink-500 mt-1">{rankSub}</p>
         </div>
 
         {/* Taxa de conclusão */}
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5 flex items-center gap-4" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 flex items-center gap-4 shadow-prova-card">
           <CircleProgress
             pct={hasData ? (data!.completion_rate ?? 0) : 0}
             size={60}
             stroke={6}
-            color={!hasData ? '#9ca3af' : data!.completion_rate == null ? '#9ca3af' : data!.completion_rate >= 75 ? '#22c55e' : data!.completion_rate >= 50 ? '#f59e0b' : '#ef4444'}
+            color={!hasData ? 'var(--color-ink-400)' : data!.completion_rate == null ? 'var(--color-ink-400)' : data!.completion_rate >= 75 ? 'var(--color-success)' : data!.completion_rate >= 50 ? 'var(--color-amber-600)' : 'var(--color-danger)'}
           />
           <div>
-            <p className="font-display text-lg font-bold text-[#1E293B] dark:text-[#F8FAFC]">{completionStr}</p>
-            <p className="text-sm text-[#334155] dark:text-slate-300">Conclusão</p>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">das avaliações</p>
+            <p className="font-display text-lg font-bold text-prova-ink-900">{completionStr}</p>
+            <p className="text-sm text-prova-ink-700 dark:text-prova-ink-400">Conclusão</p>
+            <p className="text-xs text-prova-ink-500">das avaliações</p>
           </div>
         </div>
       </div>
 
       {/* Avaliações disponíveis — provas tradicionais (por matéria) + simulados */}
-      <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+      <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="flex items-center gap-4 shrink-0">
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${TONE_BADGE.navy}`}>
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <div>
-              <p className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#F8FAFC]">{totalAssessments}</p>
-              <p className="text-sm text-[#334155] dark:text-slate-300">Avaliações Disponíveis</p>
+              <p className="font-display text-2xl font-bold text-prova-ink-900">{totalAssessments}</p>
+              <p className="text-sm text-prova-ink-700 dark:text-prova-ink-400">Avaliações Disponíveis</p>
             </div>
           </div>
 
-          <div className="flex-1 flex flex-wrap items-center gap-2 sm:pl-5 sm:border-l border-[#E2E8F0] dark:border-[#464554]">
+          <div className="flex-1 flex flex-wrap items-center gap-2 sm:pl-5 sm:border-l border-prova-line">
             <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${TONE_BADGE.blue}`}>
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               {allExams.length} {allExams.length === 1 ? 'prova tradicional' : 'provas tradicionais'}
@@ -796,13 +795,13 @@ function StudentDashboard() {
         </div>
 
         {subjectBreakdown.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#464554]">
-            <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wide mb-2">Provas tradicionais por matéria</p>
+          <div className="mt-4 pt-4 border-t border-prova-line">
+            <p className="text-xs font-semibold text-prova-ink-500 uppercase tracking-wide mb-2">Provas tradicionais por matéria</p>
             <div className="flex flex-wrap gap-2">
               {subjectBreakdown.map(([subject, count]) => (
-                <span key={subject} className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-[#F4F6F9] dark:bg-[#10131a] text-[#334155] dark:text-[#cbd5e1] border border-[#E2E8F0] dark:border-[#464554]">
+                <span key={subject} className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-prova-surface-muted text-prova-ink-700 border border-prova-line">
                   {subject}
-                  <span className="font-bold text-[#1E293B] dark:text-[#e2e8f0]">{count}</span>
+                  <span className="font-bold text-prova-ink-900">{count}</span>
                 </span>
               ))}
             </div>
@@ -811,7 +810,7 @@ function StudentDashboard() {
       </div>
 
       {/* Gráfico de notas por mês */}
-      <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+      <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
         <div className="flex items-center justify-between mb-4">
           <SectionTitle>Evolução das Notas</SectionTitle>
           <div className="flex items-center gap-3">
@@ -820,24 +819,24 @@ function StudentDashboard() {
                 {data.growth_pct >= 0 ? '+' : ''}{data.growth_pct}% vs início
               </span>
             )}
-            <div className="flex items-center gap-3 text-xs text-[#64748B] dark:text-slate-400">
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#0d9488] inline-block"/>Prova formal</span>
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#0d9488] opacity-55 inline-block" style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 2px, transparent 2px, transparent 4px)' }}/>Simulado</span>
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-[#27c38a] inline-block"/>Meta 7,0</span>
+            <div className="flex items-center gap-3 text-xs text-prova-ink-500">
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-prova-teal-600 inline-block"/>Prova formal</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-prova-teal-600 opacity-55 inline-block" style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0.5) 2px, transparent 2px, transparent 4px)' }}/>Simulado</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded bg-prova-teal-600 inline-block"/>Meta 7,0</span>
             </div>
           </div>
         </div>
 
         {gradeEvolution.length === 0 ? (
-          <div className="h-36 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#464554]">
-            <svg className="w-8 h-8 text-[#c5c5d3] dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            <p className="text-sm text-[#64748B] dark:text-slate-400">Suas notas aparecerão aqui após a correção das provas.</p>
+          <div className="h-36 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-prova-line">
+            <svg className="w-8 h-8 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <p className="text-sm text-prova-ink-500">Suas notas aparecerão aqui após a correção das provas.</p>
           </div>
         ) : (
           <>
             <div className="flex gap-2">
               {/* Eixo Y — escala de 0 a 10 para dar contexto absoluto à altura das barras */}
-              <div className="flex flex-col justify-between h-32 text-[10px] text-[#9ca3af] text-right shrink-0">
+              <div className="flex flex-col justify-between h-32 text-[10px] text-prova-ink-500 text-right shrink-0">
                 {[10, 7.5, 5, 2.5, 0].map(v => <span key={v}>{v.toFixed(1).replace('.0', '')}</span>)}
               </div>
 
@@ -848,10 +847,10 @@ function StudentDashboard() {
                     barras não apareciam antes). */}
                 <div className="relative h-32">
                   {[0, 25, 50, 75, 100].map(pct => (
-                    <div key={pct} className="absolute inset-x-0 border-t border-[#f0f2fa] dark:border-[#464554]" style={{ bottom: `${pct}%` }} />
+                    <div key={pct} className="absolute inset-x-0 border-t border-prova-line" style={{ bottom: `${pct}%` }} />
                   ))}
                   <div className="absolute inset-x-0 pointer-events-none z-20" style={{ bottom: `${(7 / 10) * 100}%` }}>
-                    <div className="border-t border-dashed border-[#27c38a] opacity-70" />
+                    <div className="border-t border-dashed border-prova-teal-600 opacity-70" />
                   </div>
 
                   <div className="absolute inset-0 flex gap-2">
@@ -876,7 +875,7 @@ function StudentDashboard() {
                             style={{
                               height: `${h}%`,
                               minHeight: h > 0 ? 3 : 0,
-                              background: nota >= 7 ? 'linear-gradient(180deg,#0d9488,#f59e0b)' : nota >= 5 ? '#f59e0b' : '#ef4444',
+                              background: nota >= 7 ? 'linear-gradient(180deg,var(--color-teal-600),var(--color-amber-600))' : nota >= 5 ? 'var(--color-amber-600)' : 'var(--color-danger)',
                               opacity: fonte === 'simulado' ? 0.55 : 1,
                               backgroundImage: fonte === 'simulado'
                                 ? 'repeating-linear-gradient(135deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 3px, transparent 3px, transparent 6px)'
@@ -892,16 +891,16 @@ function StudentDashboard() {
                 {/* Rótulos dos meses, alinhados com cada coluna acima */}
                 <div className="flex gap-2 mt-1.5">
                   {gradeEvolution.map(({ mes, fonte }, idx) => (
-                    <span key={`${mes}-${idx}`} className="flex-1 text-center text-[10px] text-[#9ca3af]" title={fonte === 'simulado' ? 'Baseado em simulado' : fonte === 'misto' ? 'Prova + simulado' : 'Baseado em prova formal'}>
+                    <span key={`${mes}-${idx}`} className="flex-1 text-center text-[10px] text-prova-ink-500" title={fonte === 'simulado' ? 'Baseado em simulado' : fonte === 'misto' ? 'Prova + simulado' : 'Baseado em prova formal'}>
                       {mes}{fonte === 'simulado' && <sup>•</sup>}{fonte === 'misto' && <sup>~</sup>}
                     </span>
                   ))}
                 </div>
               </div>
             </div>
-            <div className="mt-3 flex items-center gap-4 text-xs text-[#64748B] dark:text-slate-400">
-              <span>Média: <strong className="text-[#1E293B] dark:text-[#F8FAFC]">{avgGradeStr}</strong></span>
-              <span className="ml-auto">Taxa de conclusão: <strong className="text-[#1E293B] dark:text-[#F8FAFC]">{completionStr}</strong></span>
+            <div className="mt-3 flex items-center gap-4 text-xs text-prova-ink-500">
+              <span>Média: <strong className="text-prova-ink-900">{avgGradeStr}</strong></span>
+              <span className="ml-auto">Taxa de conclusão: <strong className="text-prova-ink-900">{completionStr}</strong></span>
             </div>
           </>
         )}
@@ -912,11 +911,11 @@ function StudentDashboard() {
         <div className="lg:col-span-2">
           <div className="flex items-center justify-between mb-3">
             <SectionTitle>Provas Disponíveis</SectionTitle>
-            <Link to="/exams" className="text-xs font-semibold text-[#f59e0b] hover:underline">Ver todas →</Link>
+            <Link to="/exams" className="text-xs font-semibold text-prova-warning hover:underline">Ver todas →</Link>
           </div>
           <div className="space-y-2">
             {exams.length === 0 && (
-              <div className="rounded-xl border border-dashed border-[#c5c5d3] dark:border-[#464554] p-6 text-center text-sm text-[#64748B] dark:text-slate-400">
+              <div className="rounded-xl border border-dashed border-prova-line dark:border-prova-line p-6 text-center text-sm text-prova-ink-500">
                 Nenhuma prova disponível no momento.
               </div>
             )}
@@ -930,22 +929,22 @@ function StudentDashboard() {
                 ? formatDateTime(deadline)
                 : null
               return (
-                <Link key={exam.id} to={`/exams/${exam.id}/submit`} className={`flex items-center gap-4 bg-white dark:bg-[#1d1f27] rounded-xl border px-4 py-3 hover:border-[#b6c4ff] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947] transition-colors group ${urgent ? 'border-[#f59e0b] dark:border-[#f59e0b]' : 'border-[#E2E8F0] dark:border-[#464554]'}`}>
-                  <div className="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center shrink-0 text-[#0d9488]">
+                <Link key={exam.id} to={`/exams/${exam.id}/submit`} className={`flex items-center gap-4 bg-prova-surface rounded-xl border px-4 py-3 hover:border-prova-primary hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted transition-colors group ${urgent ? 'border-prova-amber-600 dark:border-prova-amber-600' : 'border-prova-line'}`}>
+                  <div className="w-9 h-9 rounded-lg bg-prova-surface-muted flex items-center justify-center shrink-0 text-prova-teal-600">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-[#1E293B] dark:text-[#F8FAFC] truncate">{exam.title}</p>
-                    <p className="text-xs text-[#64748B] dark:text-slate-400">
+                    <p className="text-sm font-semibold text-prova-ink-900 truncate">{exam.title}</p>
+                    <p className="text-xs text-prova-ink-500">
                       {exam.subject?.name} · {exam.class_?.name}
                       {deadlineStr && (
-                        <span className={expired ? ' text-red-500 font-semibold' : urgent ? ' text-[#f59e0b] font-semibold' : ''}>
+                        <span className={expired ? ' text-prova-danger font-semibold' : urgent ? ' text-prova-amber-600 font-semibold' : ''}>
                           {' '}· até {deadlineStr}
                         </span>
                       )}
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-white px-2.5 py-1 rounded-lg shrink-0" style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)' }}>
+                  <span className="text-xs font-semibold text-prova-bg px-2.5 py-1 rounded-lg shrink-0" style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))' }}>
                     Realizar →
                   </span>
                 </Link>
@@ -955,17 +954,17 @@ function StudentDashboard() {
         </div>
 
         {/* Painel de desempenho */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+        <div className="bg-prova-surface rounded-2xl border border-prova-line p-5 shadow-prova-card">
           <SectionTitle>Seu Desempenho</SectionTitle>
           <div className="flex flex-col items-center mb-5">
             <CircleProgress
               pct={data?.avg_grade != null ? Math.round(data.avg_grade * 10) : 0}
               size={96}
               stroke={9}
-              color={data?.avg_grade == null ? '#9ca3af' : data.avg_grade >= 7 ? '#22c55e' : data.avg_grade >= 5 ? '#f59e0b' : '#ef4444'}
+              color={data?.avg_grade == null ? 'var(--color-ink-400)' : data.avg_grade >= 7 ? 'var(--color-success)' : data.avg_grade >= 5 ? 'var(--color-amber-600)' : 'var(--color-danger)'}
               label={data?.avg_grade != null ? 'nota' : undefined}
             />
-            <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 text-center">
+            <p className="text-xs text-prova-ink-500 mt-2 text-center">
               {data?.avg_grade == null
                 ? 'Complete algumas provas para ver seu desempenho.'
                 : data.avg_grade >= 8
@@ -976,21 +975,21 @@ function StudentDashboard() {
             </p>
           </div>
           <div className="space-y-3 text-sm">
-            <div className="flex items-center justify-between py-2 border-b border-[#f5f5f5] dark:border-[#464554]">
-              <span className="text-[#64748B] dark:text-slate-400">Média geral</span>
-              <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]">{avgGradeStr}</span>
+            <div className="flex items-center justify-between py-2 border-b border-prova-line">
+              <span className="text-prova-ink-500">Média geral</span>
+              <span className="font-bold text-prova-ink-900">{avgGradeStr}</span>
             </div>
-            <div className="flex items-center justify-between py-2 border-b border-[#f5f5f5] dark:border-[#464554]">
-              <span className="text-[#64748B] dark:text-slate-400">Posição no ranking</span>
-              <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]">{rankStr}</span>
+            <div className="flex items-center justify-between py-2 border-b border-prova-line">
+              <span className="text-prova-ink-500">Posição no ranking</span>
+              <span className="font-bold text-prova-ink-900">{rankStr}</span>
             </div>
-            <div className="flex items-center justify-between py-2 border-b border-[#f5f5f5] dark:border-[#464554]">
-              <span className="text-[#64748B] dark:text-slate-400">Total de alunos</span>
-              <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]">{data?.total_ranked != null ? Math.max(data.total_ranked, 1) : '—'}</span>
+            <div className="flex items-center justify-between py-2 border-b border-prova-line">
+              <span className="text-prova-ink-500">Total de alunos</span>
+              <span className="font-bold text-prova-ink-900">{data?.total_ranked != null ? Math.max(data.total_ranked, 1) : '—'}</span>
             </div>
             <div className="flex items-center justify-between py-2">
-              <span className="text-[#64748B] dark:text-slate-400">Provas concluídas</span>
-              <span className="font-bold text-[#1E293B] dark:text-[#F8FAFC]">{completionStr}</span>
+              <span className="text-prova-ink-500">Provas concluídas</span>
+              <span className="font-bold text-prova-ink-900">{completionStr}</span>
             </div>
           </div>
         </div>

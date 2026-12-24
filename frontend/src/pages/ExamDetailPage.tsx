@@ -133,14 +133,14 @@ export default function ExamDetailPage() {
 
       <div className="card mb-6">
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div><span className="text-gray-500">Matéria:</span> <span className="font-medium">{exam.subject?.name ?? "—"}</span></div>
-          <div><span className="text-gray-500">Turma:</span> <span className="font-medium">{exam.class_?.name ?? "—"} — {exam.class_?.year ?? ""}</span></div>
-          <div><span className="text-gray-500">Professor:</span> <span className="font-medium">{exam.professor?.name ?? "—"}</span></div>
-          <div><span className="text-gray-500">Total:</span> <span className="font-medium">{totalPoints} pontos</span></div>
+          <div><span className="text-prova-ink-500">Matéria:</span> <span className="font-medium">{exam.subject?.name ?? "—"}</span></div>
+          <div><span className="text-prova-ink-500">Turma:</span> <span className="font-medium">{exam.class_?.name ?? "—"} — {exam.class_?.year ?? ""}</span></div>
+          <div><span className="text-prova-ink-500">Professor:</span> <span className="font-medium">{exam.professor?.name ?? "—"}</span></div>
+          <div><span className="text-prova-ink-500">Total:</span> <span className="font-medium">{totalPoints} pontos</span></div>
         </div>
         {exam.instructions && (
           <div className="mt-4 pt-4 border-t">
-            <p className="text-sm text-gray-600"><span className="font-medium">Instruções:</span> {exam.instructions}</p>
+            <p className="text-sm text-prova-ink-700"><span className="font-medium">Instruções:</span> {exam.instructions}</p>
           </div>
         )}
       </div>
@@ -152,20 +152,20 @@ export default function ExamDetailPage() {
             <div key={eq.id} className="card">
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">
+                  <span className="w-8 h-8 bg-prova-primary-soft text-prova-primary rounded-full flex items-center justify-center text-sm font-bold shrink-0">
                     {i + 1}
                   </span>
                   <div className="flex gap-1.5 flex-wrap">
-                    <span className="badge bg-gray-100 text-gray-600 text-xs">{TYPE_LABELS[q.question_type]}</span>
+                    <span className="badge bg-prova-surface-muted text-prova-ink-500 text-xs">{TYPE_LABELS[q.question_type]}</span>
                     {q.difficulty && (
-                      <span className="badge bg-yellow-100 text-yellow-700 text-xs">{q.difficulty}</span>
+                      <span className="badge bg-prova-amber-soft text-prova-warning text-xs">{q.difficulty}</span>
                     )}
                     {q.is_public && (
-                      <span className="badge bg-green-100 text-green-700 text-xs">Pública</span>
+                      <span className="badge bg-prova-success-soft text-prova-success text-xs">Pública</span>
                     )}
                   </div>
                 </div>
-                <span className="text-sm text-gray-500 shrink-0">{eq.points} pts</span>
+                <span className="text-sm text-prova-ink-500 shrink-0">{eq.points} pts</span>
               </div>
 
               {(q as any).image_base64 && (
@@ -173,11 +173,11 @@ export default function ExamDetailPage() {
                   src={resolveImageSrc((q as any).image_base64)}
                   alt="Imagem da questão"
                   className="mb-4 rounded-lg border max-h-48 object-contain"
-                  style={{ borderColor: '#E2E8F0' }}
+                  style={{ borderColor: 'var(--color-prova-line)' }}
                 />
               )}
 
-              <div className="rich-statement text-gray-900 mb-4" dangerouslySetInnerHTML={{ __html: q.statement }} />
+              <div className="rich-statement text-prova-ink-900 mb-4" dangerouslySetInnerHTML={{ __html: q.statement }} />
 
               {q.options.length > 0 && (
                 <div className="space-y-2">
@@ -185,16 +185,16 @@ export default function ExamDetailPage() {
                     <div key={opt.id}
                       className={`flex items-start gap-3 p-3 rounded-lg border text-sm ${
                         user?.role !== 'student' && opt.is_correct
-                          ? 'bg-green-50 border-green-200 text-green-800'
-                          : 'border-gray-200'
+                          ? 'bg-prova-success-soft border-prova-success-soft text-prova-success'
+                          : 'border-prova-line'
                       }`}>
                       <span className="w-5 h-5 border-2 rounded-full shrink-0 mt-0.5 flex items-center justify-center
-                        border-gray-300 text-xs font-bold">
+                        border-prova-line text-xs font-bold">
                         {String.fromCharCode(65 + oi)}
                       </span>
                       <span>{opt.text}</span>
                       {user?.role !== 'student' && opt.is_correct && (
-                        <span className="ml-auto text-green-600 font-medium">✓ Correta</span>
+                        <span className="ml-auto text-prova-success font-medium">✓ Correta</span>
                       )}
                     </div>
                   ))}
@@ -202,7 +202,7 @@ export default function ExamDetailPage() {
               )}
 
               {q.question_type === 'essay' && (
-                <div className="mt-3 border-2 border-dashed border-gray-200 rounded-lg p-4 text-gray-400 text-sm">
+                <div className="mt-3 border-2 border-dashed border-prova-line rounded-lg p-4 text-prova-ink-400 text-sm">
                   Espaço para resposta dissertativa
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function ExamDetailPage() {
 {user?.role !== 'student' && (
         <div className="card mt-6">
           <h2 className="font-semibold mb-1">Upload de Provas Digitalizadas</h2>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-prova-ink-500 mb-4">
             Envie scans de provas recolhidas em sala. A IA identificará o aluno pelo QR code ou pelo nome e iniciará a correção automaticamente.
           </p>
 
@@ -222,7 +222,7 @@ export default function ExamDetailPage() {
           {!scanFile && (
             <div
               className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
-                scanDragging ? 'border-blue-400 bg-blue-50' : 'border-gray-300 hover:border-blue-300'
+                scanDragging ? 'border-prova-primary bg-prova-primary-soft' : 'border-prova-line hover:border-prova-primary'
               }`}
               onDragOver={(e) => { e.preventDefault(); setScanDragging(true) }}
               onDragLeave={() => setScanDragging(false)}
@@ -241,8 +241,8 @@ export default function ExamDetailPage() {
                 className="hidden"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) pickScanFile(f) }}
               />
-              <p className="text-gray-500 text-sm">Arraste uma imagem ou clique para selecionar</p>
-              <p className="text-gray-400 text-xs mt-1">JPG, PNG, PDF — máx. 20 MB</p>
+              <p className="text-prova-ink-500 text-sm">Arraste uma imagem ou clique para selecionar</p>
+              <p className="text-prova-ink-400 text-xs mt-1">JPG, PNG, PDF — máx. 20 MB</p>
             </div>
           )}
 
@@ -255,9 +255,9 @@ export default function ExamDetailPage() {
                 )}
                 <div className="flex-1">
                   <p className="text-sm font-medium">{scanFile.name}</p>
-                  <p className="text-xs text-gray-400">{(scanFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                  <p className="text-xs text-prova-ink-400">{(scanFile.size / 1024 / 1024).toFixed(2)} MB</p>
                   <button
-                    className="text-xs text-gray-400 hover:text-red-500 mt-1"
+                    className="text-xs text-prova-ink-400 hover:text-prova-danger mt-1"
                     onClick={() => { setScanFile(null); setScanPreview(null); setScanUnidentified(null); setScanResult(null) }}
                   >
                     Remover
@@ -267,11 +267,11 @@ export default function ExamDetailPage() {
 
               {/* Unidentified — manual selector */}
               {scanUnidentified && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 space-y-3">
-                  <p className="text-sm text-yellow-800 font-medium">
+                <div className="bg-prova-amber-soft border border-prova-amber-soft rounded-lg p-4 space-y-3">
+                  <p className="text-sm text-prova-warning font-medium">
                     Não foi possível identificar o aluno automaticamente.
                     {scanUnidentified.readName && (
-                      <span className="text-gray-600"> (nome lido: "{scanUnidentified.readName}")</span>
+                      <span className="text-prova-ink-500"> (nome lido: "{scanUnidentified.readName}")</span>
                     )}
                   </p>
                   <div className="flex gap-2">
@@ -311,14 +311,14 @@ export default function ExamDetailPage() {
 
           {/* Success result */}
           {scanResult && (
-            <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
-              <p className="text-sm text-green-800 font-medium">Prova enviada com sucesso</p>
-              <p className="text-sm text-gray-600 mt-1">
+            <div className="mt-4 bg-prova-success-soft border border-prova-success-soft rounded-lg p-4">
+              <p className="text-sm text-prova-success font-medium">Prova enviada com sucesso</p>
+              <p className="text-sm text-prova-ink-700 mt-1">
                 Aluno: <span className="font-medium">{scanResult.studentName}</span>
                 {' · '}Identificado por: <span className="font-medium">{methodLabel(scanResult.method)}</span>
                 {' · '}Confiança: <span className="font-medium">{scanResult.confidence}</span>
               </p>
-              <p className="text-xs text-gray-400 mt-1">A correção está sendo processada em segundo plano.</p>
+              <p className="text-xs text-prova-ink-400 mt-1">A correção está sendo processada em segundo plano.</p>
               <button
                 className="btn-secondary btn-sm mt-2"
                 onClick={() => setScanResult(null)}

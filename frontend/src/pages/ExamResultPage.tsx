@@ -28,7 +28,7 @@ export default function ExamResultPage() {
       .finally(() => setLoading(false))
   }, [id])
 
-  if (loading) return <div className="text-center py-12 text-gray-400">Carregando...</div>
+  if (loading) return <div className="text-center py-12 text-prova-ink-400">Carregando...</div>
 
   if (notReleased) {
     return (
@@ -36,8 +36,8 @@ export default function ExamResultPage() {
         <button onClick={() => navigate('/exams')} className="btn-secondary btn-sm mb-6">← Voltar</button>
         <div className="card text-center py-12">
           <div className="text-4xl mb-4">⏳</div>
-          <h2 className="text-xl font-semibold text-gray-700 mb-2">Aguardando liberação</h2>
-          <p className="text-gray-500">
+          <h2 className="text-xl font-semibold text-prova-ink-700 mb-2">Aguardando liberação</h2>
+          <p className="text-prova-ink-500">
             Sua prova foi entregue. A nota será exibida aqui assim que o professor liberar os resultados.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function ExamResultPage() {
         <button onClick={() => navigate('/exams')} className="btn-secondary btn-sm">← Voltar</button>
         <button
           onClick={() => exportStudentResult(submission)}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-slate-600 hover:bg-slate-50 transition-all"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-prova-line bg-prova-surface text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-surface-muted transition-all"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           Exportar Resultado PDF
@@ -76,23 +76,23 @@ export default function ExamResultPage() {
       {/* Score card + Desempenho por Tópico lado a lado */}
       <div className="grid sm:grid-cols-2 gap-4 mb-6">
         {/* Score */}
-        <div className={`card text-center ${pct >= 60 ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800/40' : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800/40'}`}>
-          <div className="text-sm font-medium mb-1 text-gray-500">Resultado da prova</div>
-          <div className="text-5xl font-bold my-2" style={{ color: pct >= 60 ? '#15803d' : '#dc2626' }}>
+        <div className={`card text-center ${pct >= 60 ? 'bg-prova-success-soft dark:bg-prova-surface-muted border-prova-success-soft dark:border-prova-line' : 'bg-prova-danger-soft dark:bg-prova-surface-muted border-prova-danger-soft dark:border-prova-line'}`}>
+          <div className="text-sm font-medium mb-1 text-prova-ink-500">Resultado da prova</div>
+          <div className="text-5xl font-bold my-2" style={{ color: pct >= 60 ? 'var(--color-prova-success)' : 'var(--color-prova-danger)' }}>
             {submission.total_score?.toFixed(1)}
           </div>
-          <div className="text-gray-500 text-sm mb-3">de {totalPossible} pontos</div>
-          <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
-            <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: pct >= 60 ? '#22c55e' : '#ef4444' }} />
+          <div className="text-prova-ink-500 text-sm mb-3">de {totalPossible} pontos</div>
+          <div className="h-2 rounded-full bg-prova-surface-muted overflow-hidden">
+            <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: pct >= 60 ? 'var(--color-prova-success)' : 'var(--color-prova-danger)' }} />
           </div>
-          <p className="text-xs text-gray-400 mt-1">{pct}% de aproveitamento</p>
+          <p className="text-xs text-prova-ink-400 mt-1">{pct}% de aproveitamento</p>
         </div>
 
         {/* Desempenho por Tópico */}
         <div className="card">
-          <p className="text-sm font-semibold text-[#1E293B] mb-3">Desempenho por Tipo</p>
+          <p className="text-sm font-semibold text-prova-ink-900 mb-3">Desempenho por Tipo</p>
           {Object.keys(byType).length === 0 ? (
-            <p className="text-xs text-gray-400">Sem dados</p>
+            <p className="text-xs text-prova-ink-400">Sem dados</p>
           ) : (
             <div className="space-y-3">
               {Object.entries(byType).map(([label, { earned, max }]) => {
@@ -100,16 +100,16 @@ export default function ExamResultPage() {
                 return (
                   <div key={label}>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="font-medium text-[#334155]">{label}</span>
-                      <span className="font-semibold" style={{ color: typePct >= 60 ? '#16a34a' : typePct >= 40 ? '#d97706' : '#dc2626' }}>{typePct}%</span>
+                      <span className="font-medium text-prova-ink-700">{label}</span>
+                      <span className="font-semibold" style={{ color: typePct >= 60 ? 'var(--color-prova-success)' : typePct >= 40 ? 'var(--color-prova-warning)' : 'var(--color-prova-danger)' }}>{typePct}%</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-prova-line overflow-hidden">
                       <div
                         className="h-full rounded-full"
-                        style={{ width: `${typePct}%`, background: typePct >= 60 ? '#22c55e' : typePct >= 40 ? '#f59e0b' : '#ef4444' }}
+                        style={{ width: `${typePct}%`, background: typePct >= 60 ? 'var(--color-prova-success)' : typePct >= 40 ? 'var(--color-prova-warning)' : 'var(--color-prova-danger)' }}
                       />
                     </div>
-                    <p className="text-[11px] text-[#9ca3af] mt-0.5">{earned.toFixed(1)} / {max} pts</p>
+                    <p className="text-[11px] text-prova-ink-400 mt-0.5">{earned.toFixed(1)} / {max} pts</p>
                   </div>
                 )
               })}
@@ -130,15 +130,15 @@ export default function ExamResultPage() {
 
           return (
             <div key={ans.id} className={`card border-l-4 ${
-              isCorrect ? 'border-l-green-500' :
-              isPartial ? 'border-l-yellow-500' :
-              isWrong   ? 'border-l-red-400'   : 'border-l-gray-200'
+              isCorrect ? 'border-l-prova-success' :
+              isPartial ? 'border-l-prova-warning' :
+              isWrong   ? 'border-l-prova-danger'   : 'border-l-prova-line'
             }`}>
               <div className="flex justify-between items-start mb-2 gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm">Questão {i + 1}</span>
                   {source && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-900/30 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300 border border-prova-line dark:border-prova-line">
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" /></svg>
                       {source}
                     </span>
@@ -146,7 +146,7 @@ export default function ExamResultPage() {
                 </div>
                 {ans.score != null && (
                   <span className={`text-sm font-bold shrink-0 ${
-                    isCorrect ? 'text-green-600' : isPartial ? 'text-yellow-600' : 'text-red-500'
+                    isCorrect ? 'text-prova-success' : isPartial ? 'text-prova-warning' : 'text-prova-danger'
                   }`}>
                     {ans.score}/{eq.points} pts
                   </span>
@@ -154,12 +154,12 @@ export default function ExamResultPage() {
               </div>
 
               {(q as any).image_base64 && (
-                <img src={resolveImageSrc((q as any).image_base64)} alt="Imagem da questão" className="mb-3 rounded-lg border border-[#E2E8F0] max-h-64 object-contain" />
+                <img src={resolveImageSrc((q as any).image_base64)} alt="Imagem da questão" className="mb-3 rounded-lg border border-prova-line max-h-64 object-contain" />
               )}
               {(q as any).images && (q as any).images.length > 0 && (q as any).images.map((img: any) => (
-                <img key={img.id} src={resolveImageSrc(img.image_base64)} alt="Questão" className="mb-3 rounded-lg border border-[#E2E8F0] max-h-64 object-contain" />
+                <img key={img.id} src={resolveImageSrc(img.image_base64)} alt="Questão" className="mb-3 rounded-lg border border-prova-line max-h-64 object-contain" />
               ))}
-              <div className="text-gray-800 text-sm mb-3 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: statement }} />
+              <div className="text-prova-ink-900 text-sm mb-3 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: statement }} />
 
               {q.question_type !== 'essay' ? (
                 <div className="space-y-1.5">
@@ -167,14 +167,14 @@ export default function ExamResultPage() {
                     const isSelected = ans.selected_option_id === opt.id
                     return (
                       <div key={opt.id} className={`flex items-center gap-2 px-3 py-2 rounded text-sm ${
-                        opt.is_correct                      ? 'bg-green-50 text-green-800' :
-                        isSelected && !opt.is_correct ? 'bg-red-50 text-red-700'   : 'text-gray-600'
+                        opt.is_correct                      ? 'bg-prova-success-soft text-prova-success' :
+                        isSelected && !opt.is_correct ? 'bg-prova-danger-soft text-prova-danger'   : 'text-prova-ink-500'
                       }`}>
                         <span className="font-medium w-4">{LETTERS[j]})</span>
                         <span className="flex-1 prose prose-xs max-w-none" dangerouslySetInnerHTML={{ __html: opt.text }} />
-                        {opt.is_correct && <span className="text-green-600 text-xs font-bold">✓ Correta</span>}
-                        {isSelected && !opt.is_correct && <span className="text-red-500 text-xs">Sua resposta</span>}
-                        {isSelected && opt.is_correct && <span className="text-green-600 text-xs font-bold">✓ Sua resposta</span>}
+                        {opt.is_correct && <span className="text-prova-success text-xs font-bold">✓ Correta</span>}
+                        {isSelected && !opt.is_correct && <span className="text-prova-danger text-xs">Sua resposta</span>}
+                        {isSelected && opt.is_correct && <span className="text-prova-success text-xs font-bold">✓ Sua resposta</span>}
                       </div>
                     )
                   })}
@@ -183,23 +183,23 @@ export default function ExamResultPage() {
                 <>
                   {ans.essay_image_base64 && (
                     <div className="mb-2">
-                      <span className="text-gray-400 text-xs block mb-1">Foto da sua redação:</span>
+                      <span className="text-prova-ink-400 text-xs block mb-1">Foto da sua redação:</span>
                       <img
                         src={ans.essay_image_base64}
                         alt="Foto da redação"
-                        className="w-full max-h-64 object-contain rounded-lg border border-gray-200 bg-gray-50"
+                        className="w-full max-h-64 object-contain rounded-lg border border-prova-line bg-prova-surface-muted"
                       />
                     </div>
                   )}
-                  <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 mb-2">
-                    <span className="text-gray-400 text-xs block mb-1">
+                  <div className="bg-prova-surface-muted rounded-lg p-3 text-sm text-prova-ink-700 mb-2">
+                    <span className="text-prova-ink-400 text-xs block mb-1">
                       {ans.essay_image_base64 ? 'Transcrição da IA:' : 'Sua resposta:'}
                     </span>
-                    <span className="whitespace-pre-wrap">{ans.essay_text || <span className="italic text-gray-400">Sem resposta</span>}</span>
+                    <span className="whitespace-pre-wrap">{ans.essay_text || <span className="italic text-prova-ink-400">Sem resposta</span>}</span>
                   </div>
                   {ans.ai_feedback && (
-                    <div className="bg-blue-50 rounded-lg p-3 text-sm text-blue-800">
-                      <span className="text-xs font-medium text-blue-500 block mb-1">Feedback:</span>
+                    <div className="bg-prova-primary-soft rounded-lg p-3 text-sm text-prova-primary">
+                      <span className="text-xs font-medium text-prova-primary block mb-1">Feedback:</span>
                       {ans.ai_feedback}
                     </div>
                   )}
