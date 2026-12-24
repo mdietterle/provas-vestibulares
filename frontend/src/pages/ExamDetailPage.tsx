@@ -45,7 +45,14 @@ export default function ExamDetailPage() {
           classesApi.listStudents(r.data.class_.id).then(s => setStudents(s.data))
         }
       })
-      .catch(() => { toast.error('Prova não encontrada'); navigate('/exams') })
+      .catch((err) => {
+        if (err.response?.status === 404) {
+          toast.error('Prova não encontrada')
+          navigate('/exams')
+        } else {
+          toast.error('Erro ao carregar a prova. Tente novamente.')
+        }
+      })
       .finally(() => setLoading(false))
   }, [id])
 

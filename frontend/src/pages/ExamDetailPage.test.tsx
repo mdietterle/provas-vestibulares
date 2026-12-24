@@ -17,9 +17,10 @@ vi.mock('../contexts/AuthContext', () => ({
   }),
 }))
 vi.mock('../utils/image', () => ({ resolveImageSrc: (v: string) => v || '' }))
+const navigateMock = vi.fn()
 vi.mock('react-router-dom', () => ({
   useParams: () => ({ id: '1' }),
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigateMock,
 }))
 
 describe('ExamDetailPage', () => {
@@ -37,6 +38,15 @@ describe('ExamDetailPage', () => {
     render(<ExamDetailPage />)
     await waitFor(() => {
       expect(examsApi.get).toHaveBeenCalledWith(1)
+    })
+  })
+
+  it('redirects to /exams when exam not found (404)', async () => {
+    const { examsApi } = await import('../api')
+    vi.mocked(examsApi.get as any).mockRejectedValue({ response: { status: 404 } })
+    render(<ExamDetailPage />)
+    await waitFor(() => {
+      expect(navigateMock).toHaveBeenCalledWith('/exams')
     })
   })
 })
