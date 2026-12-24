@@ -15,11 +15,11 @@ import Pagination from '../components/Pagination'
 function Avatar({ name }: { name: string }) {
   const initials = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('')
   const colors = [
-    ['#27c38a', '#004a31'],
-    ['#f59e0b', '#23005c'],
-    ['#d97706', '#78350f'],
-    ['#dc2626', '#7f1d1d'],
-    ['#0284c7', '#0c4a6e'],
+    ['prova-bright', 'var(--color-primary)'],
+    ['prova-gold', 'var(--color-primary)'],
+    ['prova-orange-dark', 'var(--color-danger)'],
+    ['prova-red-dark', 'var(--color-danger)'],
+    ['prova-blue', 'var(--color-teal-600)'],
   ]
   const [from, to] = colors[name.charCodeAt(0) % colors.length]
   return (
@@ -37,7 +37,7 @@ function Avatar({ name }: { name: string }) {
 function StatusBadge({ active, invitationStatus }: { active: boolean; invitationStatus?: string | null }) {
   if (invitationStatus === 'pending') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-prova-surface-muted text-prova-ink-900 dark:bg-prova-surface-muted dark:text-prova-ink-400">
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
         Aguardando convite
       </span>
@@ -47,11 +47,11 @@ function StatusBadge({ active, invitationStatus }: { active: boolean; invitation
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
         active
-          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-          : 'bg-gray-100 text-gray-600 dark:bg-[#464554] dark:text-slate-300'
+          ? 'bg-prova-teal-soft text-prova-teal-600 dark:bg-prova-teal-600/20 dark:text-prova-teal-600'
+          : 'bg-prova-surface-muted text-prova-ink-500 dark:bg-prova-surface-muted dark:text-prova-ink-400'
       }`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#27c38a]' : 'bg-gray-400 dark:bg-[#908fa0]'}`} />
+      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-prova-teal-600' : 'bg-prova-ink-400 dark:bg-prova-ink-400'}`} />
       {active ? 'Ativo' : 'Inativo'}
     </span>
   )
@@ -62,7 +62,7 @@ function StatusBadge({ active, invitationStatus }: { active: boolean; invitation
 function InvitationBadge({ status }: { status: 'pending' | 'accepted' | null | undefined }) {
   if (status === 'accepted') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-teal-soft text-prova-teal-600 dark:bg-prova-teal-600/20 dark:text-prova-teal-600">
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
         Aceito
       </span>
@@ -70,13 +70,13 @@ function InvitationBadge({ status }: { status: 'pending' | 'accepted' | null | u
   }
   if (status === 'pending') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-surface-muted text-prova-ink-900 dark:bg-prova-surface-muted dark:text-prova-ink-400">
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         Pendente
       </span>
     )
   }
-  return <span className="text-xs text-gray-400 dark:text-[#908fa0]">—</span>
+  return <span className="text-xs text-prova-ink-400 dark:text-prova-ink-400">—</span>
 }
 
 // ── Icon button ───────────────────────────────────────────────────────────────
@@ -90,8 +90,8 @@ function IconBtn({ onClick, title, children, danger }: {
       title={title}
       className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
         danger
-          ? 'text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
-          : 'text-[#334155] dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-[#1a2947]'
+          ? 'text-prova-danger dark:text-prova-danger hover:bg-prova-danger/10 dark:hover:bg-prova-danger/20'
+          : 'text-prova-ink-700 dark:text-prova-ink-400 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'
       }`}
     >
       {children}
@@ -296,8 +296,8 @@ export default function StudentsPage() {
       {/* Page header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#1E293B]">Alunos</h1>
-          <p className="text-sm text-[#64748B] mt-0.5">Gerencie os alunos cadastrados na instituição</p>
+          <h1 className="font-display text-2xl font-bold text-prova-ink-900">Alunos</h1>
+          <p className="text-sm text-prova-ink-500 mt-0.5">Gerencie os alunos cadastrados na instituição</p>
         </div>
         <div className="flex gap-2 shrink-0">
           <button
@@ -305,14 +305,14 @@ export default function StudentsPage() {
               const label = filterStatus === 'all' ? 'Todos' : filterStatus === 'active' ? 'Ativos' : 'Inativos'
               exportStudents(filtered, label)
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#E2E8F0] bg-white text-[#0d9488] hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-prova-line bg-prova-surface text-prova-primary hover:bg-prova-surface-muted transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Exportar PDF
           </button>
           <button
             onClick={() => { setShowBulkImport(true); setBulkPreview(null); setBulkFile(null) }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#E2E8F0] bg-white text-[#0d9488] hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-prova-line bg-prova-surface text-prova-primary hover:bg-prova-surface-muted transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -322,7 +322,7 @@ export default function StudentsPage() {
           <button
             onClick={openCreate}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--color-prova-navy-900) 0%, var(--color-prova-navy-700) 100%)' }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -335,16 +335,16 @@ export default function StudentsPage() {
       {/* Stats row */}
       <div className="grid grid-cols-4 gap-4">
         {[
-          { label: 'Total de Alunos', value: students.length, cls: 'bg-[#eef2ff] dark:bg-slate-800 text-[#0d9488] dark:text-slate-400' },
-          { label: 'Ativos', value: activeCount, cls: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' },
-          { label: 'Convite pendente', value: pendingInviteCount, cls: 'bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400' },
-          { label: 'Inativos', value: inactiveCount, cls: 'bg-gray-100 text-gray-600 dark:bg-[#464554] dark:text-slate-300' },
+          { label: 'Total de Alunos', value: students.length, cls: 'bg-prova-primary-soft text-prova-primary dark:bg-prova-surface-muted dark:text-prova-ink-400' },
+          { label: 'Ativos', value: activeCount, cls: 'bg-prova-teal-soft text-prova-teal-600 dark:bg-prova-teal-600/20 dark:text-prova-teal-600' },
+          { label: 'Convite pendente', value: pendingInviteCount, cls: 'bg-prova-surface-muted text-prova-ink-900 dark:bg-prova-surface-muted dark:text-prova-ink-400' },
+          { label: 'Inativos', value: inactiveCount, cls: 'bg-prova-surface-muted text-prova-ink-500 dark:bg-prova-surface-muted dark:text-prova-ink-400' },
         ].map(stat => (
-          <div key={stat.label} className="bg-white rounded-xl border border-[#E2E8F0] px-5 py-4 flex items-center gap-4" style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+          <div key={stat.label} className="bg-prova-surface rounded-xl border border-prova-line shadow-prova-card px-5 py-4 flex items-center gap-4">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-display text-lg font-bold ${stat.cls}`}>
               {stat.value}
             </div>
-            <p className="text-sm font-medium text-[#334155]">{stat.label}</p>
+            <p className="text-sm font-medium text-prova-ink-700">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -352,7 +352,7 @@ export default function StudentsPage() {
       {/* Search + filters */}
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-48">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -360,7 +360,7 @@ export default function StudentsPage() {
             placeholder="Buscar por nome ou email..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-sm border border-[#c5c5d3] rounded-lg bg-white text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent"
+            className="w-full pl-9 pr-4 py-2 text-sm border border-prova-line rounded-lg bg-prova-surface text-prova-ink-900 placeholder-prova-ink-500 focus:outline-none focus:ring-2 focus:ring-prova-primary focus:border-transparent"
           />
         </div>
 
@@ -371,8 +371,8 @@ export default function StudentsPage() {
               onClick={() => setFilterStatus(s)}
               className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                 filterStatus === s
-                  ? 'bg-[#0d9488] text-white'
-                  : 'bg-[#EFF6FF] dark:bg-slate-800 text-[#334155] dark:text-[#e2e8f0]'
+                  ? 'bg-prova-primary text-prova-bg'
+                  : 'bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-400'
               }`}
             >
               {s === 'all' ? 'Todos' : s === 'active' ? 'Ativos' : 'Inativos'}
@@ -384,7 +384,7 @@ export default function StudentsPage() {
           <select
             value={filterClass}
             onChange={e => setFilterClass(e.target.value)}
-            className="px-3 py-2 rounded-lg text-xs font-semibold border border-[#E2E8F0] bg-white text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+            className="px-3 py-2 rounded-lg text-xs font-semibold border border-prova-line bg-prova-surface text-prova-ink-700 focus:outline-none focus:ring-2 focus:ring-prova-primary"
           >
             <option value="all">Todas as turmas</option>
             {allClassNames.map(cn => (
@@ -393,57 +393,57 @@ export default function StudentsPage() {
           </select>
         )}
 
-        <span className="text-xs text-[#64748B] ml-auto">
+        <span className="text-xs text-prova-ink-500 ml-auto">
           {filtered.length} de {students.length} alunos
         </span>
       </div>
 
       {/* Table */}
       {loading ? <SkeletonTable rows={5} /> : null}
-      <div className={`bg-white rounded-xl border border-[#E2E8F0] overflow-x-auto ${loading ? 'hidden' : ''}`} style={{ boxShadow: '0 4px 20px rgba(0,35,111,0.06)' }}>
+      <div className={`bg-prova-surface rounded-xl border border-prova-line shadow-prova-card overflow-x-auto ${loading ? 'hidden' : ''}`}>
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[#E2E8F0] bg-[#F4F6F9] dark:bg-slate-800">
-              <th className="text-left px-6 py-3.5 text-xs font-semibold text-[#334155] uppercase tracking-wide">Aluno</th>
-              <th className="text-left px-6 py-3.5 text-xs font-semibold text-[#334155] uppercase tracking-wide">Email</th>
-              <th className="text-left px-6 py-3.5 text-xs font-semibold text-[#334155] uppercase tracking-wide">Turma</th>
-              <th className="text-left px-6 py-3.5 text-xs font-semibold text-[#334155] uppercase tracking-wide">Status</th>
-              <th className="text-left px-6 py-3.5 text-xs font-semibold text-[#334155] uppercase tracking-wide">Convite</th>
+            <tr className="border-b border-prova-line bg-prova-surface-muted dark:bg-prova-surface-muted">
+              <th className="text-left px-6 py-3.5 text-xs font-semibold text-prova-ink-700 uppercase tracking-wide">Aluno</th>
+              <th className="text-left px-6 py-3.5 text-xs font-semibold text-prova-ink-700 uppercase tracking-wide">Email</th>
+              <th className="text-left px-6 py-3.5 text-xs font-semibold text-prova-ink-700 uppercase tracking-wide">Turma</th>
+              <th className="text-left px-6 py-3.5 text-xs font-semibold text-prova-ink-700 uppercase tracking-wide">Status</th>
+              <th className="text-left px-6 py-3.5 text-xs font-semibold text-prova-ink-700 uppercase tracking-wide">Convite</th>
               <th className="px-6 py-3.5" />
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EEF2F7]">
+          <tbody className="divide-y divide-prova-line">
             {paginated.map(s => (
               <tr
                 key={s.id}
-                className="transition-colors bg-white dark:bg-[#1d1f27] hover:bg-[#F4F6F9] dark:hover:bg-[#1a2947]"
+                className="transition-colors bg-prova-surface dark:bg-prova-surface-muted hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted"
               >
                 {/* Aluno */}
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     <Avatar name={s.name} />
                     <div>
-                      <p className="font-semibold text-[#1E293B]">{s.name}</p>
-                      <p className="text-xs text-[#64748B]">Aluno</p>
+                      <p className="font-semibold text-prova-ink-900">{s.name}</p>
+                      <p className="text-xs text-prova-ink-500">Aluno</p>
                     </div>
                   </div>
                 </td>
 
                 {/* Email */}
-                <td className="px-6 py-4 text-[#334155]">{s.email}</td>
+                <td className="px-6 py-4 text-prova-ink-700">{s.email}</td>
 
                 {/* Turma */}
                 <td className="px-6 py-4">
                   {s.class_names && s.class_names.length > 0 ? (
                     <div className="flex flex-wrap gap-1">
                       {s.class_names.map(cn => (
-                        <span key={cn} className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#eef2ff] dark:bg-slate-800 text-[#0d9488] dark:text-slate-400 border border-[#c7d2fe] dark:border-[#464554]">
+                        <span key={cn} className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-teal-600 dark:text-prova-ink-400 border border-prova-line dark:border-prova-line">
                           {cn}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400 dark:text-[#908fa0]">—</span>
+                    <span className="text-xs text-prova-ink-400 dark:text-prova-ink-400">—</span>
                   )}
                 </td>
 
@@ -497,16 +497,16 @@ export default function StudentsPage() {
               <tr>
                 <td colSpan={5} className="px-6 py-16 text-center">
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-[#EFF6FF] flex items-center justify-center">
-                      <svg className="w-6 h-6 text-[#b6c4ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <div className="w-12 h-12 rounded-full bg-prova-surface-muted flex items-center justify-center">
+                      <svg className="w-6 h-6 text-prova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     </div>
-                    <p className="text-sm font-medium text-[#334155]">
+                    <p className="text-sm font-medium text-prova-ink-700">
                       {search || filterStatus !== 'all' ? 'Nenhum aluno encontrado' : 'Nenhum aluno cadastrado'}
                     </p>
                     {!search && filterStatus === 'all' && (
-                      <button onClick={openCreate} className="text-sm font-semibold text-[#f59e0b] dark:text-slate-400 hover:underline">
+                      <button onClick={openCreate} className="text-sm font-semibold text-prova-amber-600 dark:text-prova-ink-400 hover:underline">
                         Cadastrar primeiro aluno →
                       </button>
                     )}
@@ -521,20 +521,20 @@ export default function StudentsPage() {
 
         {/* Table footer */}
         {filtered.length > 0 && (
-          <div className="px-6 py-3 border-t border-[#EEF2F7] dark:border-[#464554] flex items-center justify-between bg-[#F4F6F9] dark:bg-slate-800">
-            <p className="text-xs text-[#64748B]">
-              Mostrando <span className="font-semibold text-[#1E293B]">{filtered.length ?? 0}</span> de{' '}
-              <span className="font-semibold text-[#1E293B]">{students.length ?? 0}</span> alunos
+          <div className="px-6 py-3 border-t border-prova-line dark:border-prova-line flex items-center justify-between bg-prova-surface-muted dark:bg-prova-surface-muted">
+            <p className="text-xs text-prova-ink-500">
+              Mostrando <span className="font-semibold text-prova-ink-900">{filtered.length ?? 0}</span> de{' '}
+              <span className="font-semibold text-prova-ink-900">{students.length ?? 0}</span> alunos
             </p>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#27c38a]" />
-                <span className="text-xs text-[#64748B]">{activeCount} ativos</span>
+                <span className="w-2 h-2 rounded-full bg-prova-teal-600" />
+                <span className="text-xs text-prova-ink-500">{activeCount} ativos</span>
               </div>
-              <span className="text-[#c5c5d3]">·</span>
+              <span className="text-prova-ink-500">·</span>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#c5c5d3]" />
-                <span className="text-xs text-[#64748B]">{inactiveCount} inativos</span>
+                <span className="w-2 h-2 rounded-full bg-prova-ink-400" />
+                <span className="text-xs text-prova-ink-500">{inactiveCount} inativos</span>
               </div>
             </div>
           </div>
@@ -542,15 +542,15 @@ export default function StudentsPage() {
       </div>
 
       {/* AI Insights */}
-      <div className="rounded-xl p-4 flex items-start gap-3 border bg-[#EFF6FF] dark:bg-slate-800 border-[#b6c4ff] dark:border-[#464554]">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)', color: '#fff' }}>
+      <div className="rounded-xl p-4 flex items-start gap-3 border bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))', color: '#fff' }}>
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div>
-          <p className="text-sm font-semibold text-[#0d9488] dark:text-slate-400">Insights da IA</p>
-          <p className="text-xs text-[#334155] dark:text-slate-300 mt-0.5">
+          <p className="text-sm font-semibold text-prova-teal-600 dark:text-prova-ink-400">Insights da IA</p>
+          <p className="text-xs text-prova-ink-700 dark:text-prova-ink-400 mt-0.5">
             {students.length === 0
               ? 'Comece cadastrando alunos para sua instituição.'
               : <>
@@ -590,15 +590,15 @@ export default function StudentsPage() {
               />
             </div>
             {editing ? (
-              <p className="text-xs text-[#64748B] dark:text-slate-300 bg-[#F4F6F9] dark:bg-slate-800 border border-[#E2E8F0] dark:border-[#464554] rounded-lg px-3 py-2">
-                Para redefinir a senha deste aluno, use <Link to="/user-access" className="font-semibold text-[#f59e0b] dark:text-slate-400 hover:underline">Controle de Acesso</Link>.
+              <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 bg-prova-surface-muted dark:bg-prova-surface-muted border border-prova-line dark:border-prova-line rounded-lg px-3 py-2">
+                Para redefinir a senha deste aluno, use <Link to="/user-access" className="font-semibold text-prova-amber-600 dark:text-prova-ink-400 hover:underline">Controle de Acesso</Link>.
               </p>
             ) : (
               <>
-                <label className="flex items-center gap-2 text-xs font-medium text-[#334155] dark:text-slate-300">
+                <label className="flex items-center gap-2 text-xs font-medium text-prova-ink-700 dark:text-prova-ink-400">
                   <input
                     type="checkbox"
-                    className="accent-[#0d9488]"
+                    className="accent-prova-teal-600"
                     checked={setPasswordNow}
                     onChange={e => setSetPasswordNow(e.target.checked)}
                   />
@@ -619,11 +619,11 @@ export default function StudentsPage() {
                     />
                   </div>
                 ) : (
-                  <div className="flex items-start gap-3 p-3 rounded-lg border border-[#b6c4ff] dark:border-[#464554] bg-[#EFF6FF] dark:bg-slate-800">
-                    <svg className="w-5 h-5 text-[#f59e0b] dark:text-slate-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <div className="flex items-start gap-3 p-3 rounded-lg border border-prova-line dark:border-prova-line bg-prova-surface-muted dark:bg-prova-surface-muted">
+                    <svg className="w-5 h-5 text-prova-amber-600 dark:text-prova-ink-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
-                    <p className="text-xs text-[#334155] leading-relaxed">
+                    <p className="text-xs text-prova-ink-700 leading-relaxed">
                       O aluno receberá um <strong>e-mail de convite</strong> com um link para definir sua própria senha.
                       O acesso ao plano só é contabilizado após o aceite do convite.
                     </p>
@@ -631,7 +631,7 @@ export default function StudentsPage() {
                 )}
                 {classes.length > 0 && (
                   <div>
-                    <label className="label">Matricular em <span className="text-[#64748B] font-normal">(opcional — dá pra fazer depois também)</span></label>
+                    <label className="label">Matricular em <span className="text-prova-ink-500 font-normal">(opcional — dá pra fazer depois também)</span></label>
                     <div className="flex flex-wrap gap-2">
                       {classes.map(c => {
                         const checked = classIds.includes(c.id)
@@ -640,13 +640,13 @@ export default function StudentsPage() {
                             key={c.id}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                               checked
-                                ? 'bg-[#eef2ff] dark:bg-slate-800 border-[#c7d2fe] dark:border-[#464554] text-[#0d9488] dark:text-slate-400'
-                                : 'bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#1a2947]'
+                                ? 'bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line text-prova-teal-600 dark:text-prova-ink-400'
+                                : 'bg-prova-surface dark:bg-prova-surface-muted border border-prova-line dark:border-prova-line text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'
                             }`}
                           >
                             <input
                               type="checkbox"
-                              className="accent-[#0d9488]"
+                              className="accent-prova-teal-600"
                               checked={checked}
                               onChange={() => setClassIds(ids => checked ? ids.filter(id => id !== c.id) : [...ids, c.id])}
                             />
@@ -663,15 +663,15 @@ export default function StudentsPage() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-[#334155] bg-[#EFF6FF] hover:bg-[#E2E8F0]"
+                className="px-4 py-2 rounded-lg text-sm font-medium text-prova-ink-700 bg-prova-surface-muted hover:bg-prova-surface-muted"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-60"
-                style={{ background: 'linear-gradient(135deg,#0d9488,#f59e0b)' }}
+                className="px-4 py-2 rounded-lg text-sm font-semibold text-prova-bg disabled:opacity-60"
+                style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))' }}
               >
                 {saving ? 'Salvando...' : editing ? 'Salvar' : setPasswordNow ? 'Cadastrar' : 'Cadastrar e enviar convite'}
               </button>
@@ -687,10 +687,10 @@ export default function StudentsPage() {
           <div className="space-y-4">
             {!bulkPreview ? (
               <>
-                <p className="text-sm text-[#64748B]">
+                <p className="text-sm text-prova-ink-500">
                   Envie um arquivo CSV com as colunas: <strong>nome</strong>, <strong>email</strong>, <strong>turma</strong> (opcional).
                 </p>
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-xl p-8 text-center hover:border-[#0d9488] transition-colors">
+                <div className="border-2 border-dashed border-prova-line rounded-xl p-8 text-center hover:border-prova-primary transition-colors">
                   <input
                     type="file"
                     accept=".csv"
@@ -699,10 +699,10 @@ export default function StudentsPage() {
                     id="csv-upload"
                   />
                   <label htmlFor="csv-upload" className="cursor-pointer flex flex-col items-center gap-2">
-                    <svg className="w-10 h-10 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <svg className="w-10 h-10 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                     </svg>
-                    <span className="text-sm font-medium text-[#334155]">
+                    <span className="text-sm font-medium text-prova-ink-700">
                       {bulkFile ? bulkFile.name : 'Clique para selecionar o arquivo CSV'}
                     </span>
                   </label>
@@ -712,7 +712,7 @@ export default function StudentsPage() {
                     onClick={handleBulkPreview}
                     disabled={!bulkFile || bulkLoading}
                     className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40"
-                    style={{ background: 'linear-gradient(135deg, #0d9488, #f59e0b)' }}
+                    style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))' }}
                   >
                     {bulkLoading ? 'Processando...' : 'Visualizar'}
                   </button>
@@ -721,28 +721,28 @@ export default function StudentsPage() {
             ) : (
               <>
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-3 text-center">
-                    <p className="text-2xl font-bold text-green-700 dark:text-green-400">{bulkPreview.valid.length}</p>
-                    <p className="text-xs text-green-600 dark:text-green-500">Válidos</p>
+                  <div className="bg-prova-teal-soft dark:bg-prova-teal-600/20 rounded-lg p-3 text-center">
+                    <p className="text-2xl font-bold text-prova-teal-600 dark:text-prova-teal-600">{bulkPreview.valid.length}</p>
+                    <p className="text-xs text-prova-teal-600 dark:text-prova-teal-600">Válidos</p>
                   </div>
-                  <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-3 text-center">
-                    <p className="text-2xl font-bold text-red-700 dark:text-red-400">{bulkPreview.errors.length}</p>
-                    <p className="text-xs text-red-600 dark:text-red-500">Erros</p>
+                  <div className="bg-prova-danger/10 dark:bg-prova-danger/20 rounded-lg p-3 text-center">
+                    <p className="text-2xl font-bold text-prova-danger dark:text-prova-danger">{bulkPreview.errors.length}</p>
+                    <p className="text-xs text-prova-danger dark:text-prova-danger">Erros</p>
                   </div>
-                  <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-3 text-center">
-                    <p className="text-2xl font-bold text-slate-700 dark:text-slate-300">{bulkPreview.total}</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">Total</p>
+                  <div className="bg-prova-surface-muted dark:bg-prova-surface-muted rounded-lg p-3 text-center">
+                    <p className="text-2xl font-bold text-prova-ink-700 dark:text-prova-ink-400">{bulkPreview.total}</p>
+                    <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400">Total</p>
                   </div>
                 </div>
 
                 {bulkPreview.errors.length > 0 && (
-                  <div className="max-h-32 overflow-y-auto rounded-lg border border-red-200 bg-red-50 dark:bg-red-900/10 p-3">
-                    <p className="text-xs font-semibold text-red-700 mb-1">Linhas com erro:</p>
+                  <div className="max-h-32 overflow-y-auto rounded-lg border border-prova-danger/20 bg-prova-danger/10 dark:bg-prova-danger/20 p-3">
+                    <p className="text-xs font-semibold text-prova-danger mb-1">Linhas com erro:</p>
                     {bulkPreview.errors.slice(0, 5).map((err, i) => (
-                      <p key={i} className="text-xs text-red-600">Linha {err.row}: {err.errors.join(', ')}</p>
+                      <p key={i} className="text-xs text-prova-danger">Linha {err.row}: {err.errors.join(', ')}</p>
                     ))}
                     {bulkPreview.errors.length > 5 && (
-                      <p className="text-xs text-red-500 mt-1">...e mais {bulkPreview.errors.length - 5} erros</p>
+                      <p className="text-xs text-prova-danger mt-1">...e mais {bulkPreview.errors.length - 5} erros</p>
                     )}
                   </div>
                 )}
@@ -750,7 +750,7 @@ export default function StudentsPage() {
                 <div className="flex justify-end gap-3 pt-2">
                   <button
                     onClick={() => { setBulkPreview(null); setBulkFile(null) }}
-                    className="px-4 py-2 rounded-lg text-sm font-medium text-[#334155] bg-[#EFF6FF] hover:bg-[#E2E8F0]"
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-prova-ink-700 bg-prova-surface-muted hover:bg-prova-surface-muted"
                   >
                     Voltar
                   </button>
@@ -758,7 +758,7 @@ export default function StudentsPage() {
                     onClick={handleBulkConfirm}
                     disabled={bulkPreview.valid.length === 0 || bulkImporting}
                     className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40"
-                    style={{ background: 'linear-gradient(135deg, #0d9488, #f59e0b)' }}
+                    style={{ background: 'linear-gradient(135deg,var(--color-teal-600),var(--color-amber-600))' }}
                   >
                     {bulkImporting ? 'Importando...' : `Importar ${bulkPreview.valid.length} alunos`}
                   </button>

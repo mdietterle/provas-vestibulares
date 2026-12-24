@@ -6,16 +6,16 @@ import type { Subject } from '../types'
 const LETTERS = 'ABCDE'
 
 const AREA_COLORS: Record<string, string> = {
-  'Matemática': 'bg-orange-100 text-orange-700',
-  'Física': 'bg-slate-100 text-slate-700',
-  'Química': 'bg-pink-100 text-pink-700',
-  'Inglês': 'bg-cyan-100 text-cyan-700',
-  'Português': 'bg-blue-100 text-blue-700',
-  'Geral': 'bg-gray-100 text-gray-600',
+  'Matemática': 'bg-prova-amber-soft text-prova-amber-600',
+  'Física': 'bg-prova-surface-soft text-prova-ink-700',
+  'Química': 'bg-prova-danger-soft text-prova-danger',
+  'Inglês': 'bg-prova-teal-soft text-prova-teal-600',
+  'Português': 'bg-prova-primary-soft text-prova-primary',
+  'Geral': 'bg-prova-surface-soft text-prova-ink-500',
 }
 
 function AreaBadge({ area }: { area: string | null }) {
-  const cls = area ? (AREA_COLORS[area] ?? 'bg-gray-100 text-gray-600') : 'bg-gray-100 text-gray-400'
+  const cls = area ? (AREA_COLORS[area] ?? 'bg-prova-surface-soft text-prova-ink-500') : 'bg-prova-surface-soft text-prova-ink-400'
   return <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${cls}`}>{area ?? 'Geral'}</span>
 }
 
@@ -56,18 +56,18 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
-        <h2 className="text-lg font-bold text-gray-800 mb-1">Importar para meu banco</h2>
-        <p className="text-sm text-gray-500 mb-5">
+        <h2 className="text-lg font-bold text-prova-ink-700 mb-1">Importar para meu banco</h2>
+        <p className="text-sm text-prova-surface-soft0 mb-5">
           {question.exam_name} – Q{question.number}
         </p>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Matéria</label>
+            <label className="block text-sm font-medium text-prova-ink-700 mb-1">Matéria</label>
             <select
               value={subjectId}
               onChange={e => setSubjectId(Number(e.target.value))}
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
             >
               {subjects.map(s => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -76,11 +76,11 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Dificuldade</label>
+            <label className="block text-sm font-medium text-prova-ink-700 mb-1">Dificuldade</label>
             <select
               value={difficulty}
               onChange={e => setDifficulty(e.target.value)}
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
             >
               <option value="easy">Fácil</option>
               <option value="medium">Médio</option>
@@ -95,18 +95,18 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
               onChange={e => setIsPublic(e.target.checked)}
               className="w-4 h-4 rounded"
             />
-            <span className="text-sm text-gray-700">Tornar pública para minha escola</span>
+            <span className="text-sm text-prova-ink-700">Tornar pública para minha escola</span>
           </label>
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+        {error && <p className="mt-3 text-sm text-prova-danger-soft0">{error}</p>}
 
         <div className="flex gap-2 mt-6">
           <button onClick={onClose} className="flex-1 btn-secondary py-2 text-sm">Cancelar</button>
           <button
             onClick={handleImport}
             disabled={loading}
-            className="flex-1 py-2 text-sm font-semibold rounded-lg bg-slate-600 text-white hover:bg-[#001a54] transition-colors disabled:opacity-50"
+            className="flex-1 py-2 text-sm font-semibold rounded-lg bg-prova-ink-500 text-white hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
           >
             {loading ? 'Importando...' : 'Importar'}
           </button>
@@ -131,33 +131,33 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
   ].map(src => src.startsWith('data:') ? src : `data:image/png;base64,${src}`)
 
   return (
-    <div className="card border border-gray-100 hover:border-[#c7d7ff] dark:hover:border-[#1e2d4a] transition-colors">
+    <div className="card border border-prova-surface-soft hover:border-[prova-ink-500] dark:hover:border-[prova-ink-500] transition-colors">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 flex-1 min-w-0">
-          <div className="shrink-0 w-9 h-9 rounded-full bg-[#EFF6FF] flex items-center justify-center text-sm font-bold text-slate-600">
+          <div className="shrink-0 w-9 h-9 rounded-full bg-[prova-primary-soft] flex items-center justify-center text-sm font-bold text-prova-ink-500">
             {question.number}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1.5">
-              <span className="text-xs font-semibold text-gray-500">{question.exam_name}</span>
+              <span className="text-xs font-semibold text-prova-surface-soft0">{question.exam_name}</span>
               {question.area && <AreaBadge area={question.area} />}
               {question.phase && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-prova-surface-soft text-prova-ink-700 border border-prova-surface-soft">
                   Fase {question.phase}
                 </span>
               )}
               {question.question_type === 'discursive' && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-50 text-slate-700 border border-slate-200">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-prova-surface-soft text-prova-ink-700 border border-prova-surface-soft">
                   Dissertativa
                 </span>
               )}
               {!hasAnswer && question.question_type === 'multiple_choice' && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-prova-amber-soft text-prova-amber-600 border border-prova-amber-soft">
                   Gabarito a confirmar
                 </span>
               )}
             </div>
-            <p className={`text-sm text-gray-700 leading-relaxed whitespace-pre-line ${expanded ? '' : 'line-clamp-3'}`}>
+            <p className={`text-sm text-prova-ink-700 leading-relaxed whitespace-pre-line ${expanded ? '' : 'line-clamp-3'}`}>
               {question.statement}
             </p>
           </div>
@@ -166,7 +166,7 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
           <button
             onClick={onImport}
             title="Importar para meu banco"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[#dde9ff] dark:hover:bg-[#1e2d4a] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[prova-primary-soft] dark:bg-prova-ink-700 text-prova-ink-500 dark:text-prova-ink-400 hover:bg-[prova-ink-500] dark:hover:bg-[prova-ink-500] transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -175,7 +175,7 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
           </button>
           <button
             onClick={onToggle}
-            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-prova-surface-soft text-prova-ink-400 hover:text-prova-ink-700 transition-colors"
             title={expanded ? 'Recolher' : 'Expandir'}
           >
             <svg className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -206,28 +206,28 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
                   key={opt.id}
                   className={`flex items-start gap-2 px-3 py-2 rounded-lg text-sm ${
                     opt.is_correct
-                      ? 'bg-green-50 border border-green-200 text-green-800'
-                      : 'bg-gray-50 text-gray-700'
+                      ? 'bg-prova-success-soft border border-prova-success-soft text-prova-success-soft'
+                      : 'bg-prova-surface-soft text-prova-ink-700'
                   }`}
                 >
                   <span className="font-bold w-5 shrink-0">{LETTERS[i]})</span>
                   <span className="flex-1 whitespace-pre-line">{opt.text}</span>
                   {opt.is_correct && (
-                    <span className="text-green-600 text-xs font-bold shrink-0">✓ Correta</span>
+                    <span className="text-prova-success text-xs font-bold shrink-0">✓ Correta</span>
                   )}
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-              <span className="text-xs font-bold text-slate-800 block mb-1">Gabarito Dissertativo / Critério</span>
-              <p className="text-sm text-slate-800">
+            <div className="p-3 bg-prova-surface-soft border border-prova-surface-soft rounded-lg">
+              <span className="text-xs font-bold text-prova-ink-700 block mb-1">Gabarito Dissertativo / Critério</span>
+              <p className="text-sm text-prova-ink-700">
                 {question.answer ? question.answer : 'Esta questão é dissertativa e não possui alternativa correta objetiva.'}
               </p>
             </div>
           )}
           {!hasAnswer && question.question_type === 'multiple_choice' && (
-            <p className="text-xs text-yellow-700 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2">
+            <p className="text-xs text-prova-amber-600 bg-prova-amber-soft border border-prova-amber-soft rounded-lg px-3 py-2">
               O gabarito desta questão não pôde ser confirmado automaticamente. Confira a resposta correta ao usar a questão.
             </p>
           )}
@@ -301,13 +301,13 @@ export default function ItaBankPage() {
     <div className="space-y-6 pb-12">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Banco ITA</h1>
-          <p className="text-gray-500 text-sm mt-0.5">
+          <h1 className="text-2xl font-bold text-prova-surface-muted">Banco ITA</h1>
+          <p className="text-prova-surface-soft0 text-sm mt-0.5">
             Questões dos vestibulares do ITA (Instituto Tecnológico de Aeronáutica) disponíveis para todos os professores.
           </p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-slate-600 to-slate-500 text-white text-sm font-semibold shadow">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-prova-ink-500 to-prova-ink-500 text-white text-sm font-semibold shadow">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -318,7 +318,7 @@ export default function ItaBankPage() {
       </div>
 
       {successMsg && (
-        <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm font-semibold flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-prova-success-soft border border-prova-success-soft text-prova-success text-sm font-semibold flex items-center gap-2">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -334,7 +334,7 @@ export default function ItaBankPage() {
               <select
                 value={filterYear}
                 onChange={e => { setFilterYear(e.target.value); setPage(0) }}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
               >
                 <option value="">Todos os anos</option>
                 {years.map(y => (
@@ -347,7 +347,7 @@ export default function ItaBankPage() {
               <select
                 value={filterArea}
                 onChange={e => { setFilterArea(e.target.value); setPage(0) }}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
               >
                 <option value="">Todas as matérias</option>
                 {areas.map(a => (
@@ -360,7 +360,7 @@ export default function ItaBankPage() {
               <select
                 value={filterPhase}
                 onChange={e => { setFilterPhase(e.target.value); setPage(0) }}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
               >
                 <option value="">Todas as fases</option>
                 <option value="1">1ª Fase</option>
@@ -376,9 +376,9 @@ export default function ItaBankPage() {
               value={searchInput}
               onChange={e => setSearchInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSearch()}
-              className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-600"
+              className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500"
             />
-            <button onClick={handleSearch} className="px-4 py-2 bg-slate-600 hover:bg-[#001a54] text-white text-sm font-semibold rounded-lg transition-colors">
+            <button onClick={handleSearch} className="px-4 py-2 bg-prova-ink-500 hover:bg-[prova-ink-500] text-white text-sm font-semibold rounded-lg transition-colors">
               Buscar
             </button>
           </div>
@@ -387,10 +387,10 @@ export default function ItaBankPage() {
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600 dark:border-slate-400"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-prova-ink-500 dark:border-prova-ink-400"></div>
         </div>
       ) : questions.length === 0 ? (
-        <div className="card p-12 text-center text-gray-500">
+        <div className="card p-12 text-center text-prova-surface-soft0">
           Nenhuma questão encontrada para os filtros selecionados.
         </div>
       ) : (
@@ -416,7 +416,7 @@ export default function ItaBankPage() {
             >
               Anterior
             </button>
-            <span className="text-sm text-gray-500">Página {page + 1}</span>
+            <span className="text-sm text-prova-surface-soft0">Página {page + 1}</span>
             <button
               onClick={() => setPage(p => p + 1)}
               disabled={questions.length < PAGE_SIZE}

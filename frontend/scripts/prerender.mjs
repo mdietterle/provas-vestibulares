@@ -78,16 +78,18 @@ for (const p of getPublicPaths()) {
 }
 
 // sitemap.xml gerado das mesmas rotas prerenderizadas (antes era mantido à mão).
-const SITE_URL = 'https://cognition-ai-edu.vercel.app'
+const SITE_URL = 'https://prova-online.vercel.app'
 const today = new Date().toISOString().slice(0, 10)
 const EXTRA_URLS = ['/docs/manual-aluno.html', '/docs/manual-professor.html', '/docs/manual-administrador.html']
 
 function priorityFor(p) {
   if (p === '/') return '1.0'
   if (p.endsWith('/como-estudar')) return '0.7'
-  if (p === '/universidades' || p === '/calendario' || p === '/plans') return '0.8'
+  if (p === '/universidades' || p === '/calendario' || p === '/precos') return '0.8'
   if (p.startsWith('/universidades/')) return '0.5'
   if (p === '/privacidade' || p === '/termos') return '0.3'
+  if (p === '/seguranca-e-lgpd') return '0.3'
+  if (p === '/orcamento' || p === '/contato' || p === '/recuperar-senha') return '0.7'
   return '0.6'
 }
 

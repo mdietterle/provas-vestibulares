@@ -99,18 +99,18 @@ export default function OwnerUsersPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-600 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[prova-surface-soft] dark:bg-[prova-ink-500] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-prova-ink-500 border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a]">
-      <div className="bg-white dark:bg-[#1d1f27] border-b border-[#E2E8F0] dark:border-[#464554] px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+    <div className="min-h-screen bg-[prova-surface-soft] dark:bg-[prova-ink-500]">
+      <div className="bg-white dark:bg-[prova-surface-muted] border-b border-[prova-line] dark:border-[prova-ink-700] px-6 py-4 flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#1E293B] dark:text-[#e1e2ec]">Gestão de Usuários</h1>
-          <p className="text-sm text-[#64748B] dark:text-slate-300">Todos os usuários de todas as escolas da plataforma</p>
+          <h1 className="text-xl font-bold text-[prova-ink-900] dark:text-[prova-ink-500]">Gestão de Usuários</h1>
+          <p className="text-sm text-[prova-ink-500] dark:text-prova-ink-300">Todos os usuários de todas as escolas da plataforma</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <input
@@ -118,12 +118,12 @@ export default function OwnerUsersPage() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Buscar por nome, e-mail ou escola..."
-            className="w-64 text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2 bg-white dark:bg-[#10131a] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600"
+            className="w-64 text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-2 bg-white dark:bg-[prova-ink-500] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500"
           />
           <select
             value={roleFilter}
             onChange={e => setRoleFilter(e.target.value)}
-            className="text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2 bg-white dark:bg-[#10131a] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600"
+            className="text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-2 bg-white dark:bg-[prova-ink-500] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500"
           >
             <option value="">Todos os papéis</option>
             <option value="admin">Administrador</option>
@@ -134,39 +134,39 @@ export default function OwnerUsersPage() {
       </div>
 
       <div className="p-6 max-w-7xl mx-auto space-y-6">
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] shadow-sm">
+        <div className="bg-white dark:bg-[prova-surface-muted] rounded-2xl border border-[prova-line] dark:border-[prova-ink-700] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E2E8F0] dark:border-[#464554] bg-[#F4F6F9] dark:bg-[#10131a]">
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Usuário</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Escola</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Papel</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Situação</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Criado em</th>
-                  <th className="text-right px-5 py-3 text-xs font-semibold text-[#64748B] dark:text-slate-300 uppercase tracking-wide">Ações</th>
+                <tr className="border-b border-[prova-line] dark:border-[prova-ink-700] bg-[prova-surface-soft] dark:bg-[prova-ink-500]">
+                  <th className="text-left px-5 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Usuário</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Escola</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Papel</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Situação</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Criado em</th>
+                  <th className="text-right px-5 py-3 text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 uppercase tracking-wide">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#464554]">
+              <tbody className="divide-y divide-[prova-line] dark:divide-[prova-ink-700]">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="text-center py-10 text-[#64748B] dark:text-slate-300 text-sm">
+                    <td colSpan={6} className="text-center py-10 text-[prova-ink-500] dark:text-prova-ink-300 text-sm">
                       {users.length === 0 ? 'Nenhum usuário cadastrado ainda' : 'Nenhum usuário encontrado com esse filtro'}
                     </td>
                   </tr>
                 ) : filtered.map(u => (
-                  <tr key={u.id} className="hover:bg-[#F4F6F9] dark:hover:bg-[#0F172A] transition-colors">
+                  <tr key={u.id} className="hover:bg-[prova-surface-soft] dark:hover:bg-[prova-ink-500] transition-colors">
                     <td className="px-5 py-3.5">
-                      <div className="font-medium text-[#1E293B] dark:text-[#e1e2ec]">{u.name}</div>
-                      <div className="text-xs text-[#64748B] dark:text-slate-300">{u.email}</div>
+                      <div className="font-medium text-[prova-ink-900] dark:text-[prova-ink-500]">{u.name}</div>
+                      <div className="text-xs text-[prova-ink-500] dark:text-prova-ink-300">{u.email}</div>
                     </td>
-                    <td className="px-4 py-3.5 text-[#334155] dark:text-slate-300">{u.institution_name}</td>
+                    <td className="px-4 py-3.5 text-[prova-ink-700] dark:text-prova-ink-300">{u.institution_name}</td>
                     <td className="px-4 py-3.5 text-center">
                       <select
                         value={u.role}
                         disabled={busyId === u.id}
                         onChange={e => handleChangeRole(u, e.target.value)}
-                        className="text-xs font-semibold border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-2 py-1 bg-white dark:bg-[#10131a] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600 disabled:opacity-50"
+                        className="text-xs font-semibold border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-2 py-1 bg-white dark:bg-[prova-ink-500] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500 disabled:opacity-50"
                       >
                         <option value="admin">{ROLE_LABEL.admin}</option>
                         <option value="professor">{ROLE_LABEL.professor}</option>
@@ -175,16 +175,16 @@ export default function OwnerUsersPage() {
                     </td>
                     <td className="px-4 py-3.5 text-center">
                       {u.is_active ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Ativo
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-success-50 text-prova-success-700 dark:bg-prova-success-900/30 dark:text-prova-success-400">
+                          <span className="w-1.5 h-1.5 rounded-full bg-prova-success-500" />Ativo
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-400">
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-400" />Inativo
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-danger-soft text-prova-danger dark:bg-red-900/30 dark:text-prova-danger-soft">
+                          <span className="w-1.5 h-1.5 rounded-full bg-prova-danger-soft" />Inativo
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#64748B] dark:text-slate-300">
+                    <td className="px-4 py-3.5 text-xs text-[prova-ink-500] dark:text-prova-ink-300">
                       {u.created_at ? new Date(u.created_at).toLocaleDateString('pt-BR') : '—'}
                     </td>
                     <td className="px-5 py-3.5">
@@ -194,8 +194,8 @@ export default function OwnerUsersPage() {
                           disabled={busyId === u.id}
                           className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-50 ${
                             u.is_active
-                              ? 'border-slate-200 dark:border-slate-800/50 text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/20'
-                              : 'border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
+                              ? 'border-prova-surface-soft dark:border-prova-ink-700/50 text-prova-ink-700 dark:text-prova-ink-400 hover:bg-prova-surface-soft dark:hover:bg-prova-surface-muted/20'
+                              : 'border-prova-success-200 dark:border-prova-success-800/50 text-prova-success-700 dark:text-prova-success-400 hover:bg-prova-success-50 dark:hover:bg-prova-success-900/20'
                           }`}
                         >
                           {u.is_active ? 'Inativar' : 'Reativar'}
@@ -209,7 +209,7 @@ export default function OwnerUsersPage() {
                         </button>
                         <button
                           onClick={() => setDeleteTarget(u)}
-                          className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-800/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                          className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-800/50 text-prova-danger dark:text-prova-danger-soft hover:bg-prova-danger-soft dark:hover:bg-red-900/20 transition-colors"
                         >
                           Excluir
                         </button>
@@ -221,7 +221,7 @@ export default function OwnerUsersPage() {
             </table>
           </div>
         </div>
-        <p className="text-xs text-[#a0a3af] dark:text-[#908fa0]">{filtered.length} de {users.length} usuário(s)</p>
+        <p className="text-xs text-[prova-ink-500] dark:text-[prova-ink-500]">{filtered.length} de {users.length} usuário(s)</p>
       </div>
 
       {deleteTarget && (
@@ -235,25 +235,25 @@ export default function OwnerUsersPage() {
 
       {resetTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#1d1f27] rounded-2xl border border-[#E2E8F0] dark:border-[#464554] shadow-xl p-6 w-full max-w-md mx-4">
-            <h2 className="text-lg font-bold text-[#1E293B] dark:text-[#e1e2ec] mb-1">Redefinir senha</h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 mb-4">
+          <div className="bg-white dark:bg-[prova-surface-muted] rounded-2xl border border-[prova-line] dark:border-[prova-ink-700] shadow-xl p-6 w-full max-w-md mx-4">
+            <h2 className="text-lg font-bold text-[prova-ink-900] dark:text-[prova-ink-500] mb-1">Redefinir senha</h2>
+            <p className="text-sm text-[prova-ink-500] dark:text-prova-ink-300 mb-4">
               Definir nova senha para <strong>{resetTarget.name}</strong> ({resetTarget.email}). O usuário poderá logar imediatamente com a nova senha.
             </p>
-            <label className="block text-xs font-semibold text-[#64748B] dark:text-slate-300 mb-1">Nova senha</label>
+            <label className="block text-xs font-semibold text-[prova-ink-500] dark:text-prova-ink-300 mb-1">Nova senha</label>
             <input
               type="password"
               value={newPassword}
               onChange={e => setNewPassword(e.target.value)}
               placeholder="Mínimo 6 caracteres"
               autoFocus
-              className="w-full text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2 bg-white dark:bg-[#10131a] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600 mb-4"
+              className="w-full text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-2 bg-white dark:bg-[prova-ink-500] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500 mb-4"
             />
             <div className="flex items-center justify-end gap-2">
               <button
                 onClick={() => { setResetTarget(null); setNewPassword('') }}
                 disabled={busyId === resetTarget.id}
-                className="text-xs font-semibold px-4 py-2 rounded-lg border border-[#c5c5d3] dark:border-[#464554] text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6F9] dark:hover:bg-[#10131a] transition-colors disabled:opacity-50"
+                className="text-xs font-semibold px-4 py-2 rounded-lg border border-[prova-ink-500] dark:border-[prova-ink-700] text-[prova-ink-500] dark:text-prova-ink-300 hover:bg-[prova-surface-soft] dark:hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
               >
                 Cancelar
               </button>

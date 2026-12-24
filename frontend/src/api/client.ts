@@ -30,7 +30,7 @@ api.interceptors.response.use(
       url.includes('/auth/me') ||
       url.includes('/auth/logout')
     if (err.response?.status === 401 && !isAuthProbe) {
-      window.location.href = '/login?expired=1'
+      window.location.href = '/entrar?expirado=1'
     }
     return Promise.reject(err)
   },

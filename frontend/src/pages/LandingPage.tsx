@@ -9,29 +9,29 @@ const ADSENSE_SLOT_PUBLIC = (import.meta.env.VITE_ADSENSE_SLOT_PUBLIC as string 
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <div className="group rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-6 bg-white dark:bg-[#1d1f27] transition-all duration-300 hover:-translate-y-1 hover:border-[#d6e0ff] dark:hover:border-[#2a3a63] hover:shadow-[0_16px_40px_rgba(0,35,111,0.10)]">
+    <div className="group rounded-2xl border-prova-line p-6 bg-prova-surface dark:bg-prova-surface transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-prova-card">
       <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white shadow-[0_4px_14px_rgba(107,56,212,0.28)] transition-transform duration-300 group-hover:scale-110"
-        style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+        className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 text-white shadow-prova-icon transition-transform duration-300 group-hover:scale-110"
+        style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)' }}
       >
         {icon}
       </div>
-      <h3 className="font-display text-base font-bold text-[#1E293B] dark:text-slate-100 mb-2">{title}</h3>
-      <p className="text-sm text-[#6b7a9a] dark:text-slate-400 leading-relaxed">{description}</p>
+      <h3 className="font-display text-base font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-2">{title}</h3>
+      <p className="text-sm text-prova-ink-400 dark:text-prova-ink-400 leading-relaxed">{description}</p>
     </div>
   )
 }
 
 function AudienceCard({ icon, audience, description, to, cta }: { icon: React.ReactNode; audience: string; description: string; to: string; cta: string }) {
   return (
-    <div className="group relative rounded-2xl border border-[#E2E8F0] dark:border-[#464554] p-6 bg-white dark:bg-[#1d1f27] flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#d6e0ff] dark:hover:border-[#2a3a63] hover:shadow-[0_16px_40px_rgba(0,35,111,0.10)]">
-      <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full opacity-[0.06] transition-transform duration-500 group-hover:scale-125" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }} />
-      <div className="relative w-10 h-10 rounded-xl flex items-center justify-center bg-[#e9ddff] dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+    <div className="group relative rounded-2xl border-prova-line p-6 bg-prova-surface dark:bg-prova-surface flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-prova-primary dark:hover:border-prova-primary shadow-prova-card">
+      <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full opacity-[0.06] transition-transform duration-500 group-hover:scale-125" style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }} />
+      <div className="relative w-10 h-10 rounded-xl flex items-center justify-center bg-prova-primary-soft text-prova-primary dark:bg-prova-primary-soft dark:text-prova-primary">
         {icon}
       </div>
-      <h3 className="relative font-display text-lg font-bold text-[#1E293B] dark:text-slate-100">{audience}</h3>
-      <p className="relative text-sm text-[#6b7a9a] dark:text-slate-300 leading-relaxed flex-1">{description}</p>
-      <Link to={to} className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 group-hover:gap-2.5 transition-all">
+      <h3 className="relative font-display text-lg font-bold text-prova-ink-900 dark:text-prova-ink-900">{audience}</h3>
+      <p className="relative text-sm text-prova-ink-400 dark:text-prova-ink-400 leading-relaxed flex-1">{description}</p>
+      <Link to={to} className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-prova-primary dark:text-prova-primary group-hover:gap-2.5 transition-all">
         {cta}
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -45,20 +45,20 @@ function StepCard({ number, title, description }: { number: string; title: strin
   return (
     <div className="relative flex-1">
       <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-white text-base mb-4 shadow-[0_4px_14px_rgba(0,35,111,0.25)]"
-        style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+        className="w-11 h-11 rounded-xl flex items-center justify-center font-display font-bold text-white text-base mb-4 shadow-prova-card"
+        style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}
       >
         {number}
       </div>
-      <h3 className="font-display text-base font-bold text-[#1E293B] dark:text-slate-100 mb-1.5">{title}</h3>
-      <p className="text-sm text-[#6b7a9a] dark:text-slate-300 leading-relaxed">{description}</p>
+      <h3 className="font-display text-base font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-1.5">{title}</h3>
+      <p className="text-sm text-prova-ink-400 dark:text-prova-ink-400 leading-relaxed">{description}</p>
     </div>
   )
 }
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-prova-bg dark:bg-prova-bg font-sans overflow-x-hidden">
       <Seo
         title="Prova Online — Provas, Redações e Simulados corrigidos por IA"
         description="Plataforma de avaliações para escolas: aplique provas, corrija redações com apoio de Inteligência Artificial e prepare seus alunos para o ENEM, UFPR e ACAFE com simulados de vestibular."
@@ -68,51 +68,49 @@ export default function LandingPage() {
 
       {/* Hero */}
       <div className="relative">
-        <div className="absolute inset-0 bg-brand-mesh pointer-events-none dark:hidden" />
         <div
           className="absolute top-10 -left-24 w-72 h-72 rounded-full opacity-[0.12] blur-3xl animate-float pointer-events-none dark:hidden"
-          style={{ background: 'radial-gradient(circle, slate-500, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, var(--color-navy-900), transparent 70%)' }}
         />
         <div
           className="absolute top-24 -right-16 w-80 h-80 rounded-full opacity-[0.10] blur-3xl animate-float pointer-events-none dark:hidden"
-          style={{ background: 'radial-gradient(circle, slate-600, transparent 70%)', animationDelay: '1.5s' }}
+          style={{ background: 'radial-gradient(circle, var(--color-primary), transparent 70%)', animationDelay: '1.5s' }}
         />
 
         <div className="relative max-w-4xl mx-auto px-6 pt-20 sm:pt-28 pb-16 text-center animate-fade-in-up">
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 ring-1 ring-inset bg-[#e9ddff] dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-            style={{ boxShadow: '0 2px 10px rgba(107,56,212,0.12)' }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 ring-1 ring-inset bg-prova-primary-soft dark:bg-prova-primary text-prova-primary dark:text-white shadow-prova-badge"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
             Correção por Inteligência Artificial
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E293B] dark:text-slate-100 mb-6 leading-[1.2] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-prova-ink-900 dark:text-prova-ink-900 mb-6 leading-[1.2] tracking-tight">
             Provas, redações e simulados{' '}
             <span
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: 'linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%)' }}
+              style={{ backgroundImage: 'linear-gradient(135deg, var(--color-navy-700) 0%, var(--color-line) 100%)' }}
             >
               corrigidos por IA
             </span>
           </h1>
-          <p className="text-lg text-[#6b7a9a] dark:text-slate-300 leading-relaxed max-w-2xl mx-auto mb-9">
+          <p className="text-lg text-prova-ink-400 dark:text-prova-ink-400 leading-relaxed max-w-2xl mx-auto mb-9">
             Plataforma de avaliações para escolas: professores aplicam e corrigem provas em uma fração do
             tempo, e alunos treinam com questões reais do ENEM e mais de 45 vestibulares com explicações
             geradas por IA.
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link
-              to="/aluno"
-              className="px-6 py-3 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(79,70,229,0.3)] hover:shadow-[0_10px_28px_rgba(107,56,212,0.4)]"
-              style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+              to="/entrar?perfil=aluno"
+              className="px-6 py-3 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5 shadow-prova-card hover:shadow-xl"
+              style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)' }}
             >
               Sou aluno, quero praticar
             </Link>
             <Link
-              to="/quote"
-              className="px-6 py-3 rounded-xl text-sm font-bold border border-[#E2E8F0] dark:border-[#464554] bg-white dark:bg-[#1d1f27] text-slate-600 dark:text-slate-400 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:border-[#d6e0ff] dark:hover:border-[#2a3a63] hover:-translate-y-0.5 transition-all"
+              to="/orcamento"
+              className="px-6 py-3 rounded-xl text-sm font-bold border-prova-line bg-prova-surface dark:bg-prova-surface text-prova-ink-700 dark:text-prova-ink-700 hover:bg-prova-surface dark:hover:bg-prova-surface hover:border-prova-primary dark:hover:border-prova-primary hover:-translate-y-0.5 transition-all"
             >
               Sou professor ou escola
             </Link>
@@ -123,8 +121,8 @@ export default function LandingPage() {
       {/* Features */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
         <div className="text-center mb-10">
-          <p className="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400 mb-2">Recursos</p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E293B] dark:text-slate-100">
+          <p className="text-xs font-bold tracking-wider uppercase text-prova-ink-400 dark:text-prova-ink-400 mb-2">Recursos</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-prova-ink-900 dark:text-prova-ink-900">
             O que a plataforma oferece
           </h2>
         </div>
@@ -154,10 +152,10 @@ export default function LandingPage() {
 
       {/* How it works */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
-        <div className="rounded-3xl border border-[#E2E8F0] dark:border-[#464554] bg-white dark:bg-[#1d1f27] p-8 sm:p-10">
+        <div className="rounded-3xl border border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface p-8 sm:p-10">
           <div className="text-center mb-10">
-            <p className="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400 mb-2">Como funciona</p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E293B] dark:text-slate-100">
+            <p className="text-xs font-bold tracking-wider uppercase text-prova-ink-400 dark:text-prova-ink-400 mb-2">Como funciona</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-prova-ink-900 dark:text-prova-ink-900">
               Da prova pronta à nota, em três passos
             </h2>
           </div>
@@ -172,8 +170,8 @@ export default function LandingPage() {
       {/* Audience */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
         <div className="text-center mb-10">
-          <p className="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400 mb-2">Para quem é</p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E293B] dark:text-slate-100">
+          <p className="text-xs font-bold tracking-wider uppercase text-prova-ink-400 dark:text-prova-ink-400 mb-2">Para quem é</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-prova-ink-900 dark:text-prova-ink-900">
             Feito para cada perfil de usuário
           </h2>
         </div>
@@ -182,21 +180,21 @@ export default function LandingPage() {
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>}
             audience="Aluno"
             description="Cadastre-se com o e-mail da sua instituição, realize provas e simulados, e acompanhe seus resultados corrigidos pela IA."
-            to="/aluno"
+            to="/entrar?perfil=aluno"
             cta="Criar conta de aluno"
           />
           <AudienceCard
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>}
             audience="Professor"
             description="Crie questões e provas, corrija com apoio de IA, aplique simulados e analise o desempenho das suas turmas."
-            to="/login"
+            to="/entrar?perfil=inst"
             cta="Acessar plataforma"
           />
           <AudienceCard
             icon={<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h4a2 2 0 012 2v12M3 17h6m6 4V9a2 2 0 012-2h4a2 2 0 012 2v12M9 21h12" /></svg>}
             audience="Escola ou rede de ensino"
             description="Configure a instituição, gerencie professores e alunos, e monitore o uso da plataforma em um só lugar."
-            to="/quote"
+            to="/orcamento"
             cta="Falar com a gente"
           />
         </div>
@@ -205,28 +203,27 @@ export default function LandingPage() {
       {/* CTA banner */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
         <div
-          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 text-center"
-          style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)', boxShadow: '0 20px 60px -15px rgba(107,56,212,0.35)' }}
+          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 text-center shadow-prova-cta"
         >
-          <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full opacity-10 animate-float" style={{ background: '#fff' }} />
-          <div className="absolute -left-10 bottom-[-30px] w-40 h-40 rounded-full opacity-10 animate-float" style={{ background: '#fff', animationDelay: '2s' }} />
+          <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full opacity-10 animate-float" style={{ background: 'radial-gradient(circle, var(--color-navy-900), transparent 70%)' }} />
+          <div className="absolute -left-10 bottom-[-30px] w-40 h-40 rounded-full opacity-10 animate-float" style={{ background: 'radial-gradient(circle, var(--color-primary), transparent 70%)', animationDelay: '2s' }} />
           <div className="relative">
-            <p className="font-display text-2xl font-bold text-white mb-2">
+            <p className="font-display text-2xl font-bold text-prova-ink-900 mb-2">
               Pronto para começar?
             </p>
-            <p className="text-white/75 text-sm mb-6 max-w-md mx-auto">
+            <p className="text-prova-ink-400/75 text-sm mb-6 max-w-md mx-auto">
               Veja os planos disponíveis para escolas e redes de ensino, ou fale com nossa equipe.
             </p>
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <Link
-                to="/plans"
-                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-white/90 hover:-translate-y-0.5 transition-all shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+                to="/precos"
+                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface text-prova-ink-700 hover:bg-prova-surface-muted hover:-translate-y-0.5 transition-all border-prova-line"
               >
                 Ver planos e preços
               </Link>
               <Link
-                to="/contact"
-                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-white/15 text-white hover:bg-white/25 hover:-translate-y-0.5 transition-all border border-white/30"
+                to="/contato"
+                className="px-5 py-2.5 rounded-xl text-sm font-bold bg-prova-surface/20 text-white hover:bg-prova-surface/30 hover:-translate-y-0.5 transition-all border-prova-line/30"
               >
                 Falar com especialista
               </Link>
@@ -237,7 +234,7 @@ export default function LandingPage() {
 
       {/* Vestibulares List (SEO) */}
       <section className="max-w-5xl mx-auto px-6 pb-20">
-        <h2 className="font-display text-2xl font-bold text-[#1E293B] text-center mb-8">
+        <h2 className="font-display text-2xl font-bold text-prova-ink-900 text-center mb-8">
           Simulados disponíveis para as principais universidades
         </h2>
         <ul className="flex flex-wrap justify-center gap-2">
@@ -258,7 +255,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── AD SLOT ── */}
-      <section className="py-8 bg-[#F4F6F9] dark:bg-[#10131a]">
+      <section className="py-8 bg-prova-bg dark:bg-prova-bg">
         <div className="max-w-6xl mx-auto px-6">
           <AdSlot slot={ADSENSE_SLOT_PUBLIC} className="h-24" />
         </div>

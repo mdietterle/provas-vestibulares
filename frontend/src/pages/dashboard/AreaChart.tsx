@@ -16,7 +16,7 @@ export function AreaChart({
   const innerH = H - PAD.top - PAD.bottom
 
   if (data.length < 2) {
-    return <div className="flex items-center justify-center text-xs text-gray-400" style={{ height }}>Sem dados suficientes</div>
+    return <div className="flex items-center justify-center text-xs text-prova-ink-500" style={{ height }}>Sem dados suficientes</div>
   }
 
   const values = data.map(d => Number(d[valueKey]) || 0)
@@ -44,10 +44,10 @@ export function AreaChart({
       </defs>
       {yTicks.map(t => {
         const y = PAD.top + yScale(t)
-        return <line key={t} x1={PAD.left} x2={PAD.left + innerW} y1={y} y2={y} stroke="#E2E8F0" strokeWidth="1" />
+        return <line key={t} x1={PAD.left} x2={PAD.left + innerW} y1={y} y2={y} stroke="var(--color-line)" strokeWidth="1" />
       })}
       {yTicks.map(t => (
-        <text key={t} x={PAD.left - 4} y={PAD.top + yScale(t) + 4} textAnchor="end" fontSize="9" fill="#9ca3af">{t}</text>
+        <text key={t} x={PAD.left - 4} y={PAD.top + yScale(t) + 4} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">{t}</text>
       ))}
       <path d={areaPath} fill={`url(#${gradId})`} />
       <path d={linePath} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -58,7 +58,7 @@ export function AreaChart({
         const label = String(d.month || '').slice(5)
         const name = monthNames[parseInt(label, 10) - 1] || label
         return (
-          <text key={i} x={pts[i].x} y={H - 4} textAnchor="middle" fontSize="9" fill="#9ca3af">{name}</text>
+          <text key={i} x={pts[i].x} y={H - 4} textAnchor="middle" fontSize="9" fill="var(--color-ink-500)">{name}</text>
         )
       })}
     </svg>

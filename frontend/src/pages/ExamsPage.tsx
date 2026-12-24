@@ -39,12 +39,12 @@ const QUESTION_TYPE_LABEL: Record<string, string> = {
 }
 
 const EXAM_PALETTES = [
-  { bg: '#eef2ff', icon: 'slate-600', border: '#c7d2fe', bgClass: 'bg-[#eef2ff] dark:bg-[#1f2547]', textClass: 'text-slate-600 dark:text-slate-400' },
-  { bg: '#fffbeb', icon: '#f59e0b', border: '#fde68a', bgClass: 'bg-[#fffbeb] dark:bg-slate-800', textClass: 'text-slate-500 dark:text-slate-400' },
-  { bg: '#f0fdf4', icon: '#16a34a', border: '#bbf7d0', bgClass: 'bg-[#f0fdf4] dark:bg-[#132a1c]', textClass: 'text-[#16a34a] dark:text-[#4ade80]' },
-  { bg: '#fff7ed', icon: '#ea580c', border: '#fed7aa', bgClass: 'bg-[#fff7ed] dark:bg-[#2c1c0e]', textClass: 'text-[#ea580c] dark:text-[#fb923c]' },
-  { bg: '#f0f9ff', icon: '#0284c7', border: '#bae6fd', bgClass: 'bg-[#f0f9ff] dark:bg-[#0f2333]', textClass: 'text-[#0284c7] dark:text-[#38bdf8]' },
-  { bg: '#fdf4ff', icon: '#9333ea', border: '#e9d5ff', bgClass: 'bg-[#fdf4ff] dark:bg-[#2a1a33]', textClass: 'text-[#9333ea] dark:text-[#d8b4fe]' },
+  { bg: 'var(--color-prova-surface-muted)', icon: 'var(--color-prova-ink-700)', border: 'var(--color-prova-line)', bgClass: 'bg-prova-surface-muted dark:bg-prova-surface-muted', textClass: 'text-prova-ink-500 dark:text-prova-ink-400' },
+  { bg: 'var(--color-prova-amber-soft)', icon: 'var(--color-prova-warning)', border: 'var(--color-prova-amber-soft)', bgClass: 'bg-prova-amber-soft dark:bg-prova-surface-muted', textClass: 'text-prova-warning dark:text-prova-ink-300' },
+  { bg: 'var(--color-prova-success-soft)', icon: 'var(--color-prova-success)', border: 'var(--color-prova-success-soft)', bgClass: 'bg-prova-success-soft dark:bg-prova-surface-muted', textClass: 'text-prova-success dark:text-prova-ink-300' },
+  { bg: 'var(--color-prova-danger-soft)', icon: 'var(--color-prova-danger)', border: 'var(--color-prova-danger-soft)', bgClass: 'bg-prova-danger-soft dark:bg-prova-surface-muted', textClass: 'text-prova-danger dark:text-prova-ink-300' },
+  { bg: 'var(--color-prova-primary-soft)', icon: 'var(--color-prova-primary)', border: 'var(--color-prova-primary-soft)', bgClass: 'bg-prova-primary-soft dark:bg-prova-surface-muted', textClass: 'text-prova-primary dark:text-prova-ink-300' },
+  { bg: 'var(--color-prova-teal-soft)', icon: 'var(--color-prova-teal-600)', border: 'var(--color-prova-teal-soft)', bgClass: 'bg-prova-teal-soft dark:bg-prova-surface-muted', textClass: 'text-prova-teal-600 dark:text-prova-ink-300' },
 ]
 
 function ExamIcon({ className }: { className?: string }) {
@@ -420,13 +420,13 @@ export default function ExamsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold font-display text-slate-600 dark:text-slate-400">Provas</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{loading ? 'Carregando provas…' : `${exams.length} prova${exams.length !== 1 ? 's' : ''} cadastrada${exams.length !== 1 ? 's' : ''}`}</p>
+          <h1 className="text-2xl font-bold font-display text-prova-ink-700 dark:text-prova-ink-300">Provas</h1>
+          <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">{loading ? 'Carregando provas…' : `${exams.length} prova${exams.length !== 1 ? 's' : ''} cadastrada${exams.length !== 1 ? 's' : ''}`}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           <button
             onClick={() => exportExams(filtered)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-slate-600 hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-prova-line bg-prova-surface text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-primary-soft/50 dark:hover:bg-prova-surface-muted transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Exportar PDF
@@ -434,8 +434,7 @@ export default function ExamsPage() {
           {user?.role !== 'student' && (
             <button
               onClick={() => { setForm({ title: '', instructions: '', subject_id: 0, class_id: 0, questions: [] }); setExtraClassIds([]); setQuestionSearch(''); setRedacaoForm({ title: '', subject_id: 0, class_id: 0, enunciado: '', points: 10, criteria: '' }); setRedacaoExtraClassIds([]); setExamMode('regular'); setFormErrors({}); setPublishNow(true); setShowModal(true) }}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition-all hover:opacity-90 active:scale-95"
-              style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition-all hover:opacity-90 active:scale-95 bg-prova-ink-700 dark:bg-prova-ink-500"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
@@ -449,12 +448,12 @@ export default function ExamsPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         {[
-          { label: 'Total de Provas', value: exams.length, textClass: 'text-slate-600 dark:text-slate-400', bgClass: 'bg-[#eef2ff] dark:bg-slate-800 border-[#eef2ff] dark:border-[#464554]' },
-          { label: user?.role === 'student' ? 'Disponíveis' : 'Matérias Cobertas', value: user?.role === 'student' ? exams.length : new Set(exams.map(e => e.subject_id)).size, textClass: 'text-slate-500 dark:text-[#c4a4ff]', bgClass: 'bg-[#f5f0ff] dark:bg-[#241b3f] border-[#f5f0ff] dark:border-[#3a2a5c]' },
-          { label: user?.role === 'student' ? 'Para Responder' : 'Turmas', value: user?.role === 'student' ? exams.filter(e => !e.submitted_at && e.status !== 'released').length : new Set(exams.map(e => e.class_id)).size, textClass: 'text-[#27c38a] dark:text-[#4ade80]', bgClass: 'bg-[#f0fdf8] dark:bg-[#132a1f] border-[#f0fdf8] dark:border-[#1f4535]' },
+          { label: 'Total de Provas', value: exams.length, textClass: 'text-prova-ink-700 dark:text-prova-ink-300', bgClass: 'bg-prova-primary-soft dark:bg-prova-surface-muted border-prova-primary-soft dark:border-prova-line' },
+          { label: user?.role === 'student' ? 'Disponíveis' : 'Matérias Cobertas', value: user?.role === 'student' ? exams.length : new Set(exams.map(e => e.subject_id)).size, textClass: 'text-prova-ink-500 dark:text-prova-ink-300', bgClass: 'bg-prova-primary-soft dark:bg-prova-surface-muted border-prova-primary-soft dark:border-prova-line' },
+          { label: user?.role === 'student' ? 'Para Responder' : 'Turmas', value: user?.role === 'student' ? exams.filter(e => !e.submitted_at && e.status !== 'released').length : new Set(exams.map(e => e.class_id)).size, textClass: 'text-prova-success dark:text-prova-ink-300', bgClass: 'bg-prova-success-soft dark:bg-prova-surface-muted border-prova-success-soft dark:border-prova-line' },
         ].map((s) => (
           <div key={s.label} className={`rounded-2xl border p-4 ${s.bgClass}`}>
-            <p className="text-xs font-medium text-gray-500 dark:text-slate-400 mb-1">{s.label}</p>
+            <p className="text-xs font-medium text-prova-ink-500 dark:text-prova-ink-400 mb-1">{s.label}</p>
             <p className={`text-2xl font-bold font-display ${s.textClass}`}>{loading ? '—' : s.value}</p>
           </div>
         ))}
@@ -463,19 +462,19 @@ export default function ExamsPage() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-prova-ink-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input
-            className="pl-9 pr-4 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#464554] text-sm focus:outline-none focus:ring-2 w-56"
-            style={{ '--tw-ring-color': 'slate-60033' } as React.CSSProperties}
+            className="pl-9 pr-4 py-2 rounded-xl border border-prova-line dark:border-prova-line text-sm focus:outline-none focus:ring-2 w-56"
+            
             placeholder="Buscar prova..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
         <select
-          className="input py-2 rounded-xl text-sm border-[#E2E8F0] dark:border-[#464554]"
+          className="input py-2 rounded-xl text-sm border-prova-line dark:border-prova-line"
           style={{ minWidth: '160px' }}
           value={filterSubject}
           onChange={(e) => setFilterSubject(+e.target.value)}
@@ -483,14 +482,14 @@ export default function ExamsPage() {
           <option value={0}>Todas as matérias</option>
           {(user?.role === 'professor' ? selectableSubjects : subjects).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
-        <span className="text-xs text-gray-400 ml-auto">{filtered.length} resultado{filtered.length !== 1 ? 's' : ''}</span>
+        <span className="text-xs text-prova-ink-500 dark:text-prova-ink-400 ml-auto">{filtered.length} resultado{filtered.length !== 1 ? 's' : ''}</span>
       </div>
 
       {/* Exam list */}
       <div className="space-y-3">
         {loading && (
-          <div className="flex flex-col items-center justify-center py-16 text-gray-400">
-            <svg className="w-8 h-8 animate-spin mb-3 text-slate-400" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
+          <div className="flex flex-col items-center justify-center py-16 text-prova-ink-400">
+            <svg className="w-8 h-8 animate-spin mb-3 text-prova-ink-400" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
             <p className="font-medium">Carregando provas…</p>
           </div>
         )}
@@ -502,7 +501,7 @@ export default function ExamsPage() {
           return (
             <div
               key={exam.id}
-              className="rounded-2xl border border-[#E2E8F0] dark:border-[#464554] bg-white dark:bg-[#182543] overflow-hidden transition-all hover:shadow-md"
+              className="rounded-2xl border border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface-muted overflow-hidden transition-all hover:shadow-md"
             >
               <div className="flex items-center gap-4 p-4">
                 {/* Icon */}
@@ -514,7 +513,7 @@ export default function ExamsPage() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-gray-900 dark:text-slate-100 truncate">{exam.title}</h3>
+                  <h3 className="font-semibold text-prova-ink-900 dark:text-prova-ink-100 truncate">{exam.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 mt-1.5">
                     {exam.subject?.name && (
                       <span
@@ -524,34 +523,34 @@ export default function ExamsPage() {
                       </span>
                     )}
                     {exam.class_?.name && (
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 dark:bg-[#0f1c37] dark:text-slate-300 border border-gray-200 dark:border-[#464554]">
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-300 border border-prova-line dark:border-prova-line">
                         {exam.class_.name} — {exam.class_.year}
                       </span>
                     )}
                     {exam.professor?.name && user?.role !== 'professor' && (
-                      <span className="text-xs text-gray-400 dark:text-slate-400">
+                      <span className="text-xs text-prova-ink-500 dark:text-prova-ink-400">
                         Prof. {exam.professor.name}
                       </span>
                     )}
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400">
+                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-prova-surface-muted text-prova-ink-700 dark:bg-prova-surface-muted dark:text-prova-ink-300">
                       {questionCount} {questionCount !== 1 ? 'questões' : 'questão'}
                     </span>
                     {user?.role !== 'student' && exam.status && (
                       <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                        exam.status === 'published' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
-                        exam.status === 'closed' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                        'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                        exam.status === 'published' ? 'bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300' :
+                        exam.status === 'closed' ? 'bg-prova-danger-soft text-prova-danger dark:bg-prova-surface-muted dark:text-prova-ink-300' :
+                        'bg-prova-amber-soft text-prova-warning dark:bg-prova-surface-muted dark:text-prova-ink-300'
                       }`}>
                         {exam.status === 'published' ? 'Publicada' : exam.status === 'closed' ? 'Encerrada' : 'Rascunho'}
                       </span>
                     )}
                     {exam.deadline && (
-                      <span className="text-xs text-gray-400 dark:text-slate-400">
+                      <span className="text-xs text-prova-ink-500 dark:text-prova-ink-400">
                         até {new Date(exam.deadline).toLocaleDateString('pt-BR')}
                       </span>
                     )}
                     {user?.role !== 'student' && exam.submission_count != null && exam.total_enrolled != null && (
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-prova-primary-soft text-prova-primary dark:bg-prova-surface-muted dark:text-prova-ink-300 border border-prova-primary-soft dark:border-prova-line">
                         {exam.submission_count}/{exam.total_enrolled} entregues
                       </span>
                     )}
@@ -562,7 +561,7 @@ export default function ExamsPage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     to={`/exams/${exam.id}`}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-600 dark:text-slate-400"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
@@ -575,7 +574,7 @@ export default function ExamsPage() {
                       const isSubmitted = exam.submitted_at != null || exam.status === 'released'
                       return isSubmitted ? (
                         <>
-                          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="20 6 9 17 4 12" />
                             </svg>
@@ -583,7 +582,7 @@ export default function ExamsPage() {
                           </span>
                           <Link
                             to={`/exams/${exam.id}/result`}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-600 dark:text-slate-400"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400"
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
@@ -596,7 +595,7 @@ export default function ExamsPage() {
                           <Link
                             to={`/exams/${exam.id}/submit`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90"
-                            style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                            
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="20 6 9 17 4 12" />
@@ -606,7 +605,7 @@ export default function ExamsPage() {
                           <Link
                             to={`/exams/${exam.id}/scan`}
                             title="Enviar foto da folha de respostas"
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-500 dark:text-[#c4a4ff]"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-300"
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" />
@@ -629,8 +628,8 @@ export default function ExamsPage() {
                             : 'Liberar a prova para a turma'}
                           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
                             exam.status === 'published'
-                              ? 'border border-[#E2E8F0] dark:border-[#464554] text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#0f1c37]'
-                              : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                              ? 'border border-prova-line dark:border-prova-line text-prova-ink-700 dark:text-prova-ink-300 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'
+                              : 'bg-prova-success text-white hover:bg-prova-success'
                           }`}
                         >
                           {publishingId === exam.id ? '…' : exam.status === 'published' ? 'Despublicar' : 'Publicar'}
@@ -638,7 +637,7 @@ export default function ExamsPage() {
                       )}
                       <Link
                         to={`/exams/${exam.id}/submissions`}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-gray-700 dark:text-slate-300"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300"
                       >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
@@ -648,7 +647,7 @@ export default function ExamsPage() {
                       </Link>
                       <button
                         onClick={() => openPdf(exam)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-gray-700 dark:text-slate-300"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300"
                       >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -662,7 +661,7 @@ export default function ExamsPage() {
                           onClick={() => openApplyModal(exam)}
                           title="Cria uma cópia desta prova para outra turma"
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90"
-                          style={{ background: 'linear-gradient(135deg, #27c38a 0%, #059669 100%)' }}
+                          bg-prova-success dark:bg-prova-success
                         >
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
@@ -673,7 +672,7 @@ export default function ExamsPage() {
                       {canManage && (
                         <button
                           onClick={() => setConfirmDelete(exam)}
-                          className="p-2 rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"
+                          className="p-2 rounded-lg text-prova-ink-400 hover:bg-prova-danger-soft hover:text-prova-danger transition-colors"
                           title="Excluir prova"
                         >
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -693,7 +692,7 @@ export default function ExamsPage() {
         })}
 
         {!loading && filtered.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 text-gray-400 dark:text-slate-400">
+          <div className="flex flex-col items-center justify-center py-16 text-prova-ink-400 dark:text-prova-ink-400">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 opacity-40">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
@@ -708,32 +707,32 @@ export default function ExamsPage() {
       </div>
 
       {/* AI Insights */}
-      <div className="rounded-2xl border border-[#ddd6fe] dark:border-[#464554] p-5 bg-[#eef2ff] dark:bg-slate-800">
+      <div className="rounded-2xl border border-prova-primary-soft dark:border-prova-line p-5 bg-prova-primary-soft dark:bg-prova-surface-muted">
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #64748b 0%, #475569 100%)' }}>
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'var(--color-prova-ink-700)' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2a10 10 0 1 0 10 10" /><path d="M12 6v6l4 2" />
             </svg>
           </div>
-          <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">Insights das Provas</span>
-          <span className="ml-auto text-xs px-2 py-0.5 rounded-full font-medium bg-[#ede9fe] dark:bg-[#241b3f] text-slate-500 dark:text-[#c4a4ff]">IA</span>
+          <span className="text-sm font-semibold text-prova-ink-700 dark:text-prova-ink-300">Insights das Provas</span>
+          <span className="ml-auto text-xs px-2 py-0.5 rounded-full font-medium bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-300">IA</span>
         </div>
         <div className="grid grid-cols-3 gap-3 text-center">
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-slate-600 dark:text-slate-400">{exams.length}</p>
-            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Provas</p>
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-ink-700 dark:text-prova-ink-300">{exams.length}</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Provas</p>
           </div>
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-slate-500 dark:text-[#c4a4ff]">
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-ink-500 dark:text-prova-ink-300">
               {exams.reduce((s, e) => s + (e.question_count ?? e.exam_questions?.length ?? 0), 0)}
             </p>
-            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Total de Questões</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Total de Questões</p>
           </div>
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-[#27c38a] dark:text-[#4ade80]">
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-success dark:text-prova-ink-300">
               {new Set(exams.map(e => e.subject_id)).size}
             </p>
-            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Matérias</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Matérias</p>
           </div>
         </div>
       </div>
@@ -745,18 +744,18 @@ export default function ExamsPage() {
 
             {/* Toggle Prova Regular / Avaliação de Redação (só para quem tem CAR) */}
             {(user?.car_enabled && (user?.role !== 'professor' || user?.car_access)) && (
-              <div className="flex gap-1 bg-gray-100 rounded-xl p-1 w-fit">
+              <div className="flex gap-1 bg-prova-surface-muted rounded-xl p-1 w-fit">
                 <button
                   type="button"
                   onClick={() => setExamMode('regular')}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${examMode === 'regular' ? 'bg-white shadow text-slate-600' : 'text-gray-500 hover:text-gray-700'}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${examMode === 'regular' ? 'bg-prova-surface shadow text-prova-ink-700' : 'text-prova-ink-500 hover:text-prova-ink-700'}`}
                 >
                   📝 Prova Regular
                 </button>
                 <button
                   type="button"
                   onClick={() => setExamMode('redacao')}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${examMode === 'redacao' ? 'bg-white shadow text-[#7c3aed]' : 'text-gray-500 hover:text-gray-700'}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${examMode === 'redacao' ? 'bg-prova-surface shadow text-prova-primary dark:text-prova-ink-300' : 'text-prova-ink-500 hover:text-prova-ink-700'}`}
                 >
                   ✍️ Avaliação de Redação
                 </button>
@@ -766,7 +765,7 @@ export default function ExamsPage() {
             {examMode === 'redacao' ? (
               /* ── Formulário de Avaliação de Redação ── */
               <>
-                <div className="rounded-xl border border-[#ddd6fe] dark:border-[#464554] p-3 text-sm text-slate-900 dark:text-[#c4a4ff] bg-[#faf5ff] dark:bg-[#241b3f]">
+                <div className="rounded-xl border border-prova-primary-soft dark:border-prova-line p-3 text-sm text-prova-ink-900 dark:text-prova-ink-100 bg-prova-primary-soft dark:bg-prova-surface-muted">
                   O sistema cria automaticamente uma questão dissertativa com o enunciado abaixo. O aluno poderá <strong>digitar</strong> ou <strong>enviar foto</strong> da redação, e a IA corrigirá automaticamente.
                 </div>
                 <div>
@@ -820,18 +819,18 @@ export default function ExamsPage() {
                   if (otherClasses.length === 0) return null
                   return (
                     <div>
-                      <label className="label">Também atribuir a <span className="text-gray-400 font-normal">(opcional — cria uma cópia para cada turma marcada)</span></label>
+                      <label className="label">Também atribuir a <span className="text-prova-ink-400 font-normal">(opcional — cria uma cópia para cada turma marcada)</span></label>
                       <div className="flex flex-wrap gap-2">
                         {otherClasses.map(c => {
                           const checked = redacaoExtraClassIds.includes(c.id)
                           return (
                             <label
                               key={c.id}
-                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${checked ? 'bg-[#f5f0ff] dark:bg-[#241b3f] border-[#ddd6fe] dark:border-[#3a2a5c] text-[#7c3aed] dark:text-[#c4a4ff]' : 'bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-[#0f1c37]'}`}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${checked ? 'bg-prova-primary-soft dark:bg-prova-surface-muted border-prova-primary-soft dark:border-prova-line text-prova-primary dark:text-prova-ink-300' : 'bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'}`}
                             >
                               <input
                                 type="checkbox"
-                                className="accent-[#7c3aed]"
+                                className="accent-prova-primary"
                                 checked={checked}
                                 onChange={() => setRedacaoExtraClassIds(ids => checked ? ids.filter(id => id !== c.id) : [...ids, c.id])}
                               />
@@ -855,7 +854,7 @@ export default function ExamsPage() {
                   />
                 </div>
                 <div>
-                  <label className="label" htmlFor="redacao-criteria">Critérios de Correção <span className="text-gray-400 font-normal">(opcional — orienta a IA)</span></label>
+                  <label className="label" htmlFor="redacao-criteria">Critérios de Correção <span className="text-prova-ink-400 font-normal">(opcional — orienta a IA)</span></label>
                   <textarea
                     id="redacao-criteria"
                     className="input resize-y"
@@ -876,7 +875,7 @@ export default function ExamsPage() {
                     onChange={(e) => setRedacaoForm({ ...redacaoForm, points: +e.target.value })}
                     required
                   />
-                  <span className="text-sm text-gray-400">pts</span>
+                  <span className="text-sm text-prova-ink-400">pts</span>
                 </div>
               </>
             ) : (
@@ -885,15 +884,15 @@ export default function ExamsPage() {
                 <div>
                   <label className="label" htmlFor="exam-title">Título da Prova</label>
                   <input
-                    className={`input ${formErrors.title ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : ''}`}
+                    className={`input ${formErrors.title ? 'border-prova-danger dark:border-prova-danger focus:ring-prova-danger/20' : ''}`}
                     placeholder="Ex: Avaliação Bimestral — Matemática"
                     value={form.title}
                     onChange={(e) => { setForm({ ...form, title: e.target.value }); if (formErrors.title) setFormErrors((prev) => ({ ...prev, title: '' })) }}
                   />
-                  {formErrors.title && <p className="text-xs text-red-500 mt-1">{formErrors.title}</p>}
+                  {formErrors.title && <p className="text-xs text-prova-danger mt-1">{formErrors.title}</p>}
                 </div>
                 <div>
-                  <label className="label">Instruções <span className="text-gray-400 font-normal">(opcional)</span></label>
+                  <label className="label">Instruções <span className="text-prova-ink-400 font-normal">(opcional)</span></label>
                   <textarea
                     className="input"
                     rows={2}
@@ -906,19 +905,19 @@ export default function ExamsPage() {
                   <div>
                     <label className="label">Matéria</label>
                     <select
-                      className={`input ${formErrors.subject_id ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : ''}`}
+                      className={`input ${formErrors.subject_id ? 'border-prova-danger dark:border-prova-danger focus:ring-prova-danger/20' : ''}`}
                       value={form.subject_id}
                       onChange={(e) => { onSubjectChange(+e.target.value); if (formErrors.subject_id) setFormErrors((prev) => ({ ...prev, subject_id: '' })) }}
                     >
                       <option value={0}>Selecionar...</option>
                       {selectableSubjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                     </select>
-                    {formErrors.subject_id && <p className="text-xs text-red-500 mt-1">{formErrors.subject_id}</p>}
+                    {formErrors.subject_id && <p className="text-xs text-prova-danger mt-1">{formErrors.subject_id}</p>}
                   </div>
                   <div>
                     <label className="label">Turma principal</label>
                     <select
-                      className={`input ${formErrors.class_id ? 'border-red-400 dark:border-red-500 focus:ring-red-200' : ''}`}
+                      className={`input ${formErrors.class_id ? 'border-prova-danger dark:border-prova-danger focus:ring-prova-danger/20' : ''}`}
                       value={form.class_id}
                       onChange={(e) => { setForm({ ...form, class_id: +e.target.value }); setExtraClassIds([]); if (formErrors.class_id) setFormErrors((prev) => ({ ...prev, class_id: '' })) }}
                       disabled={user?.role === 'professor' && !form.subject_id}
@@ -926,7 +925,7 @@ export default function ExamsPage() {
                       <option value={0}>Selecionar...</option>
                       {selectableClasses.map((c) => <option key={c.id} value={c.id}>{c.name} — {c.year}</option>)}
                     </select>
-                    {formErrors.class_id && <p className="text-xs text-red-500 mt-1">{formErrors.class_id}</p>}
+                    {formErrors.class_id && <p className="text-xs text-prova-danger mt-1">{formErrors.class_id}</p>}
                   </div>
                 </div>
                 {form.class_id > 0 && (() => {
@@ -934,18 +933,18 @@ export default function ExamsPage() {
                   if (otherClasses.length === 0) return null
                   return (
                     <div>
-                      <label className="label">Também atribuir a <span className="text-gray-400 font-normal">(opcional — cria uma cópia para cada turma marcada)</span></label>
+                      <label className="label">Também atribuir a <span className="text-prova-ink-400 font-normal">(opcional — cria uma cópia para cada turma marcada)</span></label>
                       <div className="flex flex-wrap gap-2">
                         {otherClasses.map(c => {
                           const checked = extraClassIds.includes(c.id)
                           return (
                             <label
                               key={c.id}
-                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${checked ? 'bg-[#eef2ff] dark:bg-[#1f2547] border-[#c7d2fe] dark:border-[#464554] text-slate-600 dark:text-slate-400' : 'bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-[#0f1c37]'}`}
+                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${checked ? 'bg-prova-primary-soft dark:bg-prova-surface-muted border-prova-primary-soft dark:border-prova-line text-prova-ink-700 dark:text-prova-ink-300' : 'bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted'}`}
                             >
                               <input
                                 type="checkbox"
-                                className="accent-slate-600"
+                                className="accent-prova-primary"
                                 checked={checked}
                                 onChange={() => setExtraClassIds(ids => checked ? ids.filter(id => id !== c.id) : [...ids, c.id])}
                               />
@@ -957,9 +956,9 @@ export default function ExamsPage() {
                     </div>
                   )
                 })()}
-                <div className={`rounded-xl border p-4 space-y-3 bg-[#F4F6F9] dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] ${form.subject_id === 0 ? 'opacity-60 pointer-events-none select-none' : ''}`}>
+                <div className={`rounded-xl border p-4 space-y-3 bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line ${form.subject_id === 0 ? 'opacity-60 pointer-events-none select-none' : ''}`}>
                   {form.subject_id === 0 && (
-                    <div className="flex items-center gap-3 py-6 justify-center text-gray-500 dark:text-slate-400">
+                    <div className="flex items-center gap-3 py-6 justify-center text-prova-ink-500 dark:text-prova-ink-400">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                         <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                       </svg>
@@ -969,18 +968,18 @@ export default function ExamsPage() {
                   {form.subject_id > 0 && (
                     <>
                     {/* Tabs */}
-                    <div className="flex gap-1 bg-gray-200/60 dark:bg-[#2a2d3a] rounded-lg p-1 w-fit">
+                    <div className="flex gap-1 bg-prova-surface-muted dark:bg-prova-surface-muted rounded-lg p-1 w-fit">
                       <button
                         type="button"
                         onClick={() => setQuestionTab('library')}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'library' ? 'bg-white dark:bg-[#1d1f27] shadow text-slate-700 dark:text-slate-200' : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-300'}`}
+                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'library' ? 'bg-prova-surface dark:bg-prova-surface-muted shadow text-prova-ink-700 dark:text-prova-ink-300' : 'text-prova-ink-500 dark:text-prova-ink-400 hover:text-prova-ink-700 dark:hover:text-prova-ink-200'}`}
                       >
                         📚 Minha Biblioteca
                       </button>
                       <button
                         type="button"
                         onClick={() => setQuestionTab('vestibular')}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'vestibular' ? 'bg-white dark:bg-[#1d1f27] shadow text-[#7c3aed] dark:text-[#c4a4ff]' : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-300'}`}
+                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'vestibular' ? 'bg-prova-surface dark:bg-prova-surface-muted shadow text-prova-primary dark:text-prova-ink-300' : 'text-prova-ink-500 dark:text-prova-ink-400 hover:text-prova-ink-700 dark:hover:text-prova-ink-200'}`}
                       >
                         🎓 Vestibulares
                       </button>
@@ -996,7 +995,7 @@ export default function ExamsPage() {
                               .finally(() => setMostUsedLoading(false))
                           }
                         }}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'most-used' ? 'bg-white dark:bg-[#1d1f27] shadow text-[#0284c7] dark:text-[#38bdf8]' : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-300'}`}
+                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${questionTab === 'most-used' ? 'bg-prova-surface dark:bg-prova-surface-muted shadow text-prova-primary dark:text-prova-ink-300' : 'text-prova-ink-500 dark:text-prova-ink-400 hover:text-prova-ink-700 dark:hover:text-prova-ink-200'}`}
                       >
                         🔥 Mais Usadas
                       </button>
@@ -1004,9 +1003,9 @@ export default function ExamsPage() {
 
                     {questionTab === 'library' ? (
                       <>
-                        <label className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wide">Adicionar Questão da Biblioteca</label>
+                        <label className="text-xs font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide">Adicionar Questão da Biblioteca</label>
                         <div className="relative">
-                          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-prova-ink-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                           </svg>
                           <input
@@ -1026,20 +1025,20 @@ export default function ExamsPage() {
                                 key={q.id}
                                 type="button"
                                 onClick={() => addQuestion(q.id)}
-                                className="w-full flex items-start gap-2 text-left p-2.5 rounded-lg border bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] hover:border-[#c7d2fe] dark:hover:border-[#3f5a94] hover:bg-[#eef2ff] dark:hover:bg-[#1a2947] transition-colors group"
+                                className="w-full flex items-start gap-2 text-left p-2.5 rounded-lg border bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line hover:border-prova-primary-soft dark:hover:border-prova-line hover:bg-prova-primary-soft dark:hover:bg-prova-surface-muted transition-colors group"
                               >
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                                    <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#eef2ff] dark:bg-[#1f2547] text-slate-600 dark:text-slate-400">
+                                    <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300">
                                       {QUESTION_TYPE_LABEL[q.question_type] ?? q.question_type}
                                     </span>
-                                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${q.is_public ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400'}`}>
+                                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${q.is_public ? 'bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300' : 'bg-prova-surface-muted text-prova-ink-700 dark:bg-prova-surface-muted dark:text-prova-ink-300'}`}>
                                       {q.is_public ? 'Pública' : 'Privada'}
                                     </span>
                                   </div>
-                                  <p className="text-sm text-gray-700 dark:text-slate-300 line-clamp-2">{stripHtml(q.statement)}</p>
+                                  <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300 line-clamp-2">{stripHtml(q.statement)}</p>
                                 </div>
-                                <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-gray-400 dark:text-slate-400 group-hover:bg-slate-600 group-hover:text-white transition-colors mt-0.5">
+                                <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-prova-ink-400 dark:text-prova-ink-400 group-hover:bg-prova-ink-700 group-hover:text-white transition-colors mt-0.5">
                                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                                   </svg>
@@ -1047,13 +1046,13 @@ export default function ExamsPage() {
                               </button>
                             ))}
                           {availableQuestions.filter((q) => !form.questions.some((dq) => dq.question_id === q.id)).filter((q) => q.statement.toLowerCase().includes(questionSearch.toLowerCase())).length === 0 && (
-                            <p className="text-sm text-gray-400 dark:text-slate-400 text-center py-4">Nenhuma questão encontrada nesta matéria.</p>
+                            <p className="text-sm text-prova-ink-400 dark:text-prova-ink-400 text-center py-4">Nenhuma questão encontrada nesta matéria.</p>
                           )}
                         </div>
                       </>
                     ) : (
                       <>
-                        <label className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wide">Importar Questão de Vestibular</label>
+                        <label className="text-xs font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide">Importar Questão de Vestibular</label>
                         {/* Filters row */}
                         <div className="grid grid-cols-3 gap-2">
                           <select
@@ -1081,15 +1080,14 @@ export default function ExamsPage() {
                             type="button"
                             onClick={handleVqSearch}
                             disabled={!vqSelectedType || vqLoading}
-                            className="px-3 py-2 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 disabled:opacity-50"
-                            style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)' }}
+                            className="px-3 py-2 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 disabled:opacity-50 bg-prova-primary dark:bg-prova-primary"
                           >
                             {vqLoading ? 'Buscando...' : '🔍 Buscar'}
                           </button>
                         </div>
                         {/* Search text */}
                         <div className="relative">
-                          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-prova-ink-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                           </svg>
                           <input
@@ -1103,10 +1101,10 @@ export default function ExamsPage() {
                         {/* Results */}
                         <div className="max-h-64 overflow-y-auto space-y-1.5 pr-1">
                           {vqResults.length === 0 && !vqLoading && vqSelectedType && (
-                            <p className="text-sm text-gray-400 dark:text-slate-400 text-center py-4">Nenhuma questão encontrada. Tente ajustar os filtros.</p>
+                            <p className="text-sm text-prova-ink-400 dark:text-prova-ink-400 text-center py-4">Nenhuma questão encontrada. Tente ajustar os filtros.</p>
                           )}
                           {!vqSelectedType && (
-                            <p className="text-sm text-gray-400 dark:text-slate-400 text-center py-4">Selecione um vestibular para começar.</p>
+                            <p className="text-sm text-prova-ink-400 dark:text-prova-ink-400 text-center py-4">Selecione um vestibular para começar.</p>
                           )}
                           {vqResults.map((vq) => {
                             const alreadyAdded = vqImported[vq.id] != null && form.questions.some((dq) => dq.question_id === vqImported[vq.id])
@@ -1114,27 +1112,27 @@ export default function ExamsPage() {
                             return (
                               <div
                                 key={vq.id}
-                                className="flex items-start gap-2 p-2.5 rounded-lg border bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554]"
+                                className="flex items-start gap-2 p-2.5 rounded-lg border bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line"
                               >
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                                    <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#faf5ff] dark:bg-[#2d1b4e] text-[#7c3aed] dark:text-[#c4a4ff]">
+                                    <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-300">
                                       {vq.exam_type.toUpperCase()} {vq.year}
                                     </span>
                                     {vq.exam_name && (
-                                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400">
                                         {vq.exam_name}
                                       </span>
                                     )}
-                                    <span className="text-[10px] text-gray-400 dark:text-slate-500">#{vq.number}</span>
+                                    <span className="text-[10px] text-prova-ink-400 dark:text-prova-ink-500">#{vq.number}</span>
                                   </div>
-                                  <p className="text-sm text-gray-700 dark:text-slate-300 line-clamp-2">{vq.statement}</p>
+                                  <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300 line-clamp-2">{vq.statement}</p>
                                 </div>
                                 <div className="shrink-0 flex items-center gap-1.5">
                                   <button
                                     type="button"
                                     onClick={() => setVqPreview(vq)}
-                                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E2E8F0] dark:border-[#464554] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-prova-line dark:border-prova-line text-prova-ink-500 dark:text-prova-ink-300 hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted transition-colors"
                                     title="Visualizar questão antes de importar"
                                   >
                                     👁 Visualizar
@@ -1145,10 +1143,10 @@ export default function ExamsPage() {
                                     disabled={alreadyAdded || importing}
                                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                       alreadyAdded
-                                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 cursor-default'
+                                        ? 'bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300 cursor-default'
                                         : 'text-white hover:opacity-90 disabled:opacity-50'
                                     }`}
-                                    style={alreadyAdded ? {} : { background: 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)' }}
+                                    style={alreadyAdded ? {} : { background: 'var(--color-prova-primary)' }}
                                     title={alreadyAdded ? 'Já adicionada' : 'Importar e adicionar à prova'}
                                   >
                                     {importing ? '⏳' : alreadyAdded ? '✓ Adicionada' : '+ Importar'}
@@ -1166,9 +1164,9 @@ export default function ExamsPage() {
                 {questionTab === 'most-used' && (
                   <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
                     {mostUsedLoading ? (
-                      <div className="flex items-center justify-center py-8 text-sm text-gray-500 dark:text-slate-400">Carregando...</div>
+                      <div className="flex items-center justify-center py-8 text-sm text-prova-ink-500 dark:text-prova-ink-400">Carregando...</div>
                     ) : mostUsedQuestions.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center py-8 text-sm text-gray-500 dark:text-slate-400 gap-2">
+                      <div className="flex flex-col items-center justify-center py-8 text-sm text-prova-ink-500 dark:text-prova-ink-400 gap-2">
                         <span className="text-2xl">📭</span>
                         <p>Nenhuma questão utilizada em provas ainda.</p>
                       </div>
@@ -1176,20 +1174,20 @@ export default function ExamsPage() {
                       mostUsedQuestions.map((mq) => {
                         const alreadyAdded = form.questions.some((q) => q.question_id === mq.question_id)
                         return (
-                          <div key={mq.question_id} className="flex items-start gap-3 p-3 rounded-xl border bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] hover:border-[#0284c7] dark:hover:border-[#38bdf8] transition-colors">
+                          <div key={mq.question_id} className="flex items-start gap-3 p-3 rounded-xl border bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line hover:border-prova-primary dark:hover:border-prova-line transition-colors">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 uppercase tracking-wide">
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-300 uppercase tracking-wide">
                                   {mq.subject_name}
                                 </span>
-                                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${mq.source_type === 'vestibular' ? 'bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' : 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'}`}>
+                                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${mq.source_type === 'vestibular' ? 'bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-300' : 'bg-prova-success-soft dark:bg-prova-surface-muted text-prova-success dark:text-prova-ink-300'}`}>
                                   {mq.source_type === 'vestibular' ? `🎓 ${mq.source_detail || 'Vestibular'}` : '✏️ Própria'}
                                 </span>
-                                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400">
+                                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-prova-amber-soft dark:bg-prova-surface-muted text-prova-warning dark:text-prova-ink-300">
                                   🔥 {mq.usage_count}× usada
                                 </span>
                               </div>
-                              <p className="text-sm text-gray-700 dark:text-slate-300 line-clamp-2">{mq.statement_preview}</p>
+                              <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300 line-clamp-2">{mq.statement_preview}</p>
                             </div>
                             <button
                               type="button"
@@ -1203,10 +1201,10 @@ export default function ExamsPage() {
                               disabled={alreadyAdded}
                               className={`shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                 alreadyAdded
-                                  ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 cursor-default'
+                                  ? 'bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300 cursor-default'
                                   : 'text-white hover:opacity-90'
                               }`}
-                              style={alreadyAdded ? {} : { background: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)' }}
+                              style={alreadyAdded ? {} : { background: 'var(--color-prova-primary)' }}
                               title={alreadyAdded ? 'Já adicionada' : 'Adicionar à prova'}
                             >
                               {alreadyAdded ? '✓' : '+ Adicionar'}
@@ -1218,14 +1216,14 @@ export default function ExamsPage() {
                   </div>
                 )}
                 {formErrors.questions && (
-                  <p className="text-xs text-red-500 font-medium">{formErrors.questions}</p>
+                  <p className="text-xs text-prova-danger font-medium">{formErrors.questions}</p>
                 )}
                 {form.questions.length > 0 && (
                   <div>
                     <div className="flex justify-between items-center mb-2">
                       <label className="label mb-0">Questões selecionadas ({form.questions.length})</label>
                       <span
-                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${totalPoints === 10 ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-slate-100 text-slate-800 dark:bg-slate-900/30 dark:text-slate-400'}`}
+                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${totalPoints === 10 ? 'bg-prova-success-soft text-prova-success dark:bg-prova-surface-muted dark:text-prova-ink-300' : 'bg-prova-surface-muted text-prova-ink-700 dark:bg-prova-surface-muted dark:text-prova-ink-300'}`}
                         title={totalPoints === 10 ? 'Soma 10 pontos' : 'A soma dos pontos não é 10 — confira se é intencional'}
                       >
                         Total: {totalPoints} pts {totalPoints !== 10 && '⚠'}
@@ -1233,19 +1231,19 @@ export default function ExamsPage() {
                     </div>
                     <div className="space-y-2">
                       {draftQuestionDetails.map((dq, i) => (
-                        <div key={dq.question_id} className="flex items-center gap-3 px-4 py-2.5 rounded-xl border bg-[#F4F6F9] dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554]">
-                          <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 bg-[#eef2ff] dark:bg-[#1f2547] text-slate-600 dark:text-slate-400">
+                        <div key={dq.question_id} className="flex items-center gap-3 px-4 py-2.5 rounded-xl border bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
+                          <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300">
                             {i + 1}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm text-gray-700 dark:text-slate-300 truncate">
+                            <p className="text-sm text-prova-ink-700 dark:text-prova-ink-300 truncate">
                               {dq.question ? stripHtml(dq.question.statement).slice(0, 60) + (stripHtml(dq.question.statement).length > 60 ? '…' : '') : 'Carregando questão…'}
                             </p>
                             {(() => {
                               const vqId = Object.keys(vqImported).find((k) => vqImported[+k] === dq.question_id)
                               const vq = vqId ? vqResults.find((r) => r.id === +vqId) : undefined
                               return vq ? (
-                                <span className="text-[10px] font-medium text-gray-400 dark:text-slate-500">
+                                <span className="text-[10px] font-medium text-prova-ink-400 dark:text-prova-ink-500">
                                   {vq.exam_type.toUpperCase()} {vq.year} #{vq.number}
                                 </span>
                               ) : null
@@ -1265,9 +1263,9 @@ export default function ExamsPage() {
                                 ),
                               }))}
                             />
-                            <span className="text-xs text-gray-400">pts</span>
+                            <span className="text-xs text-prova-ink-400">pts</span>
                           </div>
-                          <button type="button" onClick={() => removeQuestion(dq.question_id)} className="p-1.5 rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors">
+                          <button type="button" onClick={() => removeQuestion(dq.question_id)} className="p-1.5 rounded-lg text-prova-ink-400 hover:bg-prova-danger-soft hover:text-prova-danger transition-colors">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                             </svg>
@@ -1280,7 +1278,7 @@ export default function ExamsPage() {
               </>
             )}
 
-            <label className="flex items-start gap-2 text-sm text-gray-700 dark:text-slate-300 cursor-pointer">
+            <label className="flex items-start gap-2 text-sm text-prova-ink-700 dark:text-prova-ink-300 cursor-pointer">
               <input
                 type="checkbox"
                 className="mt-0.5"
@@ -1289,18 +1287,18 @@ export default function ExamsPage() {
               />
               <span>
                 Publicar agora para a turma
-                <span className="block text-xs text-gray-500 dark:text-slate-400">
+                <span className="block text-xs text-prova-ink-500 dark:text-prova-ink-400">
                   Desmarcado, a prova fica como rascunho e os alunos só a veem depois de você clicar em Publicar.
                 </span>
               </span>
             </label>
-            <div className="flex gap-3 justify-end pt-2 border-t border-[#E2E8F0] dark:border-[#464554]">
+            <div className="flex gap-3 justify-end pt-2 border-t border-prova-line dark:border-prova-line">
               <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancelar</button>
               <button
                 type="submit"
                 disabled={creating}
                 className="px-5 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60"
-                style={{ background: examMode === 'redacao' ? 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)' : 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                className="transition-all hover:opacity-90 disabled:opacity-60 bg-prova-primary dark:bg-prova-primary text-white text-sm font-semibold px-5 py-2 rounded-xl"
               >
                 {creating
                   ? 'Criando...'
@@ -1323,11 +1321,11 @@ export default function ExamsPage() {
         return (
           <Modal title="Aplicar Prova para Turma" onClose={() => setApplyExam(null)}>
             <form onSubmit={handleApply} className="space-y-4">
-              <div className="flex items-start gap-3 p-4 rounded-xl border bg-green-100 dark:bg-green-900/30 border-green-200 dark:border-green-800/50">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5 text-green-700 dark:text-green-400">
+              <div className="flex items-start gap-3 p-4 rounded-xl border bg-prova-success-soft dark:bg-prova-surface-muted border-prova-success-soft dark:border-prova-line">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5 text-prova-success dark:text-prova-ink-300">
                   <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-                <p className="text-sm text-green-800 dark:text-green-400">
+                <p className="text-sm text-prova-ink-900 dark:text-prova-ink-100">
                   Uma cópia da prova <strong>{applyExam.title}</strong> será criada para a turma selecionada.
                 </p>
               </div>
@@ -1345,13 +1343,13 @@ export default function ExamsPage() {
                   ))}
                 </select>
               </div>
-              <div className="flex gap-3 justify-end pt-2 border-t border-[#E2E8F0] dark:border-[#464554]">
+              <div className="flex gap-3 justify-end pt-2 border-t border-prova-line dark:border-prova-line">
                 <button type="button" onClick={() => setApplyExam(null)} className="btn-secondary">Cancelar</button>
                 <button
                   type="submit"
                   disabled={!applyClassId}
                   className="px-5 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-50"
-                  style={{ background: 'linear-gradient(135deg, #27c38a 0%, #059669 100%)' }}
+                  bg-prova-success dark:bg-prova-success
                 >
                   Aplicar Prova
                 </button>
@@ -1375,30 +1373,30 @@ export default function ExamsPage() {
         <Modal title="Visualizar Questão" onClose={() => setVqPreview(null)}>
           <div className="space-y-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-[#faf5ff] dark:bg-[#2d1b4e] text-[#7c3aed] dark:text-[#c4a4ff]">
+              <span className="text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-prova-primary-soft dark:bg-prova-surface-muted text-prova-primary dark:text-prova-ink-300">
                 {vqPreview.exam_type.toUpperCase()} {vqPreview.year}
               </span>
               {vqPreview.exam_name && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-medium px-2 py-0.5 rounded bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400">
                   {vqPreview.exam_name}
                 </span>
               )}
-              <span className="text-xs text-gray-400 dark:text-slate-500">#{vqPreview.number}</span>
+              <span className="text-xs text-prova-ink-400 dark:text-prova-ink-500">#{vqPreview.number}</span>
               {vqPreview.metadata?.area && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-prova-primary-soft text-prova-primary dark:bg-prova-surface-muted dark:text-prova-ink-300">
                   {vqPreview.metadata.area}
                 </span>
               )}
             </div>
 
             {vqPreview.image_base64 && (
-              <img src={resolveImageSrc(vqPreview.image_base64)} alt="Enunciado" className="max-h-64 rounded-lg border border-[#E2E8F0] object-contain mb-3" />
+              <img src={resolveImageSrc(vqPreview.image_base64)} alt="Enunciado" className="max-h-64 rounded-lg border border-prova-line object-contain mb-3" />
             )}
             {vqPreview.images && vqPreview.images.length > 0 && vqPreview.images.map(img => (
-              <img key={img.id} src={resolveImageSrc(img.image_base64)} alt="Questão" className="max-h-64 rounded-lg border border-[#E2E8F0] object-contain mb-3" />
+              <img key={img.id} src={resolveImageSrc(img.image_base64)} alt="Questão" className="max-h-64 rounded-lg border border-prova-line object-contain mb-3" />
             ))}
 
-            <div className="text-sm text-[#1E293B] dark:text-slate-200 leading-relaxed whitespace-pre-line">
+            <div className="text-sm text-prova-ink-900 dark:text-prova-ink-100 leading-relaxed whitespace-pre-line">
               {vqPreview.html_statement ? <div dangerouslySetInnerHTML={{ __html: vqPreview.html_statement }} /> : vqPreview.statement}
             </div>
 
@@ -1409,22 +1407,22 @@ export default function ExamsPage() {
                     key={opt.id}
                     className={`flex items-start gap-2 text-sm rounded-lg px-3 py-2 ${
                       opt.is_correct
-                        ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
-                        : 'bg-gray-50 dark:bg-slate-800 border border-transparent'
+                        ? 'bg-prova-success-soft dark:bg-prova-surface-muted border border-prova-success-soft dark:border-prova-line'
+                        : 'bg-prova-surface-muted dark:bg-prova-surface-muted border border-transparent'
                     }`}
                   >
                     {opt.letter && (
                       <span className={`shrink-0 w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold ${
-                        opt.is_correct ? 'bg-green-600 text-white' : 'bg-white dark:bg-[#334155] text-[#64748B]'
+                        opt.is_correct ? 'bg-prova-success text-white' : 'bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-500'
                       }`}>
                         {opt.letter}
                       </span>
                     )}
-                    <span className={opt.is_correct ? 'text-green-800 dark:text-green-300 font-medium' : 'text-[#334155] dark:text-slate-300'}>
+                    <span className={opt.is_correct ? 'text-prova-ink-900 dark:text-prova-ink-100 font-medium' : 'text-prova-ink-700 dark:text-prova-ink-300'}>
                       {opt.text}
                     </span>
                     {opt.is_correct && (
-                      <svg className="ml-auto text-green-500 shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg className="ml-auto text-prova-success shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     )}
@@ -1433,7 +1431,7 @@ export default function ExamsPage() {
               </div>
             )}
 
-            <div className="flex gap-3 justify-end pt-2 border-t border-[#E2E8F0] dark:border-[#464554]">
+            <div className="flex gap-3 justify-end pt-2 border-t border-prova-line dark:border-prova-line">
               <button type="button" onClick={() => setVqPreview(null)} className="btn-secondary">Fechar</button>
             </div>
           </div>

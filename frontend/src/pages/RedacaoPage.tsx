@@ -11,16 +11,16 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 const STATUS_COLOR: Record<string, string> = {
-  pending: 'bg-slate-100 dark:bg-slate-900/30 text-slate-800 dark:text-slate-400',
-  correcting: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400',
+  pending: 'bg-prova-surface-soft dark:bg-prova-surface-muted/30 text-prova-ink-700 dark:text-prova-ink-400',
+  correcting: 'bg-prova-primary-soft dark:bg-prova-primary-soft/30 text-prova-primary dark:text-prova-primary-soft',
   ai_done: 'bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-400',
-  reviewed: 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400',
+  reviewed: 'bg-prova-success-soft dark:bg-prova-success-soft/30 text-prova-success-soft dark:text-prova-success-soft',
 }
 
 function ScorePill({ score, max, color }: { score: number | null; max: number; color?: string }) {
-  if (score === null) return <span className="text-sm text-[#64748B]">—</span>
+  if (score === null) return <span className="text-sm text-[prova-ink-500]">—</span>
   const pct = max > 0 ? score / max : 0
-  const c = color || (pct >= 0.7 ? '#10b981' : pct >= 0.5 ? '#f59e0b' : '#ef4444')
+  const c = color || (pct >= 0.7 ? 'prova-success' : pct >= 0.5 ? 'prova-amber-600' : 'prova-danger')
   return (
     <span className="text-sm font-bold" style={{ color: c }}>
       {score.toFixed(1)} / {max.toFixed(1)}
@@ -32,13 +32,13 @@ function CriterionCard({ cs }: { cs: CriterionScore }) {
   const effective = cs.final_score ?? cs.ai_score
   const overridden = cs.final_score !== null && cs.final_score !== cs.ai_score
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-2">
+    <div className="bg-white rounded-xl border border-[prova-line] p-4 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-[#1E293B]">{cs.criterion}</span>
+        <span className="text-sm font-semibold text-[prova-ink-900]">{cs.criterion}</span>
         <ScorePill score={effective} max={cs.max_points} />
       </div>
       {cs.ai_comment && (
-        <p className="text-xs text-[#334155] dark:text-slate-300 leading-relaxed">{cs.ai_comment}</p>
+        <p className="text-xs text-[prova-ink-700] dark:text-prova-ink-300 leading-relaxed">{cs.ai_comment}</p>
       )}
       {overridden && (
         <p className="text-xs text-purple-700 dark:text-purple-400 font-medium">
@@ -46,7 +46,7 @@ function CriterionCard({ cs }: { cs: CriterionScore }) {
         </p>
       )}
       {cs.professor_note && (
-        <p className="text-xs text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-900/30 rounded px-2 py-1">{cs.professor_note}</p>
+        <p className="text-xs text-prova-success dark:text-prova-success-soft bg-prova-success-soft dark:bg-prova-success-soft/30 rounded px-2 py-1">{cs.professor_note}</p>
       )}
     </div>
   )
@@ -78,7 +78,7 @@ function RedacaoDetail({ id }: { id: number }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <svg className="w-8 h-8 animate-spin text-[#0d9488]" fill="none" viewBox="0 0 24 24">
+        <svg className="w-8 h-8 animate-spin text-[prova-ink-500]" fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
         </svg>
@@ -97,15 +97,15 @@ function RedacaoDetail({ id }: { id: number }) {
       <div className="flex items-center gap-4">
         <button
           onClick={() => navigate('/redacoes')}
-          className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#EFF6FF] dark:hover:bg-[#1e2d4a] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[prova-primary-soft] dark:hover:bg-[prova-ink-500] transition-colors"
         >
-          <svg className="w-4 h-4 text-[#334155] dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="w-4 h-4 text-[prova-ink-700] dark:text-prova-ink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
         <div className="flex-1">
-          <h1 className="text-xl font-bold text-[#1E293B] line-clamp-1">{data.theme}</h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <h1 className="text-xl font-bold text-[prova-ink-900] line-clamp-1">{data.theme}</h1>
+          <p className="text-xs text-[prova-ink-500] mt-0.5">
             Enviada em {new Date(data.created_at).toLocaleDateString('pt-BR')}
           </p>
         </div>
@@ -116,14 +116,14 @@ function RedacaoDetail({ id }: { id: number }) {
 
       {/* Correcting spinner */}
       {isCorrecting && (
-        <div className="rounded-xl p-5 flex items-center gap-4 border border-[#bfdbfe] dark:border-blue-800 bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] dark:from-blue-950 dark:to-blue-900">
-          <svg className="w-6 h-6 animate-spin text-[#2563eb] dark:text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24">
+        <div className="rounded-xl p-5 flex items-center gap-4 border border-[prova-ink-500] dark:border-prova-primary bg-gradient-to-br from-[prova-primary-soft] to-[prova-ink-500] dark:from-blue-950 dark:to-prova-primary-soft">
+          <svg className="w-6 h-6 animate-spin text-[prova-ink-500] dark:text-prova-primary-soft shrink-0" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
           </svg>
           <div>
-            <p className="text-sm font-semibold text-[#1e40af] dark:text-blue-300">IA corrigindo sua redação…</p>
-            <p className="text-xs text-[#3b82f6] dark:text-blue-400 mt-0.5">Isso pode levar alguns segundos. A página atualiza automaticamente.</p>
+            <p className="text-sm font-semibold text-[prova-ink-500] dark:text-blue-300">IA corrigindo sua redação…</p>
+            <p className="text-xs text-[prova-primary] dark:text-prova-primary-soft mt-0.5">Isso pode levar alguns segundos. A página atualiza automaticamente.</p>
           </div>
         </div>
       )}
@@ -131,29 +131,29 @@ function RedacaoDetail({ id }: { id: number }) {
       {/* Scores */}
       {!isCorrecting && (
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-4">
-            <p className="text-xs text-[#64748B] font-medium">Nota final</p>
-            <p className="text-2xl font-bold text-[#1E293B] mt-1">
+          <div className="bg-white rounded-xl border border-[prova-line] p-4">
+            <p className="text-xs text-[prova-ink-500] font-medium">Nota final</p>
+            <p className="text-2xl font-bold text-[prova-ink-900] mt-1">
               {data.final_score?.toFixed(1) ?? '—'}
-              <span className="text-sm font-normal text-[#64748B]"> / {data.max_score.toFixed(1)}</span>
+              <span className="text-sm font-normal text-[prova-ink-500]"> / {data.max_score.toFixed(1)}</span>
             </p>
             {data.status === 'reviewed' && (
-              <p className="text-xs text-green-700 dark:text-green-400 mt-1 font-medium">Revisada pelo professor</p>
+              <p className="text-xs text-prova-success dark:text-prova-success-soft mt-1 font-medium">Revisada pelo professor</p>
             )}
           </div>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-4">
-            <p className="text-xs text-[#64748B] font-medium">Nota da IA</p>
-            <p className="text-2xl font-bold text-[#334155] dark:text-slate-300 mt-1">
+          <div className="bg-white rounded-xl border border-[prova-line] p-4">
+            <p className="text-xs text-[prova-ink-500] font-medium">Nota da IA</p>
+            <p className="text-2xl font-bold text-[prova-ink-700] dark:text-prova-ink-300 mt-1">
               {data.ai_total_score?.toFixed(1) ?? '—'}
-              <span className="text-sm font-normal text-[#64748B]"> / {data.max_score.toFixed(1)}</span>
+              <span className="text-sm font-normal text-[prova-ink-500]"> / {data.max_score.toFixed(1)}</span>
             </p>
           </div>
           {data.professor && (
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-4">
-              <p className="text-xs text-[#64748B] font-medium">Revisado por</p>
-              <p className="text-sm font-bold text-[#1E293B] mt-1">{data.professor.name}</p>
+            <div className="bg-white rounded-xl border border-[prova-line] p-4">
+              <p className="text-xs text-[prova-ink-500] font-medium">Revisado por</p>
+              <p className="text-sm font-bold text-[prova-ink-900] mt-1">{data.professor.name}</p>
               {data.reviewed_at && (
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-[prova-ink-500] mt-0.5">
                   {new Date(data.reviewed_at).toLocaleDateString('pt-BR')}
                 </p>
               )}
@@ -164,24 +164,24 @@ function RedacaoDetail({ id }: { id: number }) {
 
       {/* AI overall feedback */}
       {data.ai_feedback && (
-        <div className="bg-[#f5f3ff] dark:bg-[#1d1f27] border border-[#e9d5ff] dark:border-[#464554] rounded-xl p-4">
+        <div className="bg-[prova-ink-500] dark:bg-[prova-surface-muted] border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-xl p-4">
           <p className="text-xs font-semibold text-purple-700 dark:text-purple-400 mb-1">Feedback geral da IA</p>
-          <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">{data.ai_feedback}</p>
+          <p className="text-sm text-[prova-ink-700] dark:text-prova-ink-300 leading-relaxed">{data.ai_feedback}</p>
         </div>
       )}
 
       {/* Professor comment */}
       {data.professor_comment && (
-        <div className="bg-[#f0fdf4] dark:bg-[#0f2419] border border-[#bbf7d0] dark:border-green-800 rounded-xl p-4">
-          <p className="text-xs font-semibold text-green-700 dark:text-green-400 mb-1">Comentário do professor</p>
-          <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">{data.professor_comment}</p>
+        <div className="bg-[prova-ink-500] dark:bg-[prova-ink-500] border border-[prova-ink-500] dark:border-prova-success-soft rounded-xl p-4">
+          <p className="text-xs font-semibold text-prova-success dark:text-prova-success-soft mb-1">Comentário do professor</p>
+          <p className="text-sm text-[prova-ink-700] dark:text-prova-ink-300 leading-relaxed">{data.professor_comment}</p>
         </div>
       )}
 
       {/* Per-criterion breakdown */}
       {(data.criteria_scores?.length ?? 0) > 0 && (
         <div>
-          <h2 className="text-base font-semibold text-[#1E293B] mb-3">Detalhamento por critério</h2>
+          <h2 className="text-base font-semibold text-[prova-ink-900] mb-3">Detalhamento por critério</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {data.criteria_scores.map(cs => <CriterionCard key={cs.id} cs={cs} />)}
           </div>
@@ -190,9 +190,9 @@ function RedacaoDetail({ id }: { id: number }) {
 
       {/* Essay body */}
       <div>
-        <h2 className="text-base font-semibold text-[#1E293B] mb-3">Texto enviado</h2>
-        <div className="bg-white rounded-xl border border-[#E2E8F0] p-5">
-          <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{data.body}</p>
+        <h2 className="text-base font-semibold text-[prova-ink-900] mb-3">Texto enviado</h2>
+        <div className="bg-white rounded-xl border border-[prova-line] p-5">
+          <p className="text-sm text-[prova-ink-700] dark:text-prova-ink-300 leading-relaxed whitespace-pre-wrap">{data.body}</p>
         </div>
       </div>
     </div>
@@ -228,19 +228,19 @@ function RedacaoSubmitForm() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#1E293B]">Nova Redação</h1>
-        <p className="text-sm text-[#64748B] mt-1">
+        <h1 className="text-2xl font-bold text-[prova-ink-900]">Nova Redação</h1>
+        <p className="text-sm text-[prova-ink-500] mt-1">
           Escreva sua redação abaixo. A IA irá corrigir em segundos e um professor poderá revisar.
         </p>
       </div>
 
-      <div className="bg-[#eff6ff] dark:bg-blue-950 border border-[#bfdbfe] dark:border-blue-800 rounded-xl p-4 flex items-start gap-3">
-        <svg className="w-5 h-5 text-[#2563eb] dark:text-blue-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <div className="bg-[prova-primary-soft] dark:bg-blue-950 border border-[prova-ink-500] dark:border-prova-primary rounded-xl p-4 flex items-start gap-3">
+        <svg className="w-5 h-5 text-[prova-ink-500] dark:text-prova-primary-soft shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <div>
-          <p className="text-sm font-semibold text-[#1e40af] dark:text-blue-300">Como funciona a CAR</p>
-          <p className="text-xs text-[#3b82f6] dark:text-blue-400 mt-0.5 leading-relaxed">
+          <p className="text-sm font-semibold text-[prova-ink-500] dark:text-blue-300">Como funciona a CAR</p>
+          <p className="text-xs text-[prova-primary] dark:text-prova-primary-soft mt-0.5 leading-relaxed">
             A IA avalia 5 critérios pedagógicos (competência temática, coesão, norma culta, argumentação e proposta de intervenção).
             O professor pode revisar e ajustar as notas antes da publicação.
           </p>
@@ -249,27 +249,27 @@ function RedacaoSubmitForm() {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block text-sm font-semibold text-[#1E293B] mb-1.5">Tema da redação</label>
+          <label className="block text-sm font-semibold text-[prova-ink-900] mb-1.5">Tema da redação</label>
           <input
             type="text"
             value={theme}
             onChange={e => setTheme(e.target.value)}
             placeholder="Ex: Os desafios da educação no Brasil contemporâneo"
-            className="w-full border border-[#c5ceff] dark:border-[#464554] rounded-xl px-4 py-2.5 text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-[#0d9488] dark:focus:ring-slate-400"
+            className="w-full border border-[prova-primary-soft] dark:border-[prova-ink-700] rounded-xl px-4 py-2.5 text-sm text-[prova-ink-900] focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] dark:focus:ring-prova-ink-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-[#1E293B] mb-1.5">
+          <label className="block text-sm font-semibold text-[prova-ink-900] mb-1.5">
             Texto da redação
-            <span className="ml-2 text-xs font-normal text-[#64748B]">{wordCount} palavras</span>
+            <span className="ml-2 text-xs font-normal text-[prova-ink-500]">{wordCount} palavras</span>
           </label>
           <textarea
             value={body}
             onChange={e => setBody(e.target.value)}
             rows={18}
             placeholder="Escreva aqui o texto completo da sua redação…"
-            className="w-full border border-[#c5ceff] dark:border-[#464554] rounded-xl px-4 py-3 text-sm text-[#1E293B] leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-[#0d9488] dark:focus:ring-slate-400"
+            className="w-full border border-[prova-primary-soft] dark:border-[prova-ink-700] rounded-xl px-4 py-3 text-sm text-[prova-ink-900] leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] dark:focus:ring-prova-ink-400"
           />
         </div>
 
@@ -277,7 +277,7 @@ function RedacaoSubmitForm() {
           <button
             type="button"
             onClick={() => navigate('/redacoes')}
-            className="px-5 py-2.5 rounded-xl border border-[#c5ceff] dark:border-[#464554] text-sm font-semibold text-[#334155] dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-[#1e2d4a] transition-colors"
+            className="px-5 py-2.5 rounded-xl border border-[prova-primary-soft] dark:border-[prova-ink-700] text-sm font-semibold text-[prova-ink-700] dark:text-prova-ink-300 hover:bg-[prova-primary-soft] dark:hover:bg-[prova-ink-500] transition-colors"
           >
             Cancelar
           </button>
@@ -285,7 +285,7 @@ function RedacaoSubmitForm() {
             type="submit"
             disabled={submitting}
             className="px-6 py-2.5 rounded-xl text-sm font-bold text-white transition-opacity disabled:opacity-60"
-            style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+            style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
           >
             {submitting ? 'Enviando…' : 'Enviar para correção'}
           </button>

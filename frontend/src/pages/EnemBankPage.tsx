@@ -7,16 +7,16 @@ import { resolveImageSrc } from '../utils/image'
 const LETTERS = 'ABCDE'
 
 const AREA_COLORS: Record<string, string> = {
-  'Linguagens e Códigos': 'bg-blue-100 text-blue-700',
-  'Ciências Humanas': 'bg-slate-100 text-slate-700',
-  'Língua Estrangeira': 'bg-cyan-100 text-cyan-700',
-  'Ciências da Natureza': 'bg-green-100 text-green-700',
-  'Matemática': 'bg-orange-100 text-orange-700',
-  'Geral': 'bg-gray-100 text-gray-600',
+  'Linguagens e Códigos': 'bg-prova-primary-soft text-prova-primary',
+  'Ciências Humanas': 'bg-prova-surface-soft text-prova-ink-700',
+  'Língua Estrangeira': 'bg-prova-teal-soft text-prova-teal-600',
+  'Ciências da Natureza': 'bg-prova-success-soft text-prova-success',
+  'Matemática': 'bg-prova-amber-soft text-prova-amber-600',
+  'Geral': 'bg-prova-surface-soft text-prova-ink-500',
 }
 
 function AreaBadge({ area }: { area: string | null }) {
-  const cls = area ? (AREA_COLORS[area] ?? 'bg-gray-100 text-gray-600') : 'bg-gray-100 text-gray-400'
+  const cls = area ? (AREA_COLORS[area] ?? 'bg-prova-surface-soft text-prova-ink-500') : 'bg-prova-surface-soft text-prova-ink-400'
   return <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${cls}`}>{area ?? 'Geral'}</span>
 }
 
@@ -24,7 +24,7 @@ function LanguageBadge({ language }: { language: string | null }) {
   if (!language) return null
   const isEnglish = language === 'Inglês'
   return (
-    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${isEnglish ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}`}>
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${isEnglish ? 'bg-prova-amber-soft text-prova-amber-600' : 'bg-prova-danger-soft text-prova-danger'}`}>
       {isEnglish ? '🇺🇸 Inglês' : '🇪🇸 Espanhol'}
     </span>
   )
@@ -67,18 +67,18 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
-        <h2 className="text-lg font-bold text-gray-800 mb-1">Importar para meu banco</h2>
-        <p className="text-sm text-gray-500 mb-5">
+        <h2 className="text-lg font-bold text-prova-ink-700 mb-1">Importar para meu banco</h2>
+        <p className="text-sm text-prova-surface-soft0 mb-5">
           ENEM {question.year} – Q{question.number}
         </p>
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Matéria</label>
+            <label className="block text-sm font-medium text-prova-ink-700 mb-1">Matéria</label>
             <select
               value={subjectId}
               onChange={e => setSubjectId(Number(e.target.value))}
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500]"
             >
               {subjects.map(s => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -87,11 +87,11 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Dificuldade</label>
+            <label className="block text-sm font-medium text-prova-ink-700 mb-1">Dificuldade</label>
             <select
               value={difficulty}
               onChange={e => setDifficulty(e.target.value)}
-              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+              className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500]"
             >
               <option value="easy">Fácil</option>
               <option value="medium">Médio</option>
@@ -106,18 +106,18 @@ function ImportModal({ question, subjects, onClose, onSuccess }: ImportModalProp
               onChange={e => setIsPublic(e.target.checked)}
               className="w-4 h-4 rounded"
             />
-            <span className="text-sm text-gray-700">Tornar pública para minha escola</span>
+            <span className="text-sm text-prova-ink-700">Tornar pública para minha escola</span>
           </label>
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+        {error && <p className="mt-3 text-sm text-prova-danger-soft0">{error}</p>}
 
         <div className="flex gap-2 mt-6">
           <button onClick={onClose} className="flex-1 btn-secondary py-2 text-sm">Cancelar</button>
           <button
             onClick={handleImport}
             disabled={loading}
-            className="flex-1 py-2 text-sm font-semibold rounded-lg bg-[#0d9488] text-white hover:bg-[#001a54] transition-colors disabled:opacity-50"
+            className="flex-1 py-2 text-sm font-semibold rounded-lg bg-[prova-ink-500] text-white hover:bg-[prova-ink-500] transition-colors disabled:opacity-50"
           >
             {loading ? 'Importando...' : 'Importar'}
           </button>
@@ -136,19 +136,19 @@ interface QuestionCardProps {
 
 function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardProps) {
   return (
-    <div className="card border border-gray-100 hover:border-[#c7d7ff] dark:hover:border-[#1e2d4a] transition-colors">
+    <div className="card border border-prova-surface-soft hover:border-[prova-ink-500] dark:hover:border-[prova-ink-500] transition-colors">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 flex-1 min-w-0">
-          <div className="shrink-0 w-9 h-9 rounded-full bg-[#EFF6FF] flex items-center justify-center text-sm font-bold text-[#0d9488]">
+          <div className="shrink-0 w-9 h-9 rounded-full bg-[prova-primary-soft] flex items-center justify-center text-sm font-bold text-[prova-ink-500]">
             {question.number}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1.5">
-              <span className="text-xs font-semibold text-gray-500">{question.exam_name}</span>
+              <span className="text-xs font-semibold text-prova-surface-soft0">{question.exam_name}</span>
               {question.area && <AreaBadge area={question.area} />}
               <LanguageBadge language={question.language} />
             </div>
-            <p className={`text-sm text-gray-700 leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
+            <p className={`text-sm text-prova-ink-700 leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
               {question.statement}
             </p>
           </div>
@@ -157,7 +157,7 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
           <button
             onClick={onImport}
             title="Importar para meu banco"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-[#dde9ff] dark:hover:bg-[#1e2d4a] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[prova-primary-soft] dark:bg-prova-ink-700 text-prova-ink-500 dark:text-prova-ink-400 hover:bg-[prova-ink-500] dark:hover:bg-[prova-ink-500] transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -166,7 +166,7 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
           </button>
           <button
             onClick={onToggle}
-            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-prova-surface-soft text-prova-ink-400 hover:text-prova-ink-700 transition-colors"
             title={expanded ? 'Recolher' : 'Expandir'}
           >
             <svg className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -191,14 +191,14 @@ function QuestionCard({ question, onImport, expanded, onToggle }: QuestionCardPr
                 key={opt.id}
                 className={`flex items-start gap-2 px-3 py-2 rounded-lg text-sm ${
                   opt.is_correct
-                    ? 'bg-green-50 border border-green-200 text-green-800'
-                    : 'bg-gray-50 text-gray-700'
+                    ? 'bg-prova-success-soft border border-prova-success-soft text-prova-success-soft'
+                    : 'bg-prova-surface-soft text-prova-ink-700'
                 }`}
               >
                 <span className="font-bold w-5 shrink-0">{LETTERS[i]})</span>
                 <span className="flex-1">{opt.text}</span>
                 {opt.is_correct && (
-                  <span className="text-green-600 text-xs font-bold shrink-0">✓ Correta</span>
+                  <span className="text-prova-success text-xs font-bold shrink-0">✓ Correta</span>
                 )}
               </div>
             ))}
@@ -274,13 +274,13 @@ export default function EnemBankPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Banco ENEM</h1>
-          <p className="text-gray-500 text-sm mt-0.5">
+          <h1 className="text-2xl font-bold text-prova-surface-muted">Banco ENEM</h1>
+          <p className="text-prova-surface-soft0 text-sm mt-0.5">
             Questões oficiais do ENEM disponíveis para todos os professores da plataforma
           </p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0d9488] to-slate-500 text-white text-sm font-semibold shadow">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[prova-ink-500] to-prova-ink-500 text-white text-sm font-semibold shadow">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
@@ -290,11 +290,11 @@ export default function EnemBankPage() {
       </div>
 
       {/* Info banner */}
-      <div className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 flex items-start gap-3">
-        <svg className="w-5 h-5 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <div className="rounded-xl border border-prova-primary-soft bg-prova-primary-soft px-4 py-3 flex items-start gap-3">
+        <svg className="w-5 h-5 text-prova-primary-soft0 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <p className="text-sm text-blue-700">
+        <p className="text-sm text-prova-primary">
           Estas questões são de uso público e podem ser importadas para o seu banco de questões. Ao importar, uma cópia é criada na sua escola e você pode editá-la livremente.
         </p>
       </div>
@@ -304,7 +304,7 @@ export default function EnemBankPage() {
         <select
           value={filterYear}
           onChange={e => { setFilterYear(e.target.value); setPage(0) }}
-          className="border rounded-lg px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+          className="border rounded-lg px-3 py-2 text-sm text-prova-ink-700 focus:outline-none focus:ring-2 focus:ring-[prova-ink-500]"
         >
           <option value="">Todos os anos</option>
           {years.map(y => <option key={y} value={y}>{y}</option>)}
@@ -313,7 +313,7 @@ export default function EnemBankPage() {
         <select
           value={filterArea}
           onChange={e => { setFilterArea(e.target.value); setPage(0) }}
-          className="border rounded-lg px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+          className="border rounded-lg px-3 py-2 text-sm text-prova-ink-700 focus:outline-none focus:ring-2 focus:ring-[prova-ink-500]"
         >
           <option value="">Todas as áreas</option>
           {areas.map(a => <option key={a} value={a}>{a}</option>)}
@@ -326,11 +326,11 @@ export default function EnemBankPage() {
             value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleSearch()}
-            className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
+            className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500]"
           />
           <button
             onClick={handleSearch}
-            className="px-4 py-2 rounded-lg bg-[#0d9488] text-white text-sm font-semibold hover:bg-[#001a54] transition-colors"
+            className="px-4 py-2 rounded-lg bg-[prova-ink-500] text-white text-sm font-semibold hover:bg-[prova-ink-500] transition-colors"
           >
             Buscar
           </button>
@@ -339,7 +339,7 @@ export default function EnemBankPage() {
 
       {/* Success toast */}
       {successMsg && (
-        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 flex items-center gap-2 text-green-700 text-sm font-medium">
+        <div className="rounded-xl border border-prova-success-soft bg-prova-success-soft px-4 py-3 flex items-center gap-2 text-prova-success text-sm font-medium">
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -349,10 +349,10 @@ export default function EnemBankPage() {
 
       {/* Question list */}
       {loading ? (
-        <div className="text-center py-16 text-gray-400">Carregando questões...</div>
+        <div className="text-center py-16 text-prova-ink-400">Carregando questões...</div>
       ) : questions.length === 0 ? (
-        <div className="text-center py-16 text-gray-400">
-          <svg className="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="text-center py-16 text-prova-ink-400">
+          <svg className="w-12 h-12 mx-auto mb-3 text-prova-ink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <p>Nenhuma questão encontrada</p>
@@ -377,15 +377,15 @@ export default function EnemBankPage() {
           <button
             onClick={() => setPage(p => Math.max(0, p - 1))}
             disabled={page === 0}
-            className="px-4 py-2 rounded-lg border text-sm font-medium disabled:opacity-40 hover:bg-gray-50 transition-colors"
+            className="px-4 py-2 rounded-lg border text-sm font-medium disabled:opacity-40 hover:bg-prova-surface-soft transition-colors"
           >
             ← Anterior
           </button>
-          <span className="px-4 py-2 text-sm text-gray-500">Página {page + 1}</span>
+          <span className="px-4 py-2 text-sm text-prova-surface-soft0">Página {page + 1}</span>
           <button
             onClick={() => setPage(p => p + 1)}
             disabled={questions.length < PAGE_SIZE}
-            className="px-4 py-2 rounded-lg border text-sm font-medium disabled:opacity-40 hover:bg-gray-50 transition-colors"
+            className="px-4 py-2 rounded-lg border text-sm font-medium disabled:opacity-40 hover:bg-prova-surface-soft transition-colors"
           >
             Próxima →
           </button>
@@ -405,7 +405,7 @@ export default function EnemBankPage() {
       {importing && subjects.length === 0 && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full text-center">
-            <p className="text-gray-700 mb-4">Você precisa ter matérias cadastradas para importar questões.</p>
+            <p className="text-prova-ink-700 mb-4">Você precisa ter matérias cadastradas para importar questões.</p>
             <button onClick={() => setImporting(null)} className="btn-secondary">Fechar</button>
           </div>
         </div>

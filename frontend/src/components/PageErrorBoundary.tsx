@@ -35,7 +35,7 @@ export default class PageErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <div role="alert" className="max-w-lg mx-auto mt-16 text-center rounded-2xl border border-[var(--color-border,#E2E8F0)] p-8">
+      <div role="alert" className="max-w-lg mx-auto mt-16 text-center rounded-2xl border border-prova-line p-8">
         <h2 className="text-lg font-semibold mb-2">Não foi possível abrir esta página</h2>
         <p className="text-sm text-gray-500 dark:text-slate-400 mb-6">
           Algo deu errado ao carregar as informações. Tente recarregar; se continuar, avise o suporte.

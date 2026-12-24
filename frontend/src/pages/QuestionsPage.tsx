@@ -108,13 +108,13 @@ export default function QuestionsPage() {
           </button>
           <button
             onClick={() => setShowAiModal(true)}
-            className="btn-sm inline-flex items-center gap-1.5 font-medium text-slate-500 dark:text-[#b8a5ff] border border-[#e0d9ff] dark:border-[#332a5c] bg-[#f5f0ff] dark:bg-[#241a3d] hover:bg-[#ede9fe] dark:hover:bg-[#2a2050] rounded-lg transition-colors"
+            className="btn-sm inline-flex items-center gap-1.5 font-medium text-prova-ink-500 dark:text-prova-ink-400 border border-prova-line dark:border-prova-line bg-prova-primary-soft dark:bg-prova-surface-muted hover:bg-prova-primary-soft/80 dark:hover:bg-prova-surface-muted/80 rounded-lg transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
             Gerar com IA
-            <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-600 text-white leading-none">Pro</span>
+            <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-prova-ink-700 text-white leading-none">Pro</span>
           </button>
           <button onClick={openCreate} className="btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -128,14 +128,14 @@ export default function QuestionsPage() {
       {/* Stats — compact row */}
       <div className="grid grid-cols-5 gap-3">
         {[
-          { label: 'Total', value: questions.length, color: 'slate-600', bg: 'slate-50' },
-          { label: 'M. Escolha', value: questions.filter(q => q.question_type === 'multiple_choice').length, color: 'slate-600', bg: 'slate-50' },
-          { label: 'V/F', value: questions.filter(q => q.question_type === 'true_false').length, color: '#16a34a', bg: '#f0fdf4' },
-          { label: 'Dissertativas', value: questions.filter(q => q.question_type === 'essay').length, color: '#9333ea', bg: '#fdf4ff' },
-          { label: 'Somatório', value: questions.filter(q => q.question_type === 'summation').length, color: '#c2410c', bg: '#fff7ed' },
+          { label: 'Total', value: questions.length, color: 'var(--color-prova-ink-700)', bg: 'var(--color-prova-surface-muted)' },
+          { label: 'M. Escolha', value: questions.filter(q => q.question_type === 'multiple_choice').length, color: 'var(--color-prova-ink-700)', bg: 'var(--color-prova-surface-muted)' },
+          { label: 'V/F', value: questions.filter(q => q.question_type === 'true_false').length, color: 'var(--color-prova-success)', bg: 'var(--color-prova-success-soft)' },
+          { label: 'Dissertativas', value: questions.filter(q => q.question_type === 'essay').length, color: 'var(--color-prova-primary)', bg: 'var(--color-prova-primary-soft)' },
+          { label: 'Somatório', value: questions.filter(q => q.question_type === 'summation').length, color: 'var(--color-prova-danger)', bg: 'var(--color-prova-danger-soft)' },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border p-3 bg-[var(--stat-bg)] border-[var(--stat-bg)] dark:bg-[#464554] dark:border-[#464554]" style={{ ['--stat-bg' as any]: s.bg }}>
-            <p className="text-[10px] font-medium text-[#8490b0] dark:text-slate-300 mb-0.5">{s.label}</p>
+          <div key={s.label} className="rounded-xl border p-3 bg-[var(--stat-bg)] border-[var(--stat-bg)] dark:bg-prova-surface-muted dark:border-prova-line" style={{ ['--stat-bg' as any]: s.bg }}>
+            <p className="text-[10px] font-medium text-prova-ink-500 dark:text-prova-ink-400 mb-0.5">{s.label}</p>
             <p className="text-xl font-bold font-display dark:brightness-125" style={{ color: s.color }}>{s.value}</p>
           </div>
         ))}
@@ -144,7 +144,7 @@ export default function QuestionsPage() {
       {/* Filters */}
       <div className="flex flex-wrap gap-2 items-center">
         <div className="relative">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9da5bc] dark:text-slate-300 w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-prova-ink-400 dark:text-prova-ink-400 w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input
@@ -165,7 +165,7 @@ export default function QuestionsPage() {
           {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
 
-        <div className="flex rounded-lg overflow-hidden border border-[#d0d9f0] dark:border-[#464554]">
+        <div className="flex rounded-lg overflow-hidden border border-prova-line dark:border-prova-line">
           {[
             { val: '', label: 'Tipo' },
             { val: 'multiple_choice', label: 'M.Escolha' },
@@ -177,7 +177,7 @@ export default function QuestionsPage() {
               key={opt.val}
               onClick={() => setFilterType(opt.val)}
               className={`px-2.5 py-1.5 text-[11px] font-medium transition-colors ${i > 0 ? 'border-l border-[#d0d9f0] dark:border-[#464554]' : ''} ${
-                filterType === opt.val ? 'bg-slate-600 text-white' : 'bg-white dark:bg-[#464554] text-[#5a6480] dark:text-slate-300 hover:bg-[#f4f6fb] dark:hover:bg-[#243456]'
+                filterType === opt.val ? 'bg-prova-ink-700 text-white' : 'bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-primary-soft/50 dark:hover:bg-prova-surface-muted/80'
               }`}
             >
               {opt.label}
@@ -185,7 +185,7 @@ export default function QuestionsPage() {
           ))}
         </div>
 
-        <div className="flex rounded-lg overflow-hidden border border-[#d0d9f0] dark:border-[#464554]">
+        <div className="flex rounded-lg overflow-hidden border border-prova-line dark:border-prova-line">
           {[
             { val: '', label: 'Dific.' },
             { val: 'easy', label: 'Fácil' },
@@ -196,7 +196,7 @@ export default function QuestionsPage() {
               key={opt.val}
               onClick={() => setFilterDifficulty(opt.val)}
               className={`px-2.5 py-1.5 text-[11px] font-medium transition-colors ${i > 0 ? 'border-l border-[#d0d9f0] dark:border-[#464554]' : ''} ${
-                filterDifficulty === opt.val ? 'bg-slate-600 text-white' : 'bg-white dark:bg-[#464554] text-[#5a6480] dark:text-slate-300 hover:bg-[#f4f6fb] dark:hover:bg-[#243456]'
+                filterDifficulty === opt.val ? 'bg-prova-ink-700 text-white' : 'bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-primary-soft/50 dark:hover:bg-prova-surface-muted/80'
               }`}
             >
               {opt.label}
@@ -204,14 +204,14 @@ export default function QuestionsPage() {
           ))}
         </div>
 
-        <span className="text-xs text-[#8490b0] dark:text-slate-300 ml-auto">{filtered.length} resultado{filtered.length !== 1 ? 's' : ''}</span>
+        <span className="text-xs text-prova-ink-500 dark:text-prova-ink-400 ml-auto">{filtered.length} resultado{filtered.length !== 1 ? 's' : ''}</span>
       </div>
 
       {/* Question list */}
       <div className="space-y-3">
         {loading && (
-          <div className="flex flex-col items-center justify-center py-16 text-gray-400">
-            <svg className="w-8 h-8 animate-spin mb-3 text-slate-400" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
+          <div className="flex flex-col items-center justify-center py-16 text-prova-ink-400">
+            <svg className="w-8 h-8 animate-spin mb-3 text-prova-ink-400" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
             <p className="font-medium">Carregando questões…</p>
           </div>
         )}
@@ -227,7 +227,7 @@ export default function QuestionsPage() {
         ))}
 
         {!loading && filtered.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 text-gray-400">
+          <div className="flex flex-col items-center justify-center py-16 text-prova-ink-400">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 opacity-40">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
