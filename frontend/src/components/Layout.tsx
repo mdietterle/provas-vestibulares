@@ -34,7 +34,7 @@ type NavEntry = NavLeaf | NavGroup
 const nav: NavEntry[] = [
   {
     kind: 'item',
-    to: '/painel',
+    to: 'painel',
     label: 'Dashboard',
     roles: ['admin', 'professor', 'student'],
     icon: (
@@ -47,7 +47,7 @@ const nav: NavEntry[] = [
   // ── Student ──
   {
     kind: 'item',
-    to: '/exams',
+    to: 'exams',
     label: 'Provas',
     roles: ['student'],
     requireVerifiedSchool: true,
@@ -59,7 +59,7 @@ const nav: NavEntry[] = [
   },
   {
     kind: 'item',
-    to: '/simulados',
+    to: 'simulados',
     label: 'Simulados',
     roles: ['student'],
     icon: (
@@ -70,7 +70,7 @@ const nav: NavEntry[] = [
   },
   {
     kind: 'item',
-    to: '/redacoes',
+    to: 'redacoes',
     label: 'Redações',
     roles: ['student'],
     requireCar: true,
@@ -82,7 +82,7 @@ const nav: NavEntry[] = [
   },
   {
     kind: 'item',
-    to: '/mindmaps',
+    to: 'mindmaps',
     label: 'Mapas Mentais',
     roles: ['student'],
     icon: (
@@ -107,7 +107,7 @@ const nav: NavEntry[] = [
     ),
     children: [
       {
-        kind: 'item', to: '/professors', label: 'Professores', roles: ['admin'],
+        kind: 'item', to: 'professors', label: 'Professores', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -115,7 +115,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/students', label: 'Alunos', roles: ['admin'],
+        kind: 'item', to: 'students', label: 'Alunos', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
@@ -124,7 +124,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/classes', label: 'Turmas', roles: ['admin', 'professor'],
+        kind: 'item', to: 'classes', label: 'Turmas', roles: ['admin', 'professor'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -132,7 +132,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/subjects', label: 'Matérias', roles: ['admin', 'professor'],
+        kind: 'item', to: 'subjects', label: 'Matérias', roles: ['admin', 'professor'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -140,7 +140,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/user-access', label: 'Controle de Acesso', roles: ['admin'],
+        kind: 'item', to: 'user-access', label: 'Controle de Acesso', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -162,7 +162,7 @@ const nav: NavEntry[] = [
     ),
     children: [
       {
-        kind: 'item', to: '/exams', label: 'Provas', roles: ['admin', 'professor'],
+        kind: 'item', to: 'exams', label: 'Provas', roles: ['admin', 'professor'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -170,7 +170,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/corrections', label: 'Correções', roles: ['admin', 'professor'],
+        kind: 'item', to: 'corrections', label: 'Correções', roles: ['admin', 'professor'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -192,7 +192,7 @@ const nav: NavEntry[] = [
     ),
     children: [
       {
-        kind: 'item', to: '/questions', label: 'Minhas Questões', roles: ['admin', 'professor'],
+        kind: 'item', to: 'questions', label: 'Minhas Questões', roles: ['admin', 'professor'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -200,7 +200,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/enem-bank', label: 'ENEM', roles: ['admin', 'professor'], bankSlug: 'enem',
+        kind: 'item', to: 'enem-bank', label: 'ENEM', roles: ['admin', 'professor'], bankSlug: 'enem',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -208,7 +208,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/acafe-bank', label: 'ACAFE', roles: ['admin', 'professor'], bankSlug: 'acafe',
+        kind: 'item', to: 'acafe-bank', label: 'ACAFE', roles: ['admin', 'professor'], bankSlug: 'acafe',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -216,7 +216,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/ufpr-bank', label: 'UFPR', roles: ['admin', 'professor'], bankSlug: 'ufpr',
+        kind: 'item', to: 'ufpr-bank', label: 'UFPR', roles: ['admin', 'professor'], bankSlug: 'ufpr',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -224,7 +224,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/ufrgs-bank', label: 'UFRGS', roles: ['admin', 'professor'], bankSlug: 'ufrgs',
+        kind: 'item', to: 'ufrgs-bank', label: 'UFRGS', roles: ['admin', 'professor'], bankSlug: 'ufrgs',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -232,7 +232,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/pucpr-bank', label: 'PUCPR', roles: ['admin', 'professor'], bankSlug: 'pucpr',
+        kind: 'item', to: 'pucpr-bank', label: 'PUCPR', roles: ['admin', 'professor'], bankSlug: 'pucpr',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -240,7 +240,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/ita-bank', label: 'ITA', roles: ['admin', 'professor'], bankSlug: 'ita',
+        kind: 'item', to: 'ita-bank', label: 'ITA', roles: ['admin', 'professor'], bankSlug: 'ita',
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 7v10c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3V7M4 7c0 2 1.5 3 4 3h8c2.5 0 4-1 4-3M4 7c0-2 1.5-3 4-3h8c2.5 0 4 1 4 3" />
@@ -253,7 +253,7 @@ const nav: NavEntry[] = [
   // ── Admin / Professor: Redações (CAR) ──
   {
     kind: 'item',
-    to: '/redacoes/professor',
+    to: 'redacoes/professor',
     label: 'Redações',
     roles: ['admin', 'professor'],
     requireCar: true,
@@ -277,7 +277,7 @@ const nav: NavEntry[] = [
     ),
     children: [
       {
-        kind: 'item', to: '/school', label: 'Configurações', roles: ['admin'],
+        kind: 'item', to: 'school', label: 'Configurações', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -286,7 +286,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/usage', label: 'Uso & Limites', roles: ['admin'],
+        kind: 'item', to: 'usage', label: 'Uso & Limites', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -294,7 +294,7 @@ const nav: NavEntry[] = [
         ),
       },
       {
-        kind: 'item', to: '/subscription', label: 'Assinatura', roles: ['admin'],
+        kind: 'item', to: 'subscription', label: 'Assinatura', roles: ['admin'],
         icon: (
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-9-9h19.5A2.25 2.25 0 0121 9v7.5a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 16.5V9a2.25 2.25 0 012.25-2.25z" />
