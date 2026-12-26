@@ -560,7 +560,7 @@ export default function ExamsPage() {
                 {/* Actions */}
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
-                    to={`/exams/${exam.id}`}
+                    to={`exams/${exam.id}`}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -581,7 +581,7 @@ export default function ExamsPage() {
                             Entregue
                           </span>
                           <Link
-                            to={`/exams/${exam.id}/result`}
+                            to={`exams/${exam.id}/result`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400"
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -593,9 +593,8 @@ export default function ExamsPage() {
                       ) : (
                         <>
                           <Link
-                            to={`/exams/${exam.id}/submit`}
+                            to={`exams/${exam.id}/submit`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90"
-                            
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="20 6 9 17 4 12" />
@@ -603,7 +602,7 @@ export default function ExamsPage() {
                             Responder
                           </Link>
                           <Link
-                            to={`/exams/${exam.id}/scan`}
+                            to={`exams/${exam.id}/scan`}
                             title="Enviar foto da folha de respostas"
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-300"
                           >
@@ -636,7 +635,7 @@ export default function ExamsPage() {
                         </button>
                       )}
                       <Link
-                        to={`/exams/${exam.id}/submissions`}
+                        to={`exams/${exam.id}/submissions`}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-prova-line dark:border-prova-line text-xs font-semibold transition-colors hover:bg-prova-surface-muted dark:hover:bg-prova-surface-muted text-prova-ink-700 dark:text-prova-ink-300"
                       >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
