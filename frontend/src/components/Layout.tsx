@@ -304,6 +304,23 @@ const nav: NavEntry[] = [
     ],
   },
 
+  // ── Recursos (público) ──
+  {
+    kind: 'group',
+    label: 'Recursos',
+    roles: ['admin', 'professor', 'student', 'owner'],
+    icon: (
+      <svg className="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+    children: [
+      { kind: 'item', to: '/universidades', label: 'Universidades', roles: ['admin', 'professor', 'student', 'owner'] },
+      { kind: 'item', to: '/calendario', label: 'Calendário de vestibulares', roles: ['admin', 'professor', 'student', 'owner'] },
+      { kind: 'item', to: '/ajuda', label: 'Central de ajuda', roles: ['admin', 'professor', 'student', 'owner'] },
+    ],
+  },
+
   // ── Owner ──
   {
     kind: 'item',
@@ -371,14 +388,6 @@ const nav: NavEntry[] = [
       </svg>
     ),
   },
-]
-
-// Links pro site público, fora do app logado — sem eles o usuário só chegava
-// a Universidades/Calendário/Ajuda digitando a URL direto.
-const PUBLIC_BRIDGE_LINKS = [
-  { to: '/universidades', label: 'Universidades' },
-  { to: '/calendario', label: 'Calendário de vestibulares' },
-  { to: '/ajuda', label: 'Central de ajuda' },
 ]
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -632,21 +641,6 @@ function SidebarContent({ userRole, carAccessOk, collapsed, availableBankSlugs, 
           )
         })}
       </nav>
-      {/* Ponte pro site público — antes só era alcançável digitando a URL. */}
-      {!collapsed ? (
-        <div className="px-3 pb-2 pt-2 border-t border-prova-line/60 space-y-0.5">
-          <p className="px-3 pb-1 text-[10px] font-semibold text-prova-ink-500 uppercase tracking-wider">Recursos</p>
-          {PUBLIC_BRIDGE_LINKS.map(l => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[12px] font-medium text-prova-ink-500 hover:bg-prova-surface-muted hover:text-prova-ink-700 transition-colors duration-150"
-            >
-              {l.label}
-            </NavLink>
-          ))}
-        </div>
-      ) : null}
       {!collapsed && (
         <div className="px-3 pb-4 pt-2">
           <div className="rounded-xl px-3 py-2.5 bg-white/5 border border-white/10">
