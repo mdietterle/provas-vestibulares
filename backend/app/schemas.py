@@ -433,6 +433,7 @@ class SubmissionOut(BaseModel):
     total_score: Optional[float]
     submitted_at: datetime
     correcting_since: Optional[datetime] = None
+    qr_code: Optional[str] = None
     student: UserOut
     answers: List[SubmissionAnswerOut]
 
