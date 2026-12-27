@@ -348,10 +348,12 @@ export default function ExamDetailPage() {
                     </div>
                   ))}
                   {zipResult.errors.length > 0 && (
-                    <p className="font-medium mt-2">Erros:</p>
-                    {zipResult.errors.map((e, ei) => (
-                      <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
-                    ))}
+                    <>
+                      <p className="font-medium mt-2">Erros:</p>
+                      {zipResult.errors.map((e, ei) => (
+                        <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
+                      ))}
+                    </>
                   )}
                 </div>
               )}
