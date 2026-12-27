@@ -980,15 +980,36 @@ async def _process_single_scan(
         qr_text = identification.get("qr_text")
 
         if not resolved_student_id:
-            # Return 422 so frontend can ask professor to select manually
-            raise HTTPException(
-                422,
-                {
-                    "message": "Não foi possível identificar o aluno automaticamente.",
-                    "read_name": identification.get("read_name") or identification.get("student_name"),
-                    "method": identification.get("method"),
-                },
+            # Aluno não identificado automaticamente: cria submissão pendente sem aluno
+            # para correção posterior, sem exigir interação do professor no upload.
+            ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "jpg"
+            saved_name = f"{uuid.uuid4().hex}.{ext}"
+            file_path = os.path.join(SCANS_DIR, saved_name)
+            with open(file_path, "wb") as f:
+                f.write(content)
+
+            sub = ExamSubmission(
+                exam_id=exam_id,
+                student_id=None,
+                status=SubmissionStatus.PENDING_IDENTIFICATION,
+                correcting_since=datetime.utcnow(),
+                scan_file=saved_name,
+                qr_code=qr_text,
             )
+            db.add(sub)
+            db.commit()
+            db.refresh(sub)
+
+            from app.schemas import SubmissionOut
+            result = SubmissionOut.model_validate(sub)
+            return {
+                **result.model_dump(),
+                "identified_student": None,
+                "identification_method": identification.get("method", "none"),
+                "identification_confidence": identification.get("confidence", "low"),
+                "identification_failed": True,
+                "read_name": identification.get("read_name") or identification.get("student_name"),
+            }
 
     # Validate student belongs to the exam's class
     if resolved_student_id not in enrolled_ids:
@@ -1035,9 +1056,10 @@ async def _process_single_scan(
     result = SubmissionOut.model_validate(sub)
     return {
         **result.model_dump(),
-        "identified_student": identification.get("student_name") or sub.student.name,
+        "identified_student": identification.get("student_name") or (sub.student.name if sub.student else None),
         "identification_method": identification.get("method", "manual"),
         "identification_confidence": identification.get("confidence", "high"),
+        "identification_failed": False,
     }
 
 
@@ -1095,11 +1117,34 @@ async def _process_scan_zip(
             qr_text = identification.get("qr_text")
 
             if not resolved_student_id:
-                errors.append({
+                # Aluno não identificado: cria submissão pendente sem aluno
+                saved_name = f"{uuid.uuid4().hex}.{ext}"
+                file_path = os.path.join(SCANS_DIR, saved_name)
+                with open(file_path, "wb") as f:
+                    f.write(file_bytes)
+
+                sub = ExamSubmission(
+                    exam_id=exam_id,
+                    student_id=None,
+                    status=SubmissionStatus.PENDING_IDENTIFICATION,
+                    correcting_since=datetime.utcnow(),
+                    scan_file=saved_name,
+                    qr_code=qr_text,
+                )
+                db.add(sub)
+                db.commit()
+                db.refresh(sub)
+
+                results.append({
                     "file": name,
-                    "error": "Não foi possível identificar o aluno automaticamente.",
+                    "submission_id": sub.id,
+                    "student_id": None,
+                    "student_name": None,
+                    "qr_code": qr_text,
+                    "identification_method": identification.get("method", "none"),
+                    "identification_confidence": identification.get("confidence", "low"),
+                    "identification_failed": True,
                     "read_name": identification.get("read_name") or identification.get("student_name"),
-                    "method": identification.get("method"),
                 })
                 continue
 
@@ -1147,10 +1192,11 @@ async def _process_scan_zip(
                 "file": name,
                 "submission_id": sub.id,
                 "student_id": sub.student_id,
-                "student_name": sub.student.name,
+                "student_name": sub.student.name if sub.student else None,
                 "qr_code": qr_text,
                 "identification_method": identification.get("method", "manual"),
                 "identification_confidence": identification.get("confidence", "high"),
+                "identification_failed": False,
             })
         except Exception as e:
             errors.append({"file": name, "error": str(e)})

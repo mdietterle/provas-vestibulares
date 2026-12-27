@@ -31,12 +31,12 @@ export default function ExamDetailPage() {
     studentName: string
     method: string
     confidence: string
+    identificationFailed?: boolean
+    readName?: string
   } | null>(null)
-  const [scanUnidentified, setScanUnidentified] = useState<{ readName?: string } | null>(null)
-  const [scanManualStudent, setScanManualStudent] = useState(0)
   const [zipResult, setZipResult] = useState<{
     message: string
-    processed: { file: string; student_name: string; qr_code?: string | null; identification_method: string; identification_confidence: string }[]
+    processed: { file: string; student_name: string | null; qr_code?: string | null; identification_method: string; identification_confidence: string; identification_failed?: boolean; read_name?: string }[]
     errors: { file: string; error: string }[]
   } | null>(null)
   const scanInputRef = useRef<HTMLInputElement>(null)
@@ -64,36 +64,29 @@ export default function ExamDetailPage() {
   const pickScanFile = (file: File) => {
     setScanFile(file)
     setScanResult(null)
-    setScanUnidentified(null)
-    setScanManualStudent(0)
     const reader = new FileReader()
     reader.onload = (e) => setScanPreview(e.target?.result as string)
     reader.readAsDataURL(file)
   }
 
-  const doUploadScan = async (studentId?: number) => {
+  const doUploadScan = async () => {
     if (!scanFile || !exam) return
     setScanUploading(true)
     try {
-      const r = await submissionsApi.professorUploadScan(exam.id, scanFile, studentId)
-      const student = r.data.identified_student
+      const r = await submissionsApi.professorUploadScan(exam.id, scanFile)
+      const failed = r.data.identification_failed
       setScanResult({
-        studentName: student?.name ?? 'Desconhecido',
+        studentName: r.data.identified_student?.name ?? 'Não identificado',
         method: r.data.identification_method,
         confidence: r.data.identification_confidence,
+        identificationFailed: failed,
+        readName: r.data.read_name,
       })
-      setScanUnidentified(null)
       setScanFile(null)
       setScanPreview(null)
-      toast.success(`Prova enviada para correção — ${student?.name}`)
+      toast.success(failed ? 'Prova recebida — aguardando identificação do aluno' : `Prova enviada para correção — ${r.data.identified_student?.name}`)
     } catch (err: any) {
-      const detail = err.response?.data?.detail
-      if (err.response?.status === 422 && detail?.message) {
-        setScanUnidentified({ readName: detail.read_name })
-        toast.error('Não foi possível identificar o aluno automaticamente')
-      } else {
-        toast.error(detail || 'Erro ao enviar scan')
-      }
+      toast.error(err.response?.data?.detail || 'Erro ao enviar scan')
     } finally {
       setScanUploading(false)
     }
@@ -286,46 +279,22 @@ export default function ExamDetailPage() {
                   <p className="text-xs text-prova-ink-400">{(scanFile.size / 1024 / 1024).toFixed(2)} MB</p>
                   <button
                     className="text-xs text-prova-ink-400 hover:text-prova-danger mt-1"
-                    onClick={() => { setScanFile(null); setScanPreview(null); setScanUnidentified(null); setScanResult(null) }}
+                    onClick={() => { setScanFile(null); setScanPreview(null); setScanResult(null) }}
                   >
                     Remover
                   </button>
                 </div>
               </div>
 
-              {/* Unidentified — manual selector */}
-              {scanUnidentified && (
+              {scanResult && scanResult.identificationFailed && (
                 <div className="bg-prova-amber-soft border border-prova-amber-soft rounded-lg p-4 space-y-3">
                   <p className="text-sm text-prova-warning font-medium">
-                    Não foi possível identificar o aluno automaticamente.
-                    {scanUnidentified.readName && (
-                      <span className="text-prova-ink-500"> (nome lido: "{scanUnidentified.readName}")</span>
-                    )}
+                    Prova recebida — aluno não identificado automaticamente. A correção ficará pendente para revisão.
                   </p>
-                  <div className="flex gap-2">
-                    <select
-                      className="input flex-1"
-                      value={scanManualStudent}
-                      onChange={(e) => setScanManualStudent(+e.target.value)}
-                    >
-                      <option value={0}>Selecionar aluno...</option>
-                      {students.map(s => (
-                        <option key={s.id} value={s.id}>{s.name}</option>
-                      ))}
-                    </select>
-                    <button
-                      className="btn-primary"
-                      disabled={!scanManualStudent || scanUploading}
-                      onClick={() => doUploadScan(scanManualStudent)}
-                    >
-                      {scanUploading ? 'Enviando...' : 'Enviar'}
-                    </button>
-                  </div>
                 </div>
               )}
 
-              {/* Normal upload button */}
-              {!scanUnidentified && (
+              {!scanResult || !scanResult.identificationFailed ? (
                 <button
                   className="btn-primary w-full"
                   disabled={scanUploading}
@@ -333,12 +302,12 @@ export default function ExamDetailPage() {
                 >
                   {scanUploading ? 'Identificando e enviando...' : 'Identificar aluno e enviar para correção'}
                 </button>
-              )}
+              ) : null}
             </div>
           )}
 
           {/* Success result */}
-          {scanResult && (
+          {scanResult && !scanResult.identificationFailed && (
             <div className="mt-4 bg-prova-success-soft border border-prova-success-soft rounded-lg p-4">
               <p className="text-sm text-prova-success font-medium">Prova enviada com sucesso</p>
               <p className="text-sm text-prova-ink-700 mt-1">
@@ -364,24 +333,30 @@ export default function ExamDetailPage() {
                   <p className="font-medium">Processados:</p>
                   {zipResult.processed.map((p, pi) => (
                     <div key={pi} className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-prova-success-soft shrink-0"></span>
-                      <span className="font-medium">{p.student_name}</span>
+                      <span className="w-3 h-3 rounded-full shrink-0"
+                        className={p.identification_failed ? 'bg-prova-amber-soft' : 'bg-prova-success-soft'}></span>
+                      <span className="font-medium">{p.student_name ?? 'Não identificado'}</span>
                       {p.qr_code && (
                         <span className="text-prova-ink-500 text-xs">QR: {p.qr_code}</span>
                       )}
                       {p.identification_method && (
                         <span className="text-prova-ink-500 text-xs">({methodLabel(p.identification_method)})</span>
                       )}
+                      {p.identification_failed && (
+                        <span className="text-prova-warning text-xs">pendente</span>
+                      )}
                     </div>
                   ))}
-                  <p className="font-medium mt-2">Erros:</p>
-                  {zipResult.errors.map((e, ei) => (
-                    <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
-                  ))}
+                  {zipResult.errors.length > 0 && (
+                    <p className="font-medium mt-2">Erros:</p>
+                    {zipResult.errors.map((e, ei) => (
+                      <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
+                    ))}
+                  )}
                 </div>
               )}
               {zipResult.errors.length === 0 && zipResult.processed.length > 0 && (
-                <p className="text-xs text-prova-ink-400 mt-1">Todas as provas identificadas e enviadas para correção.</p>
+                <p className="text-xs text-prova-ink-400 mt-1">Todas as provas foram recebidas. As não identificadas ficarão pendentes para revisão.</p>
               )}
               <button
                 className="btn-secondary btn-sm mt-2"
