@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import Layout from './components/Layout'
+import PublicLayout from './components/PublicLayout'
 import FeedbackWidget from './components/FeedbackWidget'
 import { publicRoutes } from './publicRoutes'
 import EstilosPage from './pages/EstilosPage'
@@ -106,7 +107,9 @@ function AppRoutes() {
         <Route path="/esqueci-senha" element={<Navigate to="/recuperar-senha" replace />} />
         {/* Fase 1: página interna de guia de estilo */}
         <Route path="/dev/estilos" element={<EstilosPage />} />
-        {publicRoutes()}
+        <Route element={<PublicLayout />}>
+          {publicRoutes()}
+        </Route>
         <Route path="/painel" element={<RootRoute><Layout /></RootRoute>}>
           <Route index element={<DashboardPage />} />
           <Route path="professors" element={<ProfessorsPage />} />
