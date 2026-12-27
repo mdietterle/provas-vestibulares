@@ -5,7 +5,7 @@ import os
 import statistics
 import uuid
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
@@ -928,13 +928,37 @@ async def professor_upload_scan(
     exam = db.get(Exam, exam_id)
     _assert_exam_manage_access(db, exam, current_user)
 
-    allowed = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
+    allowed = {"image/jpeg", "image/png", "image/webp", "application/pdf", "application/zip"}
     if file.content_type not in allowed:
-        raise HTTPException(400, "Formato inválido. Envie JPEG, PNG, WebP ou PDF.")
+        raise HTTPException(400, "Formato inválido. Envie JPEG, PNG, WebP, PDF ou ZIP.")
 
     content = await file.read()
     if len(content) > 20 * 1024 * 1024:
         raise HTTPException(400, "Arquivo muito grande. Limite: 20 MB.")
+
+    # ZIP: processar cada imagem dentro do arquivo compactado
+    if file.content_type == "application/zip" or (file.filename or "").lower().endswith(".zip"):
+        return await _process_scan_zip(exam_id, content, file.filename or "provas.zip", db, current_user, background_tasks)
+
+    # Arquivo único: identificar aluno via QR code e corrigir
+    return await _process_single_scan(
+        exam_id, content, file.filename or "scan.jpg", student_id, db, current_user, background_tasks
+    )
+
+
+async def _process_single_scan(
+    exam_id: int,
+    content: bytes,
+    filename: str,
+    student_id: int,
+    db: Session,
+    current_user: User,
+    background_tasks: BackgroundTasks,
+):
+    from app.models import StudentClass
+    from app.services.scan_corrector import identify_student_from_scan
+
+    exam = db.get(Exam, exam_id)
 
     # Fetch enrolled students for identification / validation
     enrolled_ids = [
@@ -945,6 +969,7 @@ async def professor_upload_scan(
 
     resolved_student_id = student_id if student_id else None
     identification: dict = {}
+    qr_text: Optional[str] = None
 
     if not resolved_student_id:
         from app.services.scan_corrector import ollama_vision_available
@@ -952,6 +977,7 @@ async def professor_upload_scan(
             raise HTTPException(503, "GROQ_API_KEY não configurada. Selecione o aluno manualmente.")
         identification = identify_student_from_scan(content, exam_id, enrolled_students)
         resolved_student_id = identification.get("student_id")
+        qr_text = identification.get("qr_text")
 
         if not resolved_student_id:
             # Return 422 so frontend can ask professor to select manually
@@ -969,9 +995,9 @@ async def professor_upload_scan(
         raise HTTPException(400, "Aluno não matriculado nesta turma.")
 
     # Save file
-    ext = (file.filename or "scan.jpg").rsplit(".", 1)[-1].lower()
-    filename = f"{uuid.uuid4().hex}.{ext}"
-    file_path = os.path.join(SCANS_DIR, filename)
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "jpg"
+    saved_name = f"{uuid.uuid4().hex}.{ext}"
+    file_path = os.path.join(SCANS_DIR, saved_name)
     with open(file_path, "wb") as f:
         f.write(content)
 
@@ -985,7 +1011,8 @@ async def professor_upload_scan(
             old_path = os.path.join(SCANS_DIR, sub.scan_file)
             if os.path.exists(old_path):
                 os.remove(old_path)
-        sub.scan_file = filename
+        sub.scan_file = saved_name
+        sub.qr_code = qr_text
         sub.status = SubmissionStatus.CORRECTING
         sub.correcting_since = datetime.utcnow()
     else:
@@ -994,7 +1021,8 @@ async def professor_upload_scan(
             student_id=resolved_student_id,
             status=SubmissionStatus.CORRECTING,
             correcting_since=datetime.utcnow(),
-            scan_file=filename,
+            scan_file=saved_name,
+            qr_code=qr_text,
         )
         db.add(sub)
 
@@ -1010,6 +1038,127 @@ async def professor_upload_scan(
         "identified_student": identification.get("student_name") or sub.student.name,
         "identification_method": identification.get("method", "manual"),
         "identification_confidence": identification.get("confidence", "high"),
+    }
+
+
+async def _process_scan_zip(
+    exam_id: int,
+    content: bytes,
+    filename: str,
+    db: Session,
+    current_user: User,
+    background_tasks: BackgroundTasks,
+):
+    """Descompacta um ZIP e processa cada imagem/PDF dentro como uma prova digitalizada."""
+    import zipfile
+    import io as _io
+
+    exam = db.get(Exam, exam_id)
+
+    # Fetch enrolled students for identification / validation
+    from app.models import StudentClass
+    enrolled_ids = [
+        r[0] for r in
+        db.query(StudentClass.student_id).filter(StudentClass.class_id == exam.class_id).all()
+    ]
+    enrolled_students = db.query(User).filter(User.id.in_(enrolled_ids)).all()
+
+    from app.services.scan_corrector import identify_student_from_scan
+
+    results: list[dict] = []
+    errors: list[dict] = []
+
+    try:
+        zf = zipfile.ZipFile(_io.BytesIO(content))
+    except zipfile.BadZipFile:
+        raise HTTPException(400, "Arquivo ZIP inválido ou corrompido.")
+
+    image_exts = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
+
+    for info in zf.infolist():
+        if info.is_dir():
+            continue
+        name = info.filename
+        ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+        if ext not in image_exts:
+            continue
+
+        try:
+            file_bytes = zf.read(info)
+            if len(file_bytes) > 20 * 1024 * 1024:
+                errors.append({"file": name, "error": "Arquivo excede 20 MB"})
+                continue
+
+            # Identificar aluno via QR code
+            identification = identify_student_from_scan(file_bytes, exam_id, enrolled_students)
+            resolved_student_id = identification.get("student_id")
+            qr_text = identification.get("qr_text")
+
+            if not resolved_student_id:
+                errors.append({
+                    "file": name,
+                    "error": "Não foi possível identificar o aluno automaticamente.",
+                    "read_name": identification.get("read_name") or identification.get("student_name"),
+                    "method": identification.get("method"),
+                })
+                continue
+
+            if resolved_student_id not in enrolled_ids:
+                errors.append({"file": name, "error": "Aluno não matriculado nesta turma."})
+                continue
+
+            # Salvar arquivo extraído
+            saved_name = f"{uuid.uuid4().hex}.{ext}"
+            file_path = os.path.join(SCANS_DIR, saved_name)
+            with open(file_path, "wb") as f:
+                f.write(file_bytes)
+
+            # Criar ou substituir submissão
+            sub = db.query(ExamSubmission).filter_by(exam_id=exam_id, student_id=resolved_student_id).first()
+            if sub and sub.status == SubmissionStatus.RELEASED:
+                errors.append({"file": name, "error": "Nota já liberada para este aluno."})
+                continue
+
+            if sub:
+                if sub.scan_file:
+                    old_path = os.path.join(SCANS_DIR, sub.scan_file)
+                    if os.path.exists(old_path):
+                        os.remove(old_path)
+                sub.scan_file = saved_name
+                sub.qr_code = qr_text
+                sub.status = SubmissionStatus.CORRECTING
+                sub.correcting_since = datetime.utcnow()
+            else:
+                sub = ExamSubmission(
+                    exam_id=exam_id,
+                    student_id=resolved_student_id,
+                    status=SubmissionStatus.CORRECTING,
+                    correcting_since=datetime.utcnow(),
+                    scan_file=saved_name,
+                    qr_code=qr_text,
+                )
+                db.add(sub)
+
+            db.commit()
+            db.refresh(sub)
+            background_tasks.add_task(_do_scan_correct, sub.id, file_path)
+
+            results.append({
+                "file": name,
+                "submission_id": sub.id,
+                "student_id": sub.student_id,
+                "student_name": sub.student.name,
+                "qr_code": qr_text,
+                "identification_method": identification.get("method", "manual"),
+                "identification_confidence": identification.get("confidence", "high"),
+            })
+        except Exception as e:
+            errors.append({"file": name, "error": str(e)})
+
+    return {
+        "message": f"Processados {len(results)} de {len(results) + len(errors)} arquivos do ZIP.",
+        "processed": results,
+        "errors": errors,
     }
 
 

@@ -31,6 +31,7 @@ def run_migrations() -> None:
         )""",
         "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS scan_file VARCHAR(500)",
         "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS correcting_since TIMESTAMP",
+        "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS qr_code VARCHAR(200)",
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT",
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP",
         """CREATE TABLE IF NOT EXISTS enem_questions (

@@ -34,6 +34,11 @@ export default function ExamDetailPage() {
   } | null>(null)
   const [scanUnidentified, setScanUnidentified] = useState<{ readName?: string } | null>(null)
   const [scanManualStudent, setScanManualStudent] = useState(0)
+  const [zipResult, setZipResult] = useState<{
+    message: string
+    processed: { file: string; student_name: string; qr_code?: string | null; identification_method: string; identification_confidence: string }[]
+    errors: { file: string; error: string }[]
+  } | null>(null)
   const scanInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -89,6 +94,22 @@ export default function ExamDetailPage() {
       } else {
         toast.error(detail || 'Erro ao enviar scan')
       }
+    } finally {
+      setScanUploading(false)
+    }
+  }
+
+  const doUploadZip = async () => {
+    if (!scanFile || !exam) return
+    setScanUploading(true)
+    try {
+      const r = await submissionsApi.professorUploadScanZip(exam.id, scanFile)
+      setZipResult(r.data)
+      setScanFile(null)
+      setScanPreview(null)
+      toast.success(r.data.message)
+    } catch (err: any) {
+      toast.error(err.response?.data?.detail || 'Erro ao processar ZIP')
     } finally {
       setScanUploading(false)
     }
@@ -244,12 +265,12 @@ export default function ExamDetailPage() {
               <input
                 ref={scanInputRef}
                 type="file"
-                accept="image/*,application/pdf"
+                accept="image/*,application/pdf,application/zip"
                 className="hidden"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) pickScanFile(f) }}
               />
-              <p className="text-prova-ink-500 text-sm">Arraste uma imagem ou clique para selecionar</p>
-              <p className="text-prova-ink-400 text-xs mt-1">JPG, PNG, PDF — máx. 20 MB</p>
+              <p className="text-prova-ink-500 text-sm">Arraste uma imagem, PDF ou ZIP, ou clique para selecionar</p>
+              <p className="text-prova-ink-400 text-xs mt-1">JPG, PNG, PDF, ZIP — máx. 20 MB</p>
             </div>
           )}
 
@@ -329,6 +350,42 @@ export default function ExamDetailPage() {
               <button
                 className="btn-secondary btn-sm mt-2"
                 onClick={() => setScanResult(null)}
+              >
+                Enviar outra prova
+              </button>
+            </div>
+          )}
+
+          {zipResult && (
+            <div className="mt-4 bg-prova-info-soft border border-prova-info-soft rounded-lg p-4">
+              <p className="text-sm text-prova-info font-medium">{zipResult.message}</p>
+              {zipResult.processed.length > 0 && (
+                <div className="mt-2 space-y-2 max-h-40 overflow-y-auto text-xs">
+                  <p className="font-medium">Processados:</p>
+                  {zipResult.processed.map((p, pi) => (
+                    <div key={pi} className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-prova-success-soft shrink-0"></span>
+                      <span className="font-medium">{p.student_name}</span>
+                      {p.qr_code && (
+                        <span className="text-prova-ink-500 text-xs">QR: {p.qr_code}</span>
+                      )}
+                      {p.identification_method && (
+                        <span className="text-prova-ink-500 text-xs">({methodLabel(p.identification_method)})</span>
+                      )}
+                    </div>
+                  ))}
+                  <p className="font-medium mt-2">Erros:</p>
+                  {zipResult.errors.map((e, ei) => (
+                    <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
+                  ))}
+                </div>
+              )}
+              {zipResult.errors.length === 0 && zipResult.processed.length > 0 && (
+                <p className="text-xs text-prova-ink-400 mt-1">Todas as provas identificadas e enviadas para correção.</p>
+              )}
+              <button
+                className="btn-secondary btn-sm mt-2"
+                onClick={() => setZipResult(null)}
               >
                 Enviar outra prova
               </button>

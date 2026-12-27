@@ -299,6 +299,9 @@ class ExamSubmission(Base):
     total_score: Mapped[Optional[float]] = mapped_column(nullable=True)
     submitted_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     scan_file: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    # Texto do QR code lido da prova digitalizada (formato EXAM:<id>:STUDENT:<id>),
+    # usado para identificar a prova e o aluno na correção automática.
+    qr_code: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
     # Marca quando o status virou CORRECTING pela última vez. Serve só pra distinguir
     # "rodando agora" de "travado há muito tempo" na UI — não é atualizado em nenhuma
     # outra transição de status.
