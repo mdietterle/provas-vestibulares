@@ -120,10 +120,10 @@ export default function SubscriptionPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-2xl font-bold text-[#1E293B] dark:text-[#e1e2ec] flex items-center gap-2">
+        <h1 className="font-display text-2xl font-bold text-prova-ink-900 dark:text-prova-ink-100 flex items-center gap-2">
           <CreditCard className="w-6 h-6" /> Assinatura
         </h1>
-        <p className="text-[#64748B] dark:text-slate-300 mt-1">
+        <p className="text-prova-ink-500 dark:text-prova-ink-400 mt-1">
           Gerencie o plano da sua instituição e compre créditos avulsos de IA.
         </p>
       </div>
@@ -131,20 +131,20 @@ export default function SubscriptionPage() {
       {status && (
         <div className="card flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-sm text-[#64748B] dark:text-slate-300">Plano atual</p>
-            <p className="text-lg font-bold text-[#1E293B] dark:text-[#e1e2ec] capitalize">{currentPlan || 'Basic'}</p>
+            <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">Plano atual</p>
+            <p className="text-lg font-bold text-prova-ink-900 dark:text-prova-ink-100 capitalize">{currentPlan || 'Basic'}</p>
             {status.stripe_subscription_status && (
-              <p className="text-xs text-[#9ca3af] dark:text-[#908fa0]">Status: {status.stripe_subscription_status}</p>
+              <p className="text-xs text-prova-ink-400 dark:text-prova-ink-400">Status: {status.stripe_subscription_status}</p>
             )}
           </div>
           <div className="space-y-1">
-            <p className="text-sm text-[#64748B] dark:text-slate-300">Créditos avulsos disponíveis</p>
-            <p className="text-lg font-bold text-[#1E293B] dark:text-[#e1e2ec]">{status.credits_balance}</p>
+            <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">Créditos avulsos disponíveis</p>
+            <p className="text-lg font-bold text-prova-ink-900 dark:text-prova-ink-100">{status.credits_balance}</p>
           </div>
           <button
             onClick={handlePortal}
             disabled={actionLoading === 'portal'}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-sm font-semibold text-[#1E293B] dark:text-[#e1e2ec] hover:bg-[#f7f8fc] dark:hover:bg-[#1e2d4a] disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-prova-line dark:border-prova-line text-sm font-semibold text-prova-ink-900 dark:text-prova-ink-100 hover:bg-prova-primary-soft/50 dark:hover:bg-prova-surface-muted disabled:opacity-50"
           >
             {actionLoading === 'portal' ? <Loader2 className="w-4 h-4 animate-spin" /> : <ExternalLink className="w-4 h-4" />}
             Gerenciar assinatura
@@ -158,19 +158,19 @@ export default function SubscriptionPage() {
           return (
             <div
               key={plan.key}
-              className={`rounded-2xl border p-6 flex flex-col gap-4 bg-white dark:bg-[#1d1f27] ${
-                isCurrent ? 'border-[#f59e0b] ring-2 ring-[#e9ddff] dark:ring-[#3a2166]' : 'border-[#E2E8F0] dark:border-[#464554]'
+              className={`rounded-2xl border p-6 flex flex-col gap-4 bg-prova-surface dark:bg-prova-surface-muted ${
+                isCurrent ? 'border-prova-amber-600 ring-2 ring-prova-primary-soft dark:ring-prova-surface-muted' : 'border-prova-line dark:border-prova-line'
               }`}
             >
               <div>
-                <p className="font-display text-lg font-bold text-[#1E293B] dark:text-[#e1e2ec]">{plan.label}</p>
-                <p className="text-2xl font-bold text-[#1E293B] dark:text-[#e1e2ec] mt-1">{plan.price}</p>
-                <p className="text-sm text-[#64748B] dark:text-slate-300">{plan.seat}</p>
+                <p className="font-display text-lg font-bold text-prova-ink-900 dark:text-prova-ink-100">{plan.label}</p>
+                <p className="text-2xl font-bold text-prova-ink-900 dark:text-prova-ink-100 mt-1">{plan.price}</p>
+                <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">{plan.seat}</p>
               </div>
               <ul className="space-y-2 flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[#334155] dark:text-[#e1e2ec]">
-                    <Check className="w-4 h-4 text-[#27c38a] shrink-0 mt-0.5" /> {f}
+                  <li key={f} className="flex items-start gap-2 text-sm text-prova-ink-700 dark:text-prova-ink-100">
+                    <Check className="w-4 h-4 text-prova-success shrink-0 mt-0.5" /> {f}
                   </li>
                 ))}
               </ul>
@@ -179,8 +179,8 @@ export default function SubscriptionPage() {
                 disabled={isCurrent || actionLoading === `plan-${plan.key}`}
                 className={`w-full py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   isCurrent
-                    ? 'bg-[#eef1fb] dark:bg-[#464554] text-[#9ca3af] dark:text-[#908fa0] cursor-default'
-                    : 'bg-[#f59e0b] text-white hover:bg-[slate-700] disabled:opacity-50'
+                    ? 'bg-prova-surface-muted dark:bg-prova-surface-muted text-prova-ink-400 dark:text-prova-ink-400 cursor-default'
+                    : 'bg-prova-amber-600 text-white hover:bg-prova-warning disabled:opacity-50'
                 }`}
               >
                 {actionLoading === `plan-${plan.key}` ? (
@@ -200,19 +200,19 @@ export default function SubscriptionPage() {
 
       <div className="card space-y-4">
         <div>
-          <p className="font-display text-lg font-bold text-[#1E293B] dark:text-[#e1e2ec]">Pacotes de créditos avulsos de IA</p>
-          <p className="text-sm text-[#64748B] dark:text-slate-300 mt-1">
+          <p className="font-display text-lg font-bold text-prova-ink-900 dark:text-prova-ink-100">Pacotes de créditos avulsos de IA</p>
+          <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400 mt-1">
             Usados automaticamente quando a cota mensal do plano é excedida.
           </p>
         </div>
         <div className="grid sm:grid-cols-3 gap-3">
           {PACKS.map((pack) => (
-            <div key={pack.key} className="rounded-xl border border-[#E2E8F0] dark:border-[#464554] p-4 flex flex-col gap-3">
-              <p className="text-sm font-semibold text-[#1E293B] dark:text-[#e1e2ec] flex-1">{pack.label}</p>
+            <div key={pack.key} className="rounded-xl border border-prova-line dark:border-prova-line p-4 flex flex-col gap-3">
+              <p className="text-sm font-semibold text-prova-ink-900 dark:text-prova-ink-100 flex-1">{pack.label}</p>
               <button
                 onClick={() => handleBuyCredits(pack.key)}
                 disabled={actionLoading === `credits-${pack.key}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-sm font-semibold hover:bg-[#182c45] disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-prova-ink-900 text-white text-sm font-semibold hover:bg-prova-ink-700 disabled:opacity-50"
               >
                 {actionLoading === `credits-${pack.key}` && <Loader2 className="w-4 h-4 animate-spin" />}
                 Comprar — {pack.price}

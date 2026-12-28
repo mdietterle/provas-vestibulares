@@ -283,10 +283,11 @@ class ExamVestibularQuestion(Base):
 
 
 class SubmissionStatus(str, PyEnum):
-    PENDING = "pending"       # aluno entregou, aguardando correção
-    CORRECTING = "correcting" # correção em andamento
-    DONE = "done"             # corrigido, aguardando professor disponibilizar
-    RELEASED = "released"     # nota visível ao aluno
+    PENDING = "pending"                    # aluno entregou, aguardando correção
+    PENDING_IDENTIFICATION = "pending_identification"  # prova recebida, aluno ainda não identificado
+    CORRECTING = "correcting"              # correção em andamento
+    DONE = "done"                          # corrigido, aguardando professor disponibilizar
+    RELEASED = "released"                  # nota visível ao aluno
 
 
 class ExamSubmission(Base):
@@ -294,11 +295,14 @@ class ExamSubmission(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     exam_id: Mapped[int] = mapped_column(ForeignKey("exams.id"), nullable=False)
-    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    student_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id"), nullable=True)
     status: Mapped[SubmissionStatus] = mapped_column(Enum(SubmissionStatus), default=SubmissionStatus.PENDING)
     total_score: Mapped[Optional[float]] = mapped_column(nullable=True)
     submitted_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     scan_file: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    # Texto do QR code lido da prova digitalizada (formato EXAM:<id>:STUDENT:<id>),
+    # usado para identificar a prova e o aluno na correção automática.
+    qr_code: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
     # Marca quando o status virou CORRECTING pela última vez. Serve só pra distinguir
     # "rodando agora" de "travado há muito tempo" na UI — não é atualizado em nenhuma
     # outra transição de status.

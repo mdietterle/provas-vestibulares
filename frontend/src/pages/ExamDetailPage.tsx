@@ -31,9 +31,14 @@ export default function ExamDetailPage() {
     studentName: string
     method: string
     confidence: string
+    identificationFailed?: boolean
+    readName?: string
   } | null>(null)
-  const [scanUnidentified, setScanUnidentified] = useState<{ readName?: string } | null>(null)
-  const [scanManualStudent, setScanManualStudent] = useState(0)
+  const [zipResult, setZipResult] = useState<{
+    message: string
+    processed: { file: string; student_name: string | null; qr_code?: string | null; identification_method: string; identification_confidence: string; identification_failed?: boolean; read_name?: string }[]
+    errors: { file: string; error: string }[]
+  } | null>(null)
   const scanInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -45,43 +50,59 @@ export default function ExamDetailPage() {
           classesApi.listStudents(r.data.class_.id).then(s => setStudents(s.data))
         }
       })
-      .catch(() => { toast.error('Prova não encontrada'); navigate('/exams') })
+      .catch((err) => {
+        if (err.response?.status === 404) {
+          toast.error('Prova não encontrada')
+          navigate('/exams')
+        } else {
+          toast.error('Erro ao carregar a prova. Tente novamente.')
+        }
+      })
       .finally(() => setLoading(false))
   }, [id])
 
   const pickScanFile = (file: File) => {
     setScanFile(file)
     setScanResult(null)
-    setScanUnidentified(null)
-    setScanManualStudent(0)
     const reader = new FileReader()
     reader.onload = (e) => setScanPreview(e.target?.result as string)
     reader.readAsDataURL(file)
   }
 
-  const doUploadScan = async (studentId?: number) => {
+  const doUploadScan = async () => {
     if (!scanFile || !exam) return
     setScanUploading(true)
     try {
-      const r = await submissionsApi.professorUploadScan(exam.id, scanFile, studentId)
-      const student = r.data.identified_student
+      const r = await submissionsApi.professorUploadScan(exam.id, scanFile)
+      const failed = r.data.identification_failed
       setScanResult({
-        studentName: student?.name ?? 'Desconhecido',
+        studentName: r.data.identified_student?.name ?? 'Não identificado',
         method: r.data.identification_method,
         confidence: r.data.identification_confidence,
+        identificationFailed: failed,
+        readName: r.data.read_name,
       })
-      setScanUnidentified(null)
       setScanFile(null)
       setScanPreview(null)
-      toast.success(`Prova enviada para correção — ${student?.name}`)
+      toast.success(failed ? 'Prova recebida — aguardando identificação do aluno' : `Prova enviada para correção — ${r.data.identified_student?.name}`)
     } catch (err: any) {
-      const detail = err.response?.data?.detail
-      if (err.response?.status === 422 && detail?.message) {
-        setScanUnidentified({ readName: detail.read_name })
-        toast.error('Não foi possível identificar o aluno automaticamente')
-      } else {
-        toast.error(detail || 'Erro ao enviar scan')
-      }
+      toast.error(err.response?.data?.detail || 'Erro ao enviar scan')
+    } finally {
+      setScanUploading(false)
+    }
+  }
+
+  const doUploadZip = async () => {
+    if (!scanFile || !exam) return
+    setScanUploading(true)
+    try {
+      const r = await submissionsApi.professorUploadScanZip(exam.id, scanFile)
+      setZipResult(r.data)
+      setScanFile(null)
+      setScanPreview(null)
+      toast.success(r.data.message)
+    } catch (err: any) {
+      toast.error(err.response?.data?.detail || 'Erro ao processar ZIP')
     } finally {
       setScanUploading(false)
     }
@@ -133,14 +154,14 @@ export default function ExamDetailPage() {
 
       <div className="card mb-6">
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div><span className="text-gray-500">Matéria:</span> <span className="font-medium">{exam.subject?.name ?? "—"}</span></div>
-          <div><span className="text-gray-500">Turma:</span> <span className="font-medium">{exam.class_?.name ?? "—"} — {exam.class_?.year ?? ""}</span></div>
-          <div><span className="text-gray-500">Professor:</span> <span className="font-medium">{exam.professor?.name ?? "—"}</span></div>
-          <div><span className="text-gray-500">Total:</span> <span className="font-medium">{totalPoints} pontos</span></div>
+          <div><span className="text-prova-ink-500">Matéria:</span> <span className="font-medium">{exam.subject?.name ?? "—"}</span></div>
+          <div><span className="text-prova-ink-500">Turma:</span> <span className="font-medium">{exam.class_?.name ?? "—"} — {exam.class_?.year ?? ""}</span></div>
+          <div><span className="text-prova-ink-500">Professor:</span> <span className="font-medium">{exam.professor?.name ?? "—"}</span></div>
+          <div><span className="text-prova-ink-500">Total:</span> <span className="font-medium">{totalPoints} pontos</span></div>
         </div>
         {exam.instructions && (
           <div className="mt-4 pt-4 border-t">
-            <p className="text-sm text-gray-600"><span className="font-medium">Instruções:</span> {exam.instructions}</p>
+            <p className="text-sm text-prova-ink-700"><span className="font-medium">Instruções:</span> {exam.instructions}</p>
           </div>
         )}
       </div>
@@ -152,20 +173,20 @@ export default function ExamDetailPage() {
             <div key={eq.id} className="card">
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">
+                  <span className="w-8 h-8 bg-prova-primary-soft text-prova-primary rounded-full flex items-center justify-center text-sm font-bold shrink-0">
                     {i + 1}
                   </span>
                   <div className="flex gap-1.5 flex-wrap">
-                    <span className="badge bg-gray-100 text-gray-600 text-xs">{TYPE_LABELS[q.question_type]}</span>
+                    <span className="badge bg-prova-surface-muted text-prova-ink-500 text-xs">{TYPE_LABELS[q.question_type]}</span>
                     {q.difficulty && (
-                      <span className="badge bg-yellow-100 text-yellow-700 text-xs">{q.difficulty}</span>
+                      <span className="badge bg-prova-amber-soft text-prova-warning text-xs">{q.difficulty}</span>
                     )}
                     {q.is_public && (
-                      <span className="badge bg-green-100 text-green-700 text-xs">Pública</span>
+                      <span className="badge bg-prova-success-soft text-prova-success text-xs">Pública</span>
                     )}
                   </div>
                 </div>
-                <span className="text-sm text-gray-500 shrink-0">{eq.points} pts</span>
+                <span className="text-sm text-prova-ink-500 shrink-0">{eq.points} pts</span>
               </div>
 
               {(q as any).image_base64 && (
@@ -173,11 +194,11 @@ export default function ExamDetailPage() {
                   src={resolveImageSrc((q as any).image_base64)}
                   alt="Imagem da questão"
                   className="mb-4 rounded-lg border max-h-48 object-contain"
-                  style={{ borderColor: '#E2E8F0' }}
+                  style={{ borderColor: 'var(--color-prova-line)' }}
                 />
               )}
 
-              <div className="rich-statement text-gray-900 mb-4" dangerouslySetInnerHTML={{ __html: q.statement }} />
+              <div className="rich-statement text-prova-ink-900 mb-4" dangerouslySetInnerHTML={{ __html: q.statement }} />
 
               {q.options.length > 0 && (
                 <div className="space-y-2">
@@ -185,16 +206,16 @@ export default function ExamDetailPage() {
                     <div key={opt.id}
                       className={`flex items-start gap-3 p-3 rounded-lg border text-sm ${
                         user?.role !== 'student' && opt.is_correct
-                          ? 'bg-green-50 border-green-200 text-green-800'
-                          : 'border-gray-200'
+                          ? 'bg-prova-success-soft border-prova-success-soft text-prova-success'
+                          : 'border-prova-line'
                       }`}>
                       <span className="w-5 h-5 border-2 rounded-full shrink-0 mt-0.5 flex items-center justify-center
-                        border-gray-300 text-xs font-bold">
+                        border-prova-line text-xs font-bold">
                         {String.fromCharCode(65 + oi)}
                       </span>
                       <span>{opt.text}</span>
                       {user?.role !== 'student' && opt.is_correct && (
-                        <span className="ml-auto text-green-600 font-medium">✓ Correta</span>
+                        <span className="ml-auto text-prova-success font-medium">✓ Correta</span>
                       )}
                     </div>
                   ))}
@@ -202,7 +223,7 @@ export default function ExamDetailPage() {
               )}
 
               {q.question_type === 'essay' && (
-                <div className="mt-3 border-2 border-dashed border-gray-200 rounded-lg p-4 text-gray-400 text-sm">
+                <div className="mt-3 border-2 border-dashed border-prova-line rounded-lg p-4 text-prova-ink-400 text-sm">
                   Espaço para resposta dissertativa
                 </div>
               )}
@@ -214,7 +235,7 @@ export default function ExamDetailPage() {
 {user?.role !== 'student' && (
         <div className="card mt-6">
           <h2 className="font-semibold mb-1">Upload de Provas Digitalizadas</h2>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-prova-ink-500 mb-4">
             Envie scans de provas recolhidas em sala. A IA identificará o aluno pelo QR code ou pelo nome e iniciará a correção automaticamente.
           </p>
 
@@ -222,7 +243,7 @@ export default function ExamDetailPage() {
           {!scanFile && (
             <div
               className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
-                scanDragging ? 'border-blue-400 bg-blue-50' : 'border-gray-300 hover:border-blue-300'
+                scanDragging ? 'border-prova-primary bg-prova-primary-soft' : 'border-prova-line hover:border-prova-primary'
               }`}
               onDragOver={(e) => { e.preventDefault(); setScanDragging(true) }}
               onDragLeave={() => setScanDragging(false)}
@@ -237,12 +258,12 @@ export default function ExamDetailPage() {
               <input
                 ref={scanInputRef}
                 type="file"
-                accept="image/*,application/pdf"
+                accept="image/*,application/pdf,application/zip"
                 className="hidden"
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) pickScanFile(f) }}
               />
-              <p className="text-gray-500 text-sm">Arraste uma imagem ou clique para selecionar</p>
-              <p className="text-gray-400 text-xs mt-1">JPG, PNG, PDF — máx. 20 MB</p>
+              <p className="text-prova-ink-500 text-sm">Arraste uma imagem, PDF ou ZIP, ou clique para selecionar</p>
+              <p className="text-prova-ink-400 text-xs mt-1">JPG, PNG, PDF, ZIP — máx. 20 MB</p>
             </div>
           )}
 
@@ -255,49 +276,25 @@ export default function ExamDetailPage() {
                 )}
                 <div className="flex-1">
                   <p className="text-sm font-medium">{scanFile.name}</p>
-                  <p className="text-xs text-gray-400">{(scanFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                  <p className="text-xs text-prova-ink-400">{(scanFile.size / 1024 / 1024).toFixed(2)} MB</p>
                   <button
-                    className="text-xs text-gray-400 hover:text-red-500 mt-1"
-                    onClick={() => { setScanFile(null); setScanPreview(null); setScanUnidentified(null); setScanResult(null) }}
+                    className="text-xs text-prova-ink-400 hover:text-prova-danger mt-1"
+                    onClick={() => { setScanFile(null); setScanPreview(null); setScanResult(null) }}
                   >
                     Remover
                   </button>
                 </div>
               </div>
 
-              {/* Unidentified — manual selector */}
-              {scanUnidentified && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 space-y-3">
-                  <p className="text-sm text-yellow-800 font-medium">
-                    Não foi possível identificar o aluno automaticamente.
-                    {scanUnidentified.readName && (
-                      <span className="text-gray-600"> (nome lido: "{scanUnidentified.readName}")</span>
-                    )}
+              {scanResult && scanResult.identificationFailed && (
+                <div className="bg-prova-amber-soft border border-prova-amber-soft rounded-lg p-4 space-y-3">
+                  <p className="text-sm text-prova-warning font-medium">
+                    Prova recebida — aluno não identificado automaticamente. A correção ficará pendente para revisão.
                   </p>
-                  <div className="flex gap-2">
-                    <select
-                      className="input flex-1"
-                      value={scanManualStudent}
-                      onChange={(e) => setScanManualStudent(+e.target.value)}
-                    >
-                      <option value={0}>Selecionar aluno...</option>
-                      {students.map(s => (
-                        <option key={s.id} value={s.id}>{s.name}</option>
-                      ))}
-                    </select>
-                    <button
-                      className="btn-primary"
-                      disabled={!scanManualStudent || scanUploading}
-                      onClick={() => doUploadScan(scanManualStudent)}
-                    >
-                      {scanUploading ? 'Enviando...' : 'Enviar'}
-                    </button>
-                  </div>
                 </div>
               )}
 
-              {/* Normal upload button */}
-              {!scanUnidentified && (
+              {!scanResult || !scanResult.identificationFailed ? (
                 <button
                   className="btn-primary w-full"
                   disabled={scanUploading}
@@ -305,23 +302,67 @@ export default function ExamDetailPage() {
                 >
                   {scanUploading ? 'Identificando e enviando...' : 'Identificar aluno e enviar para correção'}
                 </button>
-              )}
+              ) : null}
             </div>
           )}
 
           {/* Success result */}
-          {scanResult && (
-            <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
-              <p className="text-sm text-green-800 font-medium">Prova enviada com sucesso</p>
-              <p className="text-sm text-gray-600 mt-1">
+          {scanResult && !scanResult.identificationFailed && (
+            <div className="mt-4 bg-prova-success-soft border border-prova-success-soft rounded-lg p-4">
+              <p className="text-sm text-prova-success font-medium">Prova enviada com sucesso</p>
+              <p className="text-sm text-prova-ink-700 mt-1">
                 Aluno: <span className="font-medium">{scanResult.studentName}</span>
                 {' · '}Identificado por: <span className="font-medium">{methodLabel(scanResult.method)}</span>
                 {' · '}Confiança: <span className="font-medium">{scanResult.confidence}</span>
               </p>
-              <p className="text-xs text-gray-400 mt-1">A correção está sendo processada em segundo plano.</p>
+              <p className="text-xs text-prova-ink-400 mt-1">A correção está sendo processada em segundo plano.</p>
               <button
                 className="btn-secondary btn-sm mt-2"
                 onClick={() => setScanResult(null)}
+              >
+                Enviar outra prova
+              </button>
+            </div>
+          )}
+
+          {zipResult && (
+            <div className="mt-4 bg-prova-info-soft border border-prova-info-soft rounded-lg p-4">
+              <p className="text-sm text-prova-info font-medium">{zipResult.message}</p>
+              {zipResult.processed.length > 0 && (
+                <div className="mt-2 space-y-2 max-h-40 overflow-y-auto text-xs">
+                  <p className="font-medium">Processados:</p>
+                  {zipResult.processed.map((p, pi) => (
+                    <div key={pi} className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full shrink-0"
+                        className={p.identification_failed ? 'bg-prova-amber-soft' : 'bg-prova-success-soft'}></span>
+                      <span className="font-medium">{p.student_name ?? 'Não identificado'}</span>
+                      {p.qr_code && (
+                        <span className="text-prova-ink-500 text-xs">QR: {p.qr_code}</span>
+                      )}
+                      {p.identification_method && (
+                        <span className="text-prova-ink-500 text-xs">({methodLabel(p.identification_method)})</span>
+                      )}
+                      {p.identification_failed && (
+                        <span className="text-prova-warning text-xs">pendente</span>
+                      )}
+                    </div>
+                  ))}
+                  {zipResult.errors.length > 0 && (
+                    <>
+                      <p className="font-medium mt-2">Erros:</p>
+                      {zipResult.errors.map((e, ei) => (
+                        <div key={ei} className="text-prova-danger text-xs">{e.file}: {e.error}</div>
+                      ))}
+                    </>
+                  )}
+                </div>
+              )}
+              {zipResult.errors.length === 0 && zipResult.processed.length > 0 && (
+                <p className="text-xs text-prova-ink-400 mt-1">Todas as provas foram recebidas. As não identificadas ficarão pendentes para revisão.</p>
+              )}
+              <button
+                className="btn-secondary btn-sm mt-2"
+                onClick={() => setZipResult(null)}
               >
                 Enviar outra prova
               </button>

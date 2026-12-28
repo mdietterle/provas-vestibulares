@@ -5,9 +5,9 @@ import type {
 
 } from '../api'
 const PLAN_LABELS: Record<string, { label: string; color: string; bg: string }> = {
-  basic:      { label: 'Basic',      color: 'text-blue-700',   bg: 'bg-blue-50' },
-  pro:        { label: 'Pro',        color: 'text-slate-700', bg: 'bg-slate-50' },
-  enterprise: { label: 'Enterprise', color: 'text-emerald-700', bg: 'bg-emerald-50' },
+  basic:      { label: 'Basic',      color: 'text-prova-primary',   bg: 'bg-prova-primary-soft' },
+  pro:        { label: 'Pro',        color: 'text-prova-ink-700', bg: 'bg-prova-surface-soft' },
+  enterprise: { label: 'Enterprise', color: 'text-prova-success-700', bg: 'bg-prova-success-50' },
 }
 
 function fmt(n: number, decimals = 0) {
@@ -19,7 +19,7 @@ function fmtBrl(n: number) {
 }
 
 function Badge({ plan }: { plan: string }) {
-  const cfg = PLAN_LABELS[plan] ?? { label: plan, color: 'text-gray-700 dark:text-gray-300', bg: 'bg-gray-100' }
+  const cfg = PLAN_LABELS[plan] ?? { label: plan, color: 'text-prova-ink-700 dark:text-prova-ink-300', bg: 'bg-prova-surface-soft' }
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${cfg.bg} ${cfg.color}`}>
       {cfg.label}
@@ -29,8 +29,8 @@ function Badge({ plan }: { plan: string }) {
 
 function StatusBadge({ status }: { status: string }) {
   return status === 'ativo'
-    ? <span title="Aplicou provas nos últimos 30 dias" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Recente</span>
-    : <span title="Sem provas aplicadas nos últimos 30 dias" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700/40 dark:text-gray-300"><span className="w-1.5 h-1.5 rounded-full bg-gray-400" />Sem uso recente</span>
+    ? <span title="Aplicou provas nos últimos 30 dias" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-success-50 text-prova-success-700 dark:bg-prova-success-900/30 dark:text-prova-success-400"><span className="w-1.5 h-1.5 rounded-full bg-prova-success-500" />Recente</span>
+    : <span title="Sem provas aplicadas nos últimos 30 dias" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-prova-surface-soft text-prova-ink-500 dark:bg-prova-ink-700/40 dark:text-prova-ink-300"><span className="w-1.5 h-1.5 rounded-full bg-prova-ink-400" />Sem uso recente</span>
 }
 
 function MetricCard({
@@ -39,27 +39,27 @@ function MetricCard({
   title: string; value: string; sub?: string; trend?: string; trendUp?: boolean
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 flex flex-col gap-1 shadow-sm">
-      <span className="text-xs font-medium text-[#64748B] uppercase tracking-wide">{title}</span>
-      <span className="text-2xl font-bold text-[#1E293B]">{value}</span>
+    <div className="bg-white rounded-2xl border border-[prova-line] p-5 flex flex-col gap-1 shadow-sm">
+      <span className="text-xs font-medium text-[prova-ink-500] uppercase tracking-wide">{title}</span>
+      <span className="text-2xl font-bold text-[prova-ink-900]">{value}</span>
       {trend && (
-        <span className={`text-xs font-semibold flex items-center gap-1 ${trendUp ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
+        <span className={`text-xs font-semibold flex items-center gap-1 ${trendUp ? 'text-prova-success-600 dark:text-prova-success-400' : 'text-prova-danger-soft0 dark:text-prova-danger-soft'}`}>
           {trendUp ? '▲' : '▼'} {trend}
         </span>
       )}
-      {sub && <span className="text-xs text-[#64748B]">{sub}</span>}
+      {sub && <span className="text-xs text-[prova-ink-500]">{sub}</span>}
     </div>
   )
 }
 
-export function MiniBar({ value, max, color = 'bg-slate-600' }: { value: number; max: number; color?: string }) {
+export function MiniBar({ value, max, color = 'bg-prova-ink-500' }: { value: number; max: number; color?: string }) {
   const pct = max > 0 ? Math.round((value / max) * 100) : 0
   return (
     <div className="flex items-center gap-2">
-      <div className="flex-1 h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+      <div className="flex-1 h-1.5 bg-[prova-line] rounded-full overflow-hidden">
         <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="text-xs text-[#64748B] w-6 text-right">{pct}%</span>
+      <span className="text-xs text-[prova-ink-500] w-6 text-right">{pct}%</span>
     </div>
   )
 }
@@ -70,25 +70,25 @@ function GrowthChart({ data }: { data: GrowthPoint[] }) {
   const maxUsers = Math.max(...data.map(d => d.new_users), 1)
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
-      <h3 className="text-sm font-semibold text-[#1E293B] mb-4">Crescimento (últimos 6 meses)</h3>
+    <div className="bg-white rounded-2xl border border-[prova-line] p-5 shadow-sm">
+      <h3 className="text-sm font-semibold text-[prova-ink-900] mb-4">Crescimento (últimos 6 meses)</h3>
       <div className="flex gap-4 mb-3">
-        <span className="flex items-center gap-1.5 text-xs text-[#64748B]">
-          <span className="w-3 h-3 rounded bg-slate-600 inline-block" /> Novas instituições
+        <span className="flex items-center gap-1.5 text-xs text-[prova-ink-500]">
+          <span className="w-3 h-3 rounded bg-prova-ink-500 inline-block" /> Novas instituições
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-[#64748B]">
-          <span className="w-3 h-3 rounded bg-slate-500 inline-block" /> Novos usuários
+        <span className="flex items-center gap-1.5 text-xs text-[prova-ink-500]">
+          <span className="w-3 h-3 rounded bg-prova-ink-500 inline-block" /> Novos usuários
         </span>
       </div>
       <div className="space-y-3">
         {data.map((d) => (
           <div key={d.month} className="grid grid-cols-[64px_1fr_1fr] gap-3 items-center">
-            <span className="text-xs font-medium text-[#64748B]">{d.month}</span>
+            <span className="text-xs font-medium text-[prova-ink-500]">{d.month}</span>
             <div>
-              <MiniBar value={d.new_institutions} max={maxInst} color="bg-slate-600" />
+              <MiniBar value={d.new_institutions} max={maxInst} color="bg-prova-ink-500" />
             </div>
             <div>
-              <MiniBar value={d.new_users} max={maxUsers} color="bg-slate-500" />
+              <MiniBar value={d.new_users} max={maxUsers} color="bg-prova-ink-500" />
             </div>
           </div>
         ))}
@@ -105,7 +105,7 @@ function PlanSelector({ current, onSave }: { current: string; onSave: (p: string
       <select
         value={value}
         onChange={e => setValue(e.target.value)}
-        className="text-xs border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-2 py-1 bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600"
+        className="text-xs border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-2 py-1 bg-white dark:bg-[prova-surface-muted] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500"
       >
         {plans.map(p => (
           <option key={p} value={p}>{PLAN_LABELS[p]?.label ?? p}</option>
@@ -114,7 +114,7 @@ function PlanSelector({ current, onSave }: { current: string; onSave: (p: string
       {value !== current && (
         <button
           onClick={() => onSave(value)}
-          className="text-xs px-2 py-1 rounded-lg bg-slate-600 text-white hover:bg-[#1D4ED8] transition-colors"
+          className="text-xs px-2 py-1 rounded-lg bg-prova-ink-500 text-white hover:bg-[prova-ink-500] transition-colors"
         >
           Salvar
         </button>
@@ -171,19 +171,19 @@ export default function OwnerPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-600 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[prova-surface-soft] dark:bg-[prova-ink-500] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-prova-ink-500 border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a]">
+    <div className="min-h-screen bg-[prova-surface-soft] dark:bg-[prova-ink-500]">
       {/* Header */}
-      <div className="bg-white border-b border-[#E2E8F0] px-6 py-4 flex items-center justify-between">
+      <div className="bg-white border-b border-[prova-line] px-6 py-4 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#1E293B]">Gestão de Faturamento</h1>
-          <p className="text-sm text-[#64748B]">Visão geral do sistema — acesso proprietário</p>
+          <h1 className="text-xl font-bold text-[prova-ink-900]">Gestão de Faturamento</h1>
+          <p className="text-sm text-[prova-ink-500]">Visão geral do sistema — acesso proprietário</p>
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -193,12 +193,12 @@ export default function OwnerPage() {
               const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n')
               const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'faturamento.csv'; a.click()
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c5c5d3] dark:border-[#464554] bg-white text-xs font-semibold text-[#334155] dark:text-slate-300 hover:bg-[#F4F6F9] dark:hover:bg-[#131f37] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[prova-ink-500] dark:border-[prova-ink-700] bg-white text-xs font-semibold text-[prova-ink-700] dark:text-prova-ink-300 hover:bg-[prova-surface-soft] dark:hover:bg-[prova-ink-500] transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Exportar CSV
           </button>
-          <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-600 text-white">
+          <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-prova-ink-500 text-white">
             OWNER
           </span>
         </div>
@@ -240,25 +240,25 @@ export default function OwnerPage() {
         {metrics && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* LTV card */}
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm flex items-center gap-5">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
+            <div className="bg-white rounded-2xl border border-[prova-line] p-5 shadow-sm flex items-center gap-5">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}>
                 <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
               <div className="flex-1">
-                <p className="text-xs font-medium text-[#64748B] uppercase tracking-wide mb-1">LTV Médio</p>
-                <p className="text-2xl font-bold text-[#1E293B]">
+                <p className="text-xs font-medium text-[prova-ink-500] uppercase tracking-wide mb-1">LTV Médio</p>
+                <p className="text-2xl font-bold text-[prova-ink-900]">
                   {fmtBrl(metrics.mrr > 0 ? Math.round(metrics.mrr / Math.max(metrics.institutions_total, 1) * Math.max(metrics.avg_tenure_months, 1)) : 0)}
                 </p>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-[prova-ink-500] mt-0.5">
                   Instituições ativas têm em média <strong>{fmt(metrics.avg_tenure_months, 1)} {metrics.avg_tenure_months === 1 ? 'mês' : 'meses'}</strong> de cadastro
                 </p>
               </div>
             </div>
 
             {/* Tendência de crescimento (real, não é previsão) */}
-            <div className="rounded-2xl border border-[#E2E8F0] p-5 shadow-sm relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
+            <div className="rounded-2xl border border-[prova-line] p-5 shadow-sm relative overflow-hidden" style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}>
               <div className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full opacity-10 bg-white" />
               <div className="relative">
                 <div className="flex items-center gap-2 mb-3">
@@ -330,8 +330,8 @@ export default function OwnerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <GrowthChart data={growth} />
 
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-[#1E293B] mb-4">Distribuição por plano</h3>
+          <div className="bg-white rounded-2xl border border-[prova-line] p-5 shadow-sm">
+            <h3 className="text-sm font-semibold text-[prova-ink-900] mb-4">Distribuição por plano</h3>
             {(['basic', 'pro', 'enterprise'] as const).map(plan => {
               const count = institutions.filter(i => i.plan_type === plan).length
               const revenue = institutions.filter(i => i.plan_type === plan).reduce((s, i) => s + i.mrr, 0)
@@ -340,32 +340,32 @@ export default function OwnerPage() {
                   <div className="flex items-center justify-between mb-1.5">
                     <Badge plan={plan} />
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-[#64748B]">{count} instituições</span>
-                      <span className="text-xs font-semibold text-[#1E293B]">{fmtBrl(revenue)}/mês</span>
+                      <span className="text-xs text-[prova-ink-500]">{count} instituições</span>
+                      <span className="text-xs font-semibold text-[prova-ink-900]">{fmtBrl(revenue)}/mês</span>
                     </div>
                   </div>
                   <MiniBar
                     value={count}
                     max={Math.max(institutions.length, 1)}
-                    color={plan === 'basic' ? 'bg-blue-500' : plan === 'pro' ? 'bg-slate-500' : 'bg-emerald-500'}
+                    color={plan === 'basic' ? 'bg-prova-primary-soft0' : plan === 'pro' ? 'bg-prova-ink-500' : 'bg-prova-success-500'}
                   />
                 </div>
               )
             })}
 
-            <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
-              <span className="text-sm font-medium text-[#64748B]">MRR Total</span>
-              <span className="text-lg font-bold text-slate-600">{fmtBrl(institutions.reduce((s, i) => s + i.mrr, 0))}/mês</span>
+            <div className="mt-5 pt-4 border-t border-[prova-line] flex items-center justify-between">
+              <span className="text-sm font-medium text-[prova-ink-500]">MRR Total</span>
+              <span className="text-lg font-bold text-prova-ink-500">{fmtBrl(institutions.reduce((s, i) => s + i.mrr, 0))}/mês</span>
             </div>
           </div>
         </div>
 
         {/* Tabela de instituições */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm">
-          <div className="p-5 border-b border-[#E2E8F0] flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+        <div className="bg-white rounded-2xl border border-[prova-line] shadow-sm">
+          <div className="p-5 border-b border-[prova-line] flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-[#1E293B]">Instituições cadastradas</h3>
-              <p className="text-xs text-[#64748B]">{filtered.length} de {institutions.length} • MRR filtrado: {fmtBrl(totalMrr)}/mês</p>
+              <h3 className="text-sm font-semibold text-[prova-ink-900]">Instituições cadastradas</h3>
+              <p className="text-xs text-[prova-ink-500]">{filtered.length} de {institutions.length} • MRR filtrado: {fmtBrl(totalMrr)}/mês</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <input
@@ -373,12 +373,12 @@ export default function OwnerPage() {
                 placeholder="Buscar instituição..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-1.5 bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600 w-48"
+                className="text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-1.5 bg-white dark:bg-[prova-surface-muted] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500 w-48"
               />
               <select
                 value={planFilter}
                 onChange={e => setPlanFilter(e.target.value)}
-                className="text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-1.5 bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600"
+                className="text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-1.5 bg-white dark:bg-[prova-surface-muted] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500"
               >
                 <option value="todos">Todos os planos</option>
                 <option value="basic">Basic</option>
@@ -388,7 +388,7 @@ export default function OwnerPage() {
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
-                className="text-sm border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-1.5 bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-[#e2e8f0] focus:outline-none focus:border-slate-600"
+                className="text-sm border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-1.5 bg-white dark:bg-[prova-surface-muted] text-[prova-ink-900] dark:text-[prova-line] focus:outline-none focus:border-prova-ink-500"
               >
                 <option value="todos">Toda atividade</option>
                 <option value="ativo">Ativa recentemente</option>
@@ -400,31 +400,31 @@ export default function OwnerPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F4F6F9] dark:bg-[#1d1f27]">
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Instituição</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Plano</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide" title="Baseado em ter aplicado provas nos últimos 30 dias">Atividade</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Profs.</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Alunos</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Provas</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">MRR</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Última atividade</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide">Alterar plano</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-[#64748B] uppercase tracking-wide" title="Correção Automática de Redações">CAR</th>
+                <tr className="border-b border-[prova-line] bg-[prova-surface-soft] dark:bg-[prova-surface-muted]">
+                  <th className="text-left px-5 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Instituição</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Plano</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide" title="Baseado em ter aplicado provas nos últimos 30 dias">Atividade</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Profs.</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Alunos</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Provas</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">MRR</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Última atividade</th>
+                  <th className="text-left px-5 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Alterar plano</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide" title="Correção Automática de Redações">CAR</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[prova-line]">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="text-center py-10 text-[#64748B] text-sm">
+                    <td colSpan={10} className="text-center py-10 text-[prova-ink-500] text-sm">
                       Nenhuma instituição encontrada
                     </td>
                   </tr>
                 ) : filtered.map(inst => (
-                  <tr key={inst.id} className="hover:bg-[#F4F6F9] dark:hover:bg-[#131f37] transition-colors">
+                  <tr key={inst.id} className="hover:bg-[prova-surface-soft] dark:hover:bg-[prova-ink-500] transition-colors">
                     <td className="px-5 py-3.5">
-                      <div className="font-medium text-[#1E293B]">{inst.name}</div>
-                      {inst.cnpj && <div className="text-xs text-[#64748B]">{inst.cnpj}</div>}
+                      <div className="font-medium text-[prova-ink-900]">{inst.name}</div>
+                      {inst.cnpj && <div className="text-xs text-[prova-ink-500]">{inst.cnpj}</div>}
                     </td>
                     <td className="px-4 py-3.5">
                       <Badge plan={inst.plan_type} />
@@ -432,13 +432,13 @@ export default function OwnerPage() {
                     <td className="px-4 py-3.5 text-center">
                       <StatusBadge status={inst.status} />
                     </td>
-                    <td className="px-4 py-3.5 text-center text-[#334155] dark:text-slate-300">{inst.professors}</td>
-                    <td className="px-4 py-3.5 text-center text-[#334155] dark:text-slate-300">{inst.students}</td>
-                    <td className="px-4 py-3.5 text-center text-[#334155] dark:text-slate-300">{inst.exams_total}</td>
-                    <td className="px-4 py-3.5 text-right font-semibold text-slate-600">
-                      {fmtBrl(inst.mrr)}<span className="text-xs font-normal text-[#64748B]">/mês</span>
+                    <td className="px-4 py-3.5 text-center text-[prova-ink-700] dark:text-prova-ink-300">{inst.professors}</td>
+                    <td className="px-4 py-3.5 text-center text-[prova-ink-700] dark:text-prova-ink-300">{inst.students}</td>
+                    <td className="px-4 py-3.5 text-center text-[prova-ink-700] dark:text-prova-ink-300">{inst.exams_total}</td>
+                    <td className="px-4 py-3.5 text-right font-semibold text-prova-ink-500">
+                      {fmtBrl(inst.mrr)}<span className="text-xs font-normal text-[prova-ink-500]">/mês</span>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#64748B]">
+                    <td className="px-4 py-3.5 text-xs text-[prova-ink-500]">
                       {inst.last_exam_at
                         ? new Date(inst.last_exam_at).toLocaleDateString('pt-BR')
                         : '—'}
@@ -454,7 +454,7 @@ export default function OwnerPage() {
                         onClick={() => handleToggleCar(inst.id, inst.car_enabled)}
                         title={inst.car_enabled ? 'Desativar CAR (Correção Automática de Redações)' : 'Ativar CAR (Correção Automática de Redações)'}
                         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
-                          inst.car_enabled ? 'bg-slate-500' : 'bg-[#d1d5db] dark:bg-[#464554]'
+                          inst.car_enabled ? 'bg-prova-ink-500' : 'bg-[prova-ink-500] dark:bg-[prova-ink-700]'
                         }`}
                       >
                         <span

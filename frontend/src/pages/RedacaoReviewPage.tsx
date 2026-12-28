@@ -19,22 +19,22 @@ function ScoreInput({
   const num = parseFloat(value)
   const valid = !isNaN(num) && num >= 0 && num <= cs.max_points
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-3">
+    <div className="bg-white rounded-xl border border-[prova-line] p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-[#1E293B]">{cs.criterion}</span>
-        <span className="text-xs text-[#64748B]">máx {cs.max_points.toFixed(1)} pts</span>
+        <span className="text-sm font-semibold text-[prova-ink-900]">{cs.criterion}</span>
+        <span className="text-xs text-[prova-ink-500]">máx {cs.max_points.toFixed(1)} pts</span>
       </div>
 
       {cs.ai_comment && (
-        <p className="text-xs text-[#334155] dark:text-slate-300 bg-[#f5f3ff] dark:bg-[#1d1f27] border border-[#e9d5ff] dark:border-[#464554] rounded px-3 py-2 leading-relaxed">
+        <p className="text-xs text-[prova-ink-700] dark:text-prova-ink-300 bg-[prova-ink-500] dark:bg-[prova-surface-muted] border border-[prova-ink-500] dark:border-[prova-ink-700] rounded px-3 py-2 leading-relaxed">
           <span className="font-semibold text-purple-700 dark:text-purple-400">IA: </span>{cs.ai_comment}
         </p>
       )}
 
       <div className="flex items-center gap-3">
         <div className="flex-1">
-          <label className="block text-xs text-[#64748B] mb-1">
-            Nota da IA: <span className="font-semibold text-[#334155] dark:text-slate-300">{cs.ai_score?.toFixed(1) ?? '—'}</span>
+          <label className="block text-xs text-[prova-ink-500] mb-1">
+            Nota da IA: <span className="font-semibold text-[prova-ink-700] dark:text-prova-ink-300">{cs.ai_score?.toFixed(1) ?? '—'}</span>
           </label>
           <input
             type="number"
@@ -43,24 +43,24 @@ function ScoreInput({
             step={0.1}
             value={value}
             onChange={e => onChange(e.target.value)}
-            className={`w-full border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488] dark:focus:ring-slate-400 ${
-              !valid && value !== '' ? 'border-red-400' : 'border-[#c5ceff] dark:border-[#464554]'
+            className={`w-full border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] dark:focus:ring-prova-ink-400 ${
+              !valid && value !== '' ? 'border-prova-danger-soft' : 'border-[prova-primary-soft] dark:border-[prova-ink-700]'
             }`}
           />
           {!valid && value !== '' && (
-            <p className="text-xs text-red-500 mt-0.5">Entre 0 e {cs.max_points.toFixed(1)}</p>
+            <p className="text-xs text-prova-danger-soft0 mt-0.5">Entre 0 e {cs.max_points.toFixed(1)}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-xs text-[#64748B] mb-1">Observação (opcional)</label>
+        <label className="block text-xs text-[prova-ink-500] mb-1">Observação (opcional)</label>
         <input
           type="text"
           value={note}
           onChange={e => onNoteChange(e.target.value)}
           placeholder="Comentário sobre este critério…"
-          className="w-full border border-[#c5ceff] dark:border-[#464554] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488] dark:focus:ring-slate-400"
+          className="w-full border border-[prova-primary-soft] dark:border-[prova-ink-700] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] dark:focus:ring-prova-ink-400"
         />
       </div>
     </div>
@@ -132,7 +132,7 @@ export default function RedacaoReviewPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <svg className="w-8 h-8 animate-spin text-[#0d9488]" fill="none" viewBox="0 0 24 24">
+        <svg className="w-8 h-8 animate-spin text-[prova-ink-500]" fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
         </svg>
@@ -153,44 +153,44 @@ export default function RedacaoReviewPage() {
       <div className="flex items-center gap-4">
         <button
           onClick={() => navigate('/redacoes/professor')}
-          className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#EFF6FF] dark:hover:bg-[#1e2d4a] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[prova-primary-soft] dark:hover:bg-[prova-ink-500] transition-colors"
         >
-          <svg className="w-4 h-4 text-[#334155] dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="w-4 h-4 text-[prova-ink-700] dark:text-prova-ink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
         <div className="flex-1">
-          <h1 className="text-xl font-bold text-[#1E293B] line-clamp-1">{data.theme}</h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <h1 className="text-xl font-bold text-[prova-ink-900] line-clamp-1">{data.theme}</h1>
+          <p className="text-xs text-[prova-ink-500] mt-0.5">
             Aluno: <span className="font-semibold">{data.student?.name ?? 'Desconhecido'}</span> ·{' '}
             {new Date(data.created_at).toLocaleDateString('pt-BR')}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-[#64748B]">Total atual</p>
-          <p className="text-xl font-bold text-[#0d9488]">
-            {currentTotal.toFixed(1)} <span className="text-sm font-normal text-[#64748B]">/ {data.max_score?.toFixed(1) ?? '0.0'}</span>
+          <p className="text-xs text-[prova-ink-500]">Total atual</p>
+          <p className="text-xl font-bold text-[prova-ink-500]">
+            {currentTotal.toFixed(1)} <span className="text-sm font-normal text-[prova-ink-500]">/ {data.max_score?.toFixed(1) ?? '0.0'}</span>
           </p>
         </div>
       </div>
 
       {/* Essay body */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] p-5">
-        <p className="text-xs font-semibold text-[#64748B] mb-2">TEXTO DO ALUNO</p>
-        <p className="text-sm text-[#1E293B] dark:text-[#e2e8f0] leading-relaxed whitespace-pre-wrap">{data.body}</p>
+      <div className="bg-white rounded-xl border border-[prova-line] p-5">
+        <p className="text-xs font-semibold text-[prova-ink-500] mb-2">TEXTO DO ALUNO</p>
+        <p className="text-sm text-[prova-ink-900] dark:text-[prova-line] leading-relaxed whitespace-pre-wrap">{data.body}</p>
       </div>
 
       {/* AI overall feedback */}
       {data.ai_feedback && (
-        <div className="bg-[#f5f3ff] dark:bg-[#1d1f27] border border-[#e9d5ff] dark:border-[#464554] rounded-xl p-4">
+        <div className="bg-[prova-ink-500] dark:bg-[prova-surface-muted] border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-xl p-4">
           <p className="text-xs font-semibold text-purple-700 dark:text-purple-400 mb-1">Feedback geral da IA</p>
-          <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">{data.ai_feedback}</p>
+          <p className="text-sm text-[prova-ink-700] dark:text-prova-ink-300 leading-relaxed">{data.ai_feedback}</p>
         </div>
       )}
 
       {/* Criteria */}
       <div>
-        <h2 className="text-base font-semibold text-[#1E293B] mb-3">Critérios — ajuste as notas se necessário</h2>
+        <h2 className="text-base font-semibold text-[prova-ink-900] mb-3">Critérios — ajuste as notas se necessário</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {data.criteria_scores?.map(cs => (
             <ScoreInput
@@ -207,13 +207,13 @@ export default function RedacaoReviewPage() {
 
       {/* Professor comment */}
       <div>
-        <label className="block text-sm font-semibold text-[#1E293B] mb-1.5">Comentário final (visível ao aluno)</label>
+        <label className="block text-sm font-semibold text-[prova-ink-900] mb-1.5">Comentário final (visível ao aluno)</label>
         <textarea
           value={professorComment}
           onChange={e => setProfessorComment(e.target.value)}
           rows={4}
           placeholder="Deixe um comentário geral para o aluno…"
-          className="w-full border border-[#c5ceff] dark:border-[#464554] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d9488] dark:focus:ring-slate-400 resize-none"
+          className="w-full border border-[prova-primary-soft] dark:border-[prova-ink-700] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] dark:focus:ring-prova-ink-400 resize-none"
         />
       </div>
 
@@ -221,7 +221,7 @@ export default function RedacaoReviewPage() {
       <div className="flex items-center justify-between pt-2">
         <button
           onClick={handleRecorrect}
-          className="px-5 py-2.5 rounded-xl border border-[#c5ceff] dark:border-[#464554] text-sm font-semibold text-[#334155] dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-[#1e2d4a] transition-colors"
+          className="px-5 py-2.5 rounded-xl border border-[prova-primary-soft] dark:border-[prova-ink-700] text-sm font-semibold text-[prova-ink-700] dark:text-prova-ink-300 hover:bg-[prova-primary-soft] dark:hover:bg-[prova-ink-500] transition-colors"
         >
           Recorrigir com IA
         </button>
@@ -229,7 +229,7 @@ export default function RedacaoReviewPage() {
           onClick={handleSave}
           disabled={saving}
           className="px-6 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 transition-opacity"
-          style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+          style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
         >
           {saving ? 'Salvando…' : 'Salvar revisão'}
         </button>

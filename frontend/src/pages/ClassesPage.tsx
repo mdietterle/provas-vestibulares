@@ -10,14 +10,14 @@ import Pagination from '../components/Pagination'
 import { classJoinCodeApi } from '../api/classJoinCode'
 
 const CLASS_PALETTES = [
-  { bg: '#eef2ff', icon: '#0d9488', border: '#c7d2fe', darkBg: '#1a2947', darkIcon: 'slate-300', darkBorder: '#2d3f6a' },
-  { bg: '#f0fdf4', icon: '#16a34a', border: '#bbf7d0', darkBg: '#0f2e22', darkIcon: '#6ee7b7', darkBorder: '#1c4632' },
-  { bg: '#fdf4ff', icon: '#9333ea', border: '#e9d5ff', darkBg: '#2b1a3f', darkIcon: '#d8b4fe', darkBorder: '#432a5c' },
-  { bg: '#fff7ed', icon: '#ea580c', border: '#fed7aa', darkBg: '#3a2313', darkIcon: '#fdba74', darkBorder: '#5a3620' },
-  { bg: '#f0f9ff', icon: '#0284c7', border: '#bae6fd', darkBg: '#122c3d', darkIcon: '#7dd3fc', darkBorder: '#1d4360' },
-  { bg: '#fef9c3', icon: '#ca8a04', border: '#fde68a', darkBg: '#332a0d', darkIcon: '#fde047', darkBorder: '#4d3f14' },
-  { bg: '#fdf2f8', icon: '#db2777', border: '#f9a8d4', darkBg: '#3a1a2e', darkIcon: '#f9a8d4', darkBorder: '#582744' },
-  { bg: '#f0fdfa', icon: '#0d9488', border: '#99f6e4', darkBg: '#0e2e2a', darkIcon: '#5eead4', darkBorder: '#164a41' },
+  { bg: 'var(--color-prova-surface-muted)', icon: 'var(--color-primary)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-primary)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-success-soft)', icon: 'var(--color-success)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-success)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-amber-soft)', icon: 'var(--color-warning)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-warning)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-primary-soft)', icon: 'var(--color-primary)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-primary)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-teal-soft)', icon: 'var(--color-teal-600)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-teal-600)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-surface-muted)', icon: 'var(--color-primary)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-primary)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-surface-muted)', icon: 'var(--color-danger)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-danger)', darkBorder: 'var(--color-prova-line)' },
+  { bg: 'var(--color-prova-teal-soft)', icon: 'var(--color-teal-600)', border: 'var(--color-prova-line)', darkIcon: 'var(--color-teal-600)', darkBorder: 'var(--color-prova-line)' },
 ]
 
 function ClassIcon({ color }: { color: string }) {
@@ -41,12 +41,13 @@ function StudentAvatar({ name, index }: { name: string; index: number }) {
   ]
   const c = colors[index % colors.length]
   const darkColors = [
-    { bg: '#1e2d4a', text: 'slate-300' },
-    { bg: '#0f2e22', text: '#6ee7b7' },
-    { bg: '#241a42', text: '#A5B4FC' },
-    { bg: '#3a1a2e', text: '#f9a8d4' },
-    { bg: '#2e2712', text: '#fcd34d' },
+    { bg: 'var(--color-prova-surface-muted)', text: 'var(--color-ink-400)' },
+    { bg: 'var(--color-prova-success-soft)', text: 'var(--color-success)' },
+    { bg: 'var(--color-prova-primary-soft)', text: 'var(--color-primary)' },
+    { bg: 'var(--color-prova-surface-muted)', text: 'var(--color-danger)' },
+    { bg: 'var(--color-prova-amber-soft)', text: 'var(--color-warning)' },
   ]
+
   const dc = darkColors[index % darkColors.length]
   return (
     <div
@@ -77,7 +78,7 @@ function CardActionsMenu({ onDelete }: { onDelete: () => void }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+        className="w-7 h-7 rounded-lg flex items-center justify-center text-prova-ink-400 hover:bg-prova-surface-muted hover:text-prova-ink-700 transition-colors"
         aria-label="Ações da turma"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -85,10 +86,10 @@ function CardActionsMenu({ onDelete }: { onDelete: () => void }) {
         </svg>
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-1 w-36 bg-white dark:bg-[#1d1f27] rounded-lg border border-[#E2E8F0] dark:border-[#464554] shadow-lg z-20 py-1">
+        <div className="absolute right-0 top-full mt-1 w-36 bg-prova-surface dark:bg-prova-surface-muted rounded-lg border border-prova-line shadow-lg z-20 py-1">
           <button
             onClick={() => { onDelete(); setOpen(false) }}
-            className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-prova-danger hover:bg-prova-danger/10 transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -361,13 +362,13 @@ export default function ClassesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold font-display text-[#0d9488] dark:text-slate-400">Turmas</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{classes.length} turma{classes.length !== 1 ? 's' : ''} cadastrada{classes.length !== 1 ? 's' : ''}</p>
+          <h1 className="text-2xl font-bold font-display text-prova-primary dark:text-prova-ink-400">Turmas</h1>
+          <p className="text-sm text-prova-ink-500 mt-0.5">{classes.length} turma{classes.length !== 1 ? 's' : ''} cadastrada{classes.length !== 1 ? 's' : ''}</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => exportClasses(classes)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-[#E2E8F0] bg-white text-[#0d9488] hover:bg-[#EFF6FF] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border border-prova-line bg-prova-surface text-prova-primary hover:bg-prova-primary-soft transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Exportar PDF
@@ -375,7 +376,7 @@ export default function ClassesPage() {
           {user?.role === 'admin' && (
             <button
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition-all hover:opacity-90 active:scale-95 bg-gradient-to-br from-[#0d9488] to-slate-500 dark:from-slate-800 dark:to-[#4c2f8c]"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold shadow-sm transition-all hover:opacity-90 active:scale-95 bg-gradient-to-br from-prova-primary to-prova-ink-500 dark:from-prova-ink-700 dark:to-prova-ink-900"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
@@ -389,12 +390,12 @@ export default function ClassesPage() {
       {/* Stats row */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Total de Turmas', value: classes.length, bg: 'bg-[#eef2ff] dark:bg-slate-800', fg: 'text-[#0d9488] dark:text-slate-400' },
-          { label: 'Ano Corrente', value: classes.filter(c => c.year === new Date().getFullYear()).length, bg: 'bg-[#f5f0ff] dark:bg-[#251a42]', fg: 'text-slate-500 dark:text-[#b79bff]' },
-          { label: 'Alunos Matriculados', value: totalStudentsEnrolled, bg: 'bg-[#f0fdf8] dark:bg-[#0f2e22]', fg: 'text-[#27c38a] dark:text-[#4ade80]' },
+          { label: 'Total de Turmas', value: classes.length, bg: 'bg-[#eef2ff] dark:bg-slate-800', fg: 'text-prova-primary dark:text-prova-ink-400' },
+          { label: 'Ano Corrente', value: classes.filter(c => c.year === new Date().getFullYear()).length, bg: 'bg-prova-amber-soft dark:bg-prova-surface-muted', fg: 'text-prova-ink-500 dark:text-prova-ink-400' },
+          { label: 'Alunos Matriculados', value: totalStudentsEnrolled, bg: 'bg-prova-success-soft dark:bg-prova-surface-muted', fg: 'text-prova-success dark:text-prova-success' },
         ].map((stat) => (
           <div key={stat.label} className={`rounded-2xl p-4 border border-transparent ${stat.bg}`}>
-            <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{stat.label}</p>
+            <p className="text-xs font-medium text-prova-ink-500 dark:text-prova-ink-400 mb-1">{stat.label}</p>
             <p className={`text-2xl font-bold font-display ${stat.fg}`}>{stat.value}</p>
           </div>
         ))}
@@ -402,11 +403,11 @@ export default function ClassesPage() {
 
       {/* Search */}
       <div className="relative max-w-sm">
-        <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-prova-ink-400 dark:text-prova-ink-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <input
-          className="w-full pl-9 pr-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 border-[#E2E8F0] dark:border-[#464554] bg-white dark:bg-[#1d1f27] text-gray-900 dark:text-gray-100 focus:ring-[#0d9488]/20 dark:focus:ring-slate-400/20"
+          className="w-full pl-9 pr-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 border-prova-line dark:border-prova-line bg-prova-surface dark:bg-prova-surface-muted text-prova-ink-900 dark:text-prova-ink-100 focus:ring-prova-primary/20 dark:focus:ring-prova-ink-400/20"
           placeholder="Buscar turma ou ano..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -415,7 +416,7 @@ export default function ClassesPage() {
 
       {/* Grid */}
       {filtered.length === 0 && !user?.role?.includes('admin') ? (
-        <div className="flex flex-col items-center justify-center py-16 text-gray-400">
+        <div className="flex flex-col items-center justify-center py-16 text-prova-ink-400">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 opacity-40">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
@@ -433,7 +434,7 @@ export default function ClassesPage() {
             return (
               <div
                 key={c.id}
-                className="rounded-2xl border bg-white dark:bg-[#1d1f27] flex flex-col overflow-hidden transition-all hover:shadow-md border-[var(--pal-border)] dark:border-[var(--pal-dark-border)]"
+                className="rounded-2xl border bg-prova-surface dark:bg-prova-surface-muted flex flex-col overflow-hidden transition-all hover:shadow-md border-[var(--pal-border)] dark:border-[var(--pal-dark-border)]"
                 style={{
                   '--pal-border': palette.border,
                   '--pal-dark-border': palette.darkBorder,
@@ -455,12 +456,12 @@ export default function ClassesPage() {
                     )}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-gray-100 leading-tight">{c.name}</h3>
+                    <h3 className="font-semibold text-prova-ink-900 dark:text-prova-ink-100 leading-tight">{c.name}</h3>
                     <span className="inline-block mt-1 text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--pal-bg)] dark:bg-[var(--pal-dark-bg)] text-[var(--pal-icon)] dark:text-[var(--pal-dark-icon)]">
                       {c.year}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-prova-ink-500 dark:text-prova-ink-400">
                     <span>{(() => { const n = studentCount(c); return `${n} aluno${n !== 1 ? 's' : ''}` })()}</span>
                     <span>{(() => {
                       const n = professorCount(c)
@@ -486,10 +487,10 @@ export default function ClassesPage() {
           {user?.role === 'admin' && (
             <button
               onClick={() => setShowModal(true)}
-              className="rounded-2xl border-2 border-dashed border-[#c7d2fe] dark:border-[#464554] flex flex-col items-center justify-center gap-2 p-6 text-gray-400 dark:text-gray-500 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-500 dark:hover:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/20 transition-all min-h-[160px]"
+              className="rounded-2xl border-2 border-dashed border-prova-primary/40 dark:border-prova-ink-400/40 flex flex-col items-center justify-center gap-2 p-6 text-prova-ink-400 dark:text-prova-ink-400 hover:border-prova-primary dark:hover:border-prova-ink-400 hover:text-prova-primary dark:hover:text-prova-ink-400 hover:bg-prova-primary-soft/50 dark:hover:bg-prova-surface-muted transition-all min-h-[160px]"
             >
-              <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900/30 flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="stroke-slate-500 dark:stroke-[#b79bff]" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-10 h-10 rounded-xl bg-prova-surface-muted dark:bg-prova-surface-muted/60 flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="stroke-prova-ink-500 dark:stroke-prova-ink-400" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
               </div>
@@ -498,7 +499,7 @@ export default function ClassesPage() {
           )}
 
           {filtered.length === 0 && (
-            <div className="col-span-full flex flex-col items-center justify-center py-16 text-gray-400">
+            <div className="col-span-full flex flex-col items-center justify-center py-16 text-prova-ink-400">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mb-3 opacity-40">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
@@ -512,28 +513,28 @@ export default function ClassesPage() {
       )}
 
       {/* AI Insights */}
-      <div className="rounded-2xl border p-5 bg-[#eef2ff] dark:bg-slate-800 border-[#e0d9ff] dark:border-[#464554]">
+      <div className="rounded-2xl border p-5 bg-prova-primary-soft dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-slate-500 to-[#0d9488] dark:from-[#4c2f8c] dark:to-slate-800">
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-prova-ink-500 to-prova-primary dark:from-prova-ink-700 dark:to-prova-primary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2a10 10 0 1 0 10 10" /><path d="M12 6v6l4 2" />
             </svg>
           </div>
-          <span className="text-sm font-semibold text-[#0d9488] dark:text-slate-400">Insights de Turmas</span>
-          <span className="ml-auto text-xs px-2 py-0.5 rounded-full font-medium bg-[#ede9fe] dark:bg-[#2b1a3f] text-slate-500 dark:text-[#b79bff]">IA</span>
+          <span className="text-sm font-semibold text-prova-primary dark:text-prova-ink-400">Insights de Turmas</span>
+          <span className="ml-auto text-xs px-2 py-0.5 rounded-full font-medium bg-prova-amber-soft dark:bg-prova-surface-muted text-prova-ink-500 dark:text-prova-ink-400">IA</span>
         </div>
         <div className="grid grid-cols-3 gap-3 text-center">
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-slate-500 dark:text-[#b79bff]">{classes.length}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Turmas Ativas</p>
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-ink-500 dark:text-prova-ink-400">{classes.length}</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Turmas Ativas</p>
           </div>
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-[#27c38a] dark:text-[#4ade80]">{professors.length}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Professores</p>
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-success dark:text-prova-success">{professors.length}</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Professores</p>
           </div>
-          <div className="bg-white dark:bg-[#1d1f27] rounded-xl p-3 border border-[#e0d9ff] dark:border-[#464554]">
-            <p className="text-lg font-bold text-[#0d9488] dark:text-slate-400">{subjects.length}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Matérias</p>
+          <div className="bg-prova-surface dark:bg-prova-surface-muted rounded-xl p-3 border border-prova-line dark:border-prova-line">
+            <p className="text-lg font-bold text-prova-primary dark:text-prova-ink-400">{subjects.length}</p>
+            <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">Matérias</p>
           </div>
         </div>
       </div>
@@ -566,7 +567,7 @@ export default function ClassesPage() {
               <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancelar</button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 bg-gradient-to-br from-[#0d9488] to-slate-500 dark:from-slate-800 dark:to-[#4c2f8c]"
+                className="px-4 py-2 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 bg-gradient-to-br from-prova-primary to-prova-ink-500 dark:from-prova-ink-700 dark:to-prova-ink-900"
               >
                 Criar Turma
               </button>
@@ -580,20 +581,20 @@ export default function ClassesPage() {
         <Modal title={`${showDetail.name} — ${showDetail.year}`} onClose={() => setShowDetail(null)} size="xl">
           {/* Código de autocadastro */}
           {(user?.role === 'admin' || user?.role === 'professor') && (
-            <div className="mb-5 p-4 rounded-xl border bg-[#F4F6F9] dark:bg-slate-800 border-[#E2E8F0] dark:border-[#464554]">
+            <div className="mb-5 p-4 rounded-xl border bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex-1 min-w-[12rem]">
-                  <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Código da turma</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-xs font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide">Código da turma</p>
+                  <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-0.5">
                     O aluno usa este código para criar a conta e já entra nesta turma.
                   </p>
                 </div>
                 {showDetail.join_code ? (
-                  <span data-testid="join-code" className="font-mono text-lg font-bold tracking-widest px-3 py-1 rounded-lg bg-white dark:bg-[#1d1f27] border border-[#E2E8F0] dark:border-[#464554] text-gray-900 dark:text-gray-100 select-all">
+                  <span data-testid="join-code" className="font-mono text-lg font-bold tracking-widest px-3 py-1 rounded-lg bg-prova-surface dark:bg-prova-surface-muted border border-prova-line dark:border-prova-line text-prova-ink-900 dark:text-prova-ink-100 select-all">
                     {showDetail.join_code}
                   </span>
                 ) : (
-                  <span className="text-sm text-gray-400">Nenhum código ativo</span>
+                  <span className="text-sm text-prova-ink-400">Nenhum código ativo</span>
                 )}
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
@@ -615,7 +616,7 @@ export default function ClassesPage() {
                         type="button"
                         disabled={joinCodeBusy}
                         onClick={() => setJoinCodeConfirm('disable')}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-prova-danger hover:bg-prova-danger/10 disabled:opacity-50"
                       >
                         Desativar
                       </button>
@@ -627,7 +628,7 @@ export default function ClassesPage() {
           )}
 
           {/* Tabs */}
-          <div className="flex gap-1 mb-5 p-1 rounded-xl bg-gray-100 dark:bg-gray-800 w-fit">
+          <div className="flex gap-1 mb-5 p-1 rounded-xl bg-prova-surface-muted dark:bg-prova-surface-muted w-fit">
             {(['professors', 'students'] as const).map((tab) => (
               <button
                 key={tab}
@@ -635,8 +636,8 @@ export default function ClassesPage() {
                 className={
                   "px-4 py-1.5 rounded-lg text-sm font-medium transition-all " +
                   (detailTab === tab
-                    ? "bg-white dark:bg-[#1d1f27] text-[#0d9488] dark:text-slate-400 shadow-sm"
-                    : "text-gray-500 dark:text-gray-400")
+                    ? "bg-white dark:bg-[#1d1f27] text-prova-primary dark:text-prova-ink-400 shadow-sm"
+                    : "text-prova-ink-500 dark:text-prova-ink-400")
                 }
               >
                 {tab === 'professors' ? `Professores (${classAssignments.length})` : `Alunos (${classStudents.length})`}
@@ -647,7 +648,7 @@ export default function ClassesPage() {
           {detailTab === 'professors' && (
             <div className="space-y-4">
               {user?.role === 'admin' && (
-                <form onSubmit={addAssignment} className="flex gap-2 p-4 rounded-xl border bg-[#F4F6F9] dark:bg-slate-800 border-[#E2E8F0] dark:border-[#464554]">
+                <form onSubmit={addAssignment} className="flex gap-2 p-4 rounded-xl border bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
                   <select
                     className="input flex-1"
                     value={assignForm.professor_id}
@@ -666,7 +667,7 @@ export default function ClassesPage() {
                   </select>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl text-white text-sm font-semibold whitespace-nowrap bg-gradient-to-br from-[#0d9488] to-slate-500 dark:from-slate-800 dark:to-[#4c2f8c]"
+                    className="px-4 py-2 rounded-xl text-white text-sm font-semibold whitespace-nowrap bg-gradient-to-br from-prova-primary to-prova-ink-500 dark:from-prova-ink-700 dark:to-prova-ink-900"
                   >
                     Atribuir
                   </button>
@@ -674,20 +675,20 @@ export default function ClassesPage() {
               )}
               <div className="space-y-2">
                 {classAssignments.map((a) => (
-                  <div key={a.id} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554]">
+                  <div key={a.id} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold bg-[#eef2ff] dark:bg-slate-800 text-[#0d9488] dark:text-slate-400">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold bg-[#eef2ff] dark:bg-slate-800 text-prova-primary dark:text-prova-ink-400">
                         {a.professor.name.charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{a.professor.name}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">{a.subject.name}</p>
+                        <p className="text-sm font-semibold text-prova-ink-800 dark:text-prova-ink-200">{a.professor.name}</p>
+                        <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400">{a.subject.name}</p>
                       </div>
                     </div>
                     {user?.role === 'admin' && (
                       <button
                         onClick={() => removeAssignment(a.id)}
-                        className="p-1.5 rounded-lg text-red-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        className="p-1.5 rounded-lg text-prova-danger hover:bg-prova-danger/10 hover:text-prova-danger transition-colors"
                         title="Remover atribuição"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -698,7 +699,7 @@ export default function ClassesPage() {
                   </div>
                 ))}
                 {classAssignments.length === 0 && (
-                  <p className="text-center text-gray-400 text-sm py-6">Nenhum professor atribuído a esta turma</p>
+                  <p className="text-center text-prova-ink-400 text-sm py-6">Nenhum professor atribuído a esta turma</p>
                 )}
               </div>
             </div>
@@ -707,8 +708,8 @@ export default function ClassesPage() {
           {detailTab === 'students' && (
             <div className="space-y-4">
               {user?.role === 'admin' && availableStudents.length > 0 && (
-                <div className="p-4 rounded-xl border bg-[#F4F6F9] dark:bg-slate-800 border-[#E2E8F0] dark:border-[#464554]">
-                  <label htmlFor="enroll-student" className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2 block">Matricular aluno</label>
+                <div className="p-4 rounded-xl border bg-prova-surface-muted dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
+                  <label htmlFor="enroll-student" className="text-xs font-semibold text-prova-ink-500 dark:text-prova-ink-400 uppercase tracking-wide mb-2 block">Matricular aluno</label>
                   <div className="flex gap-2">
                     <select
                       id="enroll-student"
@@ -727,7 +728,7 @@ export default function ClassesPage() {
                       type="button"
                       onClick={handleEnrollClick}
                       disabled={!selectedStudentId || enrolling}
-                      className="px-4 py-2 rounded-xl text-white text-sm font-semibold whitespace-nowrap disabled:opacity-40 bg-gradient-to-br from-[#0d9488] to-slate-500 dark:from-slate-800 dark:to-[#4c2f8c]"
+                      className="px-4 py-2 rounded-xl text-white text-sm font-semibold whitespace-nowrap disabled:opacity-40 bg-gradient-to-br from-prova-primary to-prova-ink-500 dark:from-prova-ink-700 dark:to-prova-ink-900"
                     >
                       {enrolling ? 'Matriculando...' : 'Matricular'}
                     </button>
@@ -736,18 +737,18 @@ export default function ClassesPage() {
               )}
               <div className="space-y-2">
                 {classStudents.map((s, idx) => (
-                  <div key={s.id} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554]">
+                  <div key={s.id} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-prova-surface dark:bg-prova-surface-muted border-prova-line dark:border-prova-line">
                     <div className="flex items-center gap-3">
                       <StudentAvatar name={s.name} index={idx} />
                       <div>
-                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{s.name}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">{s.email}</p>
+                        <p className="text-sm font-semibold text-prova-ink-800 dark:text-prova-ink-200">{s.name}</p>
+                        <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400">{s.email}</p>
                       </div>
                     </div>
                     {user?.role === 'admin' && (
                       <button
                         onClick={() => removeStudent(s.id)}
-                        className="p-1.5 rounded-lg text-red-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        className="p-1.5 rounded-lg text-prova-danger hover:bg-prova-danger/10 hover:text-prova-danger transition-colors"
                         title="Remover aluno"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -758,7 +759,7 @@ export default function ClassesPage() {
                   </div>
                 ))}
                 {classStudents.length === 0 && (
-                  <p className="text-center text-gray-400 text-sm py-6">Nenhum aluno matriculado nesta turma</p>
+                  <p className="text-center text-prova-ink-400 text-sm py-6">Nenhum aluno matriculado nesta turma</p>
                 )}
               </div>
             </div>
