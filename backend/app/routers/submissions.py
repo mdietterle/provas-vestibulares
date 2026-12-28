@@ -936,14 +936,20 @@ async def professor_upload_scan(
     if len(content) > 20 * 1024 * 1024:
         raise HTTPException(400, "Arquivo muito grande. Limite: 20 MB.")
 
-    # ZIP: processar cada imagem dentro do arquivo compactado
-    if file.content_type == "application/zip" or (file.filename or "").lower().endswith(".zip"):
-        return await _process_scan_zip(exam_id, content, file.filename or "provas.zip", db, current_user, background_tasks)
+    try:
+        # ZIP: processar cada imagem dentro do arquivo compactado
+        if file.content_type == "application/zip" or (file.filename or "").lower().endswith(".zip"):
+            return await _process_scan_zip(exam_id, content, file.filename or "provas.zip", db, current_user, background_tasks)
 
-    # Arquivo único: identificar aluno via QR code e corrigir
-    return await _process_single_scan(
-        exam_id, content, file.filename or "scan.jpg", student_id, db, current_user, background_tasks
-    )
+        # Arquivo único: identificar aluno via QR code e corrigir
+        return await _process_single_scan(
+            exam_id, content, file.filename or "scan.jpg", student_id, db, current_user, background_tasks
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Professor upload scan error (exam {exam_id}): {e}")
+        raise HTTPException(500, f"Erro ao processar scan: {e}")
 
 
 async def _process_single_scan(
