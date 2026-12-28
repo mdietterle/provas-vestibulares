@@ -32,7 +32,7 @@ export default function ScanUploadPage() {
     try {
       await submissionsApi.uploadScan(+id, file)
       toast.success('Prova enviada! A correção por IA está em andamento.')
-      navigate(`/exams/${id}/result`)
+      navigate(`/painel/exams/${id}/result`)
     } catch (err: any) {
       toast.error(err.response?.data?.detail || 'Erro ao enviar prova')
     } finally {

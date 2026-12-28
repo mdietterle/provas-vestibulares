@@ -81,7 +81,7 @@ export function MonitoringSection({ monitoring }: { monitoring: DashboardMonitor
                     <p className="text-xs text-prova-ink-500 mt-0.5">{alert.detail}</p>
                   </div>
                   {alert.exam_id && (
-                    <Link to={`/exams/${alert.exam_id}`}
+                    <Link to={`/painel/exams/${alert.exam_id}`}
                       className="shrink-0 text-xs font-semibold text-slate-500 hover:underline whitespace-nowrap">
                       Ver prova →
                     </Link>

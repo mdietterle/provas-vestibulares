@@ -371,7 +371,7 @@ export default function SubmissionsPage() {
             {ollamaOk ? 'Correção por IA' : 'IA Offline'}
           </div>
 
-          <Link to={`/exams/${id}/analytics`} className="btn-secondary btn-sm">Analytics</Link>
+          <Link to={`/painel/exams/${id}/analytics`} className="btn-secondary btn-sm">Analytics</Link>
 
           <button
             onClick={handleCorrectAll}
