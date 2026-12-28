@@ -428,13 +428,13 @@ class SubmissionAnswerOut(BaseModel):
 class SubmissionOut(BaseModel):
     id: int
     exam_id: int
-    student_id: int
+    student_id: Optional[int] = None
     status: SubmissionStatus
     total_score: Optional[float]
     submitted_at: datetime
     correcting_since: Optional[datetime] = None
     qr_code: Optional[str] = None
-    student: UserOut
+    student: Optional[UserOut] = None
     answers: List[SubmissionAnswerOut]
 
     model_config = {"from_attributes": True}
@@ -448,12 +448,12 @@ class SubmissionOut(BaseModel):
 class SubmissionListOut(BaseModel):
     id: int
     exam_id: int
-    student_id: int
+    student_id: Optional[int] = None
     status: SubmissionStatus
     total_score: Optional[float]
     submitted_at: datetime
     correcting_since: Optional[datetime] = None
-    student: UserOut
+    student: Optional[UserOut] = None
 
     model_config = {"from_attributes": True}
 
