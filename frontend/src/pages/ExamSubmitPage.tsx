@@ -311,7 +311,7 @@ export default function ExamSubmitPage() {
         <p className="text-[#64748B] dark:text-slate-400 mb-8 max-w-md">{alreadySubmitted ? 'Você já entregou esta prova. Acompanhe o resultado quando o professor liberar a nota.' : 'Sua prova foi enviada e está aguardando correção pelo professor. Você será notificado quando o resultado estiver disponível.'}</p>
         <div className="flex gap-3">
           <button onClick={() => navigate('/exams')} className="btn-secondary px-6 py-2.5">Voltar para Provas</button>
-          <button onClick={() => navigate(`/exams/${shuffledExam.id}/result`)} className="btn-primary px-6 py-2.5">Ver Resultado</button>
+          <button onClick={() => navigate(`/painel/exams/${shuffledExam.id}/result`)} className="btn-primary px-6 py-2.5">Ver Resultado</button>
         </div>
       </div>
     )

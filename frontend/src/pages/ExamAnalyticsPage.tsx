@@ -106,7 +106,7 @@ export default function ExamAnalyticsPage() {
       {/* Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate(`/exams/${id}/submissions`)} className="btn-secondary btn-sm">
+          <button onClick={() => navigate(`/painel/exams/${id}/submissions`)} className="btn-secondary btn-sm">
             ← Voltar
           </button>
           <div>
