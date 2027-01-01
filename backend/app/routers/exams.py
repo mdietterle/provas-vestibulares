@@ -357,49 +357,55 @@ def get_exam(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    exam = db.get(Exam, exam_id)
-    _assert_exam_view_access(db, exam, current_user)
+    try:
+        exam = db.get(Exam, exam_id)
+        _assert_exam_view_access(db, exam, current_user)
 
-    # Serializa sempre pelo ExamOut: sem isso o professor recebia só as colunas
-    # da tabela (sem subject, class_, professor e questões) e a tela quebrava.
-    exam_dict = ExamOut.model_validate(exam).model_dump(mode="json")
+        # Serializa sempre pelo ExamOut: sem isso o professor recebia só as colunas
+        # da tabela (sem subject, class_, professor e questões) e a tela quebrava.
+        exam_dict = ExamOut.model_validate(exam).model_dump(mode="json")
 
-    # Substituir dados da questão pelo snapshot imutável (se existir)
-    for eq_dict in exam_dict.get("exam_questions", []):
-        if eq_dict.get("snapshot_statement"):
-            # Usar snapshot para campos imutáveis
-            snapshot_question = {
-                "id": eq_dict["question_id"],
-                "statement": eq_dict["snapshot_statement"],
-                "question_type": eq_dict["snapshot_question_type"],
-                "difficulty": eq_dict["snapshot_difficulty"],
-                "criteria": eq_dict["snapshot_criteria"],
-                "image_base64": eq_dict["snapshot_image_base64"],
-                "options": eq_dict["snapshot_options"] or [],
-                # Campos obrigatórios do QuestionOut que não estão no snapshot
-                "is_public": False,
-                "subject_id": eq_dict["question"].get("subject_id"),
-                "professor_id": eq_dict["question"].get("professor_id"),
-                "subject": eq_dict["question"].get("subject"),
-                "professor": eq_dict["question"].get("professor"),
-                "created_at": eq_dict["question"].get("created_at"),
-            }
-            eq_dict["question"] = snapshot_question
+        # Substituir dados da questão pelo snapshot imutável (se existir)
+        for eq_dict in exam_dict.get("exam_questions", []):
+            if eq_dict.get("snapshot_statement"):
+                # Usar snapshot para campos imutáveis
+                snapshot_question = {
+                    "id": eq_dict["question_id"],
+                    "statement": eq_dict["snapshot_statement"],
+                    "question_type": eq_dict["snapshot_question_type"],
+                    "difficulty": eq_dict["snapshot_difficulty"],
+                    "criteria": eq_dict["snapshot_criteria"],
+                    "image_base64": eq_dict["snapshot_image_base64"],
+                    "options": eq_dict["snapshot_options"] or [],
+                    # Campos obrigatórios do QuestionOut que não estão no snapshot
+                    "is_public": False,
+                    "subject_id": eq_dict["question"].get("subject_id"),
+                    "professor_id": eq_dict["question"].get("professor_id"),
+                    "subject": eq_dict["question"].get("subject"),
+                    "professor": eq_dict["question"].get("professor"),
+                    "created_at": eq_dict["question"].get("created_at"),
+                }
+                eq_dict["question"] = snapshot_question
 
-    if current_user.role == UserRole.STUDENT:
-        submission = (
-            db.query(ExamSubmission)
-            .filter(ExamSubmission.exam_id == exam_id, ExamSubmission.student_id == current_user.id)
-            .first()
-        )
-        submission_status = submission.status if submission else None
+        if current_user.role == UserRole.STUDENT:
+            submission = (
+                db.query(ExamSubmission)
+                .filter(ExamSubmission.exam_id == exam_id, ExamSubmission.student_id == current_user.id)
+                .first()
+            )
+            submission_status = submission.status if submission else None
 
-        # Strip answer keys unless submission is RELEASED
-        if submission_status != SubmissionStatus.RELEASED:
-            _strip_answer_keys(exam_dict)
-        _strip_professor_details(exam_dict)
+            # Strip answer keys unless submission is RELEASED
+            if submission_status != SubmissionStatus.RELEASED:
+                _strip_answer_keys(exam_dict)
+            _strip_professor_details(exam_dict)
 
-    return exam_dict
+        return exam_dict
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Get exam error (exam {exam_id}): {e}")
+        raise HTTPException(500, f"Erro ao buscar prova: {e}")
 
 
 def _strip_professor_details(data: dict) -> None:
