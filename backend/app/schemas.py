@@ -350,6 +350,13 @@ class ExamQuestionOut(BaseModel):
     order: int
     points: float
     question: QuestionOut
+    # Snapshot imutável dos dados da questão ao ser adicionada à prova
+    snapshot_statement: Optional[str] = None
+    snapshot_question_type: Optional[str] = None
+    snapshot_difficulty: Optional[str] = None
+    snapshot_criteria: Optional[str] = None
+    snapshot_image_base64: Optional[str] = None
+    snapshot_options: Optional[List[QuestionOptionOut]] = None
 
     model_config = {"from_attributes": True}
 
