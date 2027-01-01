@@ -146,7 +146,7 @@ export default function SimuladoPage() {
         area: area || undefined,
         num_questions: numQuestions,
       })
-      navigate(`/simulados/${r.data.id}`)
+      navigate(`/painel/simulados/${r.data.id}`)
     } catch (err: any) {
       const detail = err?.response?.data?.detail
       // detail pode vir como lista/objeto (erro de validação); toast com objeto
