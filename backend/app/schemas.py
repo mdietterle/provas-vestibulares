@@ -218,8 +218,8 @@ class ClassOut(BaseModel):
 class ClassDetailOut(ClassOut):
     """Detalhes da turma incluindo provas do professor (para contexto professor)."""
     exams: List["ExamListOut"] = []
-    teachers: List[TeachingAssignmentOut] = []
-    students: List[UserOut] = []
+    teachers: List["TeachingAssignmentOut"] = []
+    students: List["UserOut"] = []
 
     model_config = {"from_attributes": True}
 
