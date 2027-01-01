@@ -369,7 +369,7 @@ export default function SchoolSettingsPage() {
               )}
               <p className="text-xs text-prova-ink-500 mt-1.5">
                 Limite mensal soma o de cada professor ({activeProfessors} ativo{activeProfessors !== 1 ? 's' : ''}) — ajuste em{' '}
-                <Link to="/usage" className="text-prova-amber-600 font-semibold hover:underline">Uso &amp; Limites</Link>.
+                <Link to="/painel/usage" className="text-prova-amber-600 font-semibold hover:underline">Uso &amp; Limites</Link>.
               </p>
             </>
           )}

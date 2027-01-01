@@ -591,7 +591,7 @@ export default function StudentsPage() {
             </div>
             {editing ? (
               <p className="text-xs text-prova-ink-500 dark:text-prova-ink-400 bg-prova-surface-muted dark:bg-prova-surface-muted border border-prova-line dark:border-prova-line rounded-lg px-3 py-2">
-                Para redefinir a senha deste aluno, use <Link to="/user-access" className="font-semibold text-prova-amber-600 dark:text-prova-ink-400 hover:underline">Controle de Acesso</Link>.
+                Para redefinir a senha deste aluno, use <Link to="/painel/user-access" className="font-semibold text-prova-amber-600 dark:text-prova-ink-400 hover:underline">Controle de Acesso</Link>.
               </p>
             ) : (
               <>
