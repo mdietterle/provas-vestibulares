@@ -167,16 +167,38 @@ def _map_filename_subject(subj_raw: str) -> Optional[str]:
     return None
 
 
+def _http_get(url: str, timeout: int):
+    """GET no site do ITA.
+
+    O servidor do ITA derruba o handshake TLS de clientes que não parecem um
+    navegador (requests/curl tomam "Connection reset by peer"). Quando
+    curl_cffi está instalado, usamos a impersonação do Chrome, que passa pelo
+    filtro. Sem curl_cffi, cai no requests (que só funciona se o filtro sair).
+    Mesmo com curl_cffi, IPs de datacenter (Render) levam timeout na conexão:
+    o import em lote do ITA precisa rodar localmente
+    (scripts/import_all.py --local --only ita).
+    """
+    try:
+        from curl_cffi import requests as cffi_requests
+    except ImportError:
+        cffi_requests = None
+
+    if cffi_requests is not None:
+        resp = cffi_requests.get(url, timeout=timeout, impersonate="chrome", verify=False)
+    else:
+        resp = requests.get(url, timeout=timeout, headers={"User-Agent": "Mozilla/5.0"}, verify=False)
+    resp.raise_for_status()
+    return resp
+
+
 def download_pdf(url: str, dest: Path) -> None:
-    headers = {"User-Agent": "Mozilla/5.0"}
     last_error: Optional[Exception] = None
     for _attempt in range(3):
         try:
-            resp = requests.get(url, timeout=120, headers=headers, verify=False)
-            resp.raise_for_status()
+            resp = _http_get(url, timeout=120)
             dest.write_bytes(resp.content)
             return
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+        except Exception as e:  # requests e curl_cffi têm hierarquias de erro diferentes
             last_error = e
     raise last_error
 
@@ -532,7 +554,13 @@ def _persist_parsed_questions(
         images = None
         extra = q.get("extra_images")
         if extra:
-            images = [f"data:image/png;base64,{img}" if not img.startswith("data:") else img for img in extra]
+            images = [
+                {
+                    "image_base64": img if img.startswith("data:") else f"data:image/png;base64,{img}",
+                    "order": idx,
+                }
+                for idx, img in enumerate(extra)
+            ]
 
         metadata = {
             "phase": phase,
@@ -580,18 +608,16 @@ def _persist_parsed_questions(
 
 def fetch_ita_exam_links(html: Optional[str] = None) -> list[dict]:
     if html is None:
-        headers = {"User-Agent": "Mozilla/5.0"}
         last_error: Optional[Exception] = None
         resp = None
         for _attempt in range(3):
             try:
-                resp = requests.get(_INDEX_URL, timeout=30, headers=headers, verify=False)
+                resp = _http_get(_INDEX_URL, timeout=30)
                 break
-            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            except Exception as e:  # requests e curl_cffi têm hierarquias de erro diferentes
                 last_error = e
         if resp is None:
             raise last_error
-        resp.raise_for_status()
         html = resp.text
         
     link_re = re.compile(r'href=["\']([^"\']+\.pdf)["\']', re.I)
@@ -658,7 +684,7 @@ def fetch_ita_exam_links(html: Optional[str] = None) -> list[dict]:
 
 def import_all_ita_exams(
     since_year: Optional[int] = None, until_year: Optional[int] = None,
-    task_id: Optional[str] = None, db=None, **kwargs
+    task_id: Optional[str] = None, db=None, force_reimport: bool = False, **kwargs
 ) -> dict:
     from app.database import SessionLocal
     from app.services.progress import update_task_progress, complete_task, fail_task
@@ -707,7 +733,18 @@ def import_all_ita_exams(
                         results.append({"exam_name": exam_name, "skipped": True, "reason": "Nenhuma questão reconhecida."})
                         continue
 
-                    added, skipped_existing = _persist_parsed_questions(db, exam_name, year, phase, parsed, force_reimport=force_reimport)
+                    # Provas escaneadas (2026+) passam minutos no OCR sem tocar no
+                    # banco, e o pooler do Supabase derruba a conexão parada
+                    # ("server closed the connection unexpectedly"). A gravação é
+                    # idempotente (save_vestibular_question acha a questão já
+                    # salva), então refaz uma vez numa conexão nova sem repetir o OCR.
+                    from sqlalchemy.exc import OperationalError
+                    try:
+                        added, skipped_existing = _persist_parsed_questions(db, exam_name, year, phase, parsed, force_reimport=force_reimport)
+                    except OperationalError:
+                        db.rollback()
+                        db.close()
+                        added, skipped_existing = _persist_parsed_questions(db, exam_name, year, phase, parsed, force_reimport=force_reimport)
                     total_added += added
                     results.append({"exam_name": exam_name, "total_parsed": len(parsed), "total_added": added, "skipped_existing": skipped_existing})
                 

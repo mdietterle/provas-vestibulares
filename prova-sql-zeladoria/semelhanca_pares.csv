@@ -1,0 +1,54 @@
+aluno_a;aluno_b;q1;q2;q3;q4;q5;q6;q7;q8;q9;q10;questoes_iguais
+Gabriel Arendartchuk Flôr;Yuri Nunes;0,98;1,00;1,00;1,00;0,98;1,00;1,00;0,98;0,98;1,00;10
+Matheus Knis;Victor Gabriel Garbin do Nascimento;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;10
+Matheus Knis;Natheus Oliveira;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;0,99;10
+Samuel Magalhães Marques;Wilson de Morais;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;10
+Victor Gabriel Garbin do Nascimento;Natheus Oliveira;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;1,00;0,99;10
+Gabriel Arendartchuk Flôr;Emanoel Alves Nazario;0,96;1,00;1,00;1,00;0,98;1,00;1,00;;0,98;1,00;8
+Emanoel Alves Nazario;Yuri Nunes;0,98;1,00;1,00;1,00;1,00;1,00;1,00;;1,00;1,00;8
+Gabriel Arendartchuk Flôr;Yago Hanniel Kalinke da Silva;0,84;1,00;0,93;0,97;0,98;1,00;1,00;0,98;0,98;1,00;7
+Yuri Nunes;Yago Hanniel Kalinke da Silva;0,86;1,00;0,93;0,97;1,00;1,00;1,00;1,00;1,00;1,00;7
+Beatrice Fischer;Giovanna Lopes Pontes;0,78;1,00;1,00;1,00;1,00;0,94;1,00;0,99;0,57;0,97;6
+Gabriel Arendartchuk Flôr;Karina Teresa Medeiros;0,98;1,00;1,00;0,99;0,80;1,00;0,77;0,98;0,68;0,91;6
+Karina Teresa Medeiros;Yuri Nunes;1,00;1,00;1,00;0,99;0,82;1,00;0,77;1,00;0,69;0,91;6
+Emanoel Alves Nazario;Yago Hanniel Kalinke da Silva;0,84;1,00;0,93;0,97;1,00;1,00;1,00;;1,00;1,00;6
+Pedro Branco;Gabriel Formigari;0,99;0,98;0,99;0,99;0,71;0,98;0,95;0,97;0,76;0,46;5
+Beatrice Fischer;Lucas Veiga;0,82;0,93;1,00;0,99;0,98;1,00;0,99;0,97;0,65;0,60;5
+Gabriel Arendartchuk Flôr;Samantha Urbanski Mello;0,95;0,96;1,00;0,97;0,98;1,00;0,98;0,98;0,23;0,47;5
+Samantha Urbanski Mello;Yuri Nunes;0,97;0,96;1,00;0,97;1,00;1,00;0,98;1,00;0,23;0,47;5
+Vinicius Vieira Murara;João Rodrigues;1,00;0,95;0,97;0,96;1,00;0,91;1,00;0,99;1,00;0,97;5
+Luana Nichelati;André Felipe Witt;1,00;0,98;0,95;1,00;1,00;0,90;1,00;0,93;0,55;0,77;5
+Yuri Nunes;Lucas Veiga;1,00;0,93;1,00;0,93;0,98;1,00;0,96;1,00;0,70;0,51;5
+Giovanna Lopes Pontes;Lucas Veiga;0,96;0,93;1,00;0,99;0,98;0,94;0,99;0,98;0,79;0,59;5
+Beatrice Fischer;Gabriel Arendartchuk Flôr;0,80;1,00;1,00;0,92;0,98;1,00;0,95;0,95;0,91;0,95;4
+Beatrice Fischer;Gabriele Maria Freiberger;0,66;1,00;0,80;0,83;1,00;0,85;0,65;0,89;1,00;1,00;4
+Beatrice Fischer;Emanoel Alves Nazario;0,80;1,00;1,00;0,92;1,00;1,00;0,95;;0,93;0,95;4
+Beatrice Fischer;Yuri Nunes;0,82;1,00;1,00;0,92;1,00;1,00;0,95;0,97;0,93;0,95;4
+Djalma Leandro;Vinicius Vieira Murara;1,00;0,87;1,00;0,97;0,92;1,00;0,79;1,00;0,58;0,95;4
+Karina Teresa Medeiros;Lucas Veiga;1,00;0,93;1,00;0,92;0,80;1,00;0,75;1,00;0,96;0,54;4
+Beatrice Fischer;Karina Teresa Medeiros;0,82;1,00;1,00;0,92;0,82;1,00;0,75;0,97;0,69;0,96;3
+Beatrice Fischer;Yago Hanniel Kalinke da Silva;0,82;1,00;0,93;0,95;1,00;1,00;0,95;0,97;0,93;0,95;3
+Djalma Leandro;Giovanna Lopes Pontes;0,91;0,89;1,00;0,93;0,80;1,00;0,94;0,98;0,91;0,95;3
+Lucas Martins;Pedro Eduardo Bogomolof Taquegami;0,97;0,93;1,00;0,94;1,00;0,97;0,97;1,00;0,54;0,97;3
+Gabriel Arendartchuk Flôr;Gabriele Maria Freiberger;0,64;1,00;0,80;0,78;0,98;0,85;0,64;0,88;0,91;0,95;2
+Gabriel Arendartchuk Flôr;Vinicius Vieira Murara;0,93;0,77;1,00;0,97;0,73;0,94;0,77;0,98;0,97;0,90;2
+Gabriele Maria Freiberger;Emanoel Alves Nazario;0,63;1,00;0,80;0,78;1,00;0,85;0,64;;0,93;0,95;2
+Gabriele Maria Freiberger;Yuri Nunes;0,65;1,00;0,80;0,78;1,00;0,85;0,64;0,90;0,93;0,95;2
+Gabriele Maria Freiberger;Giovanna Lopes Pontes;0,65;1,00;0,80;0,83;1,00;0,79;0,65;0,90;0,57;0,97;2
+Gabriele Maria Freiberger;Yago Hanniel Kalinke da Silva;0,65;1,00;0,78;0,78;1,00;0,85;0,64;0,90;0,93;0,95;2
+Vinicius Vieira Murara;Yuri Nunes;0,94;0,77;1,00;0,97;0,75;0,94;0,77;1,00;0,97;0,90;2
+Gabriel Arendartchuk Flôr;Fabricio Silva;0,94;0,91;0,99;0,93;0,96;0,92;0,92;0,93;0,78;0,97;1
+Gabriele Maria Freiberger;Karina Teresa Medeiros;0,65;1,00;0,80;0,78;0,82;0,85;0,80;0,90;0,69;0,96;1
+Vinicius Vieira Murara;Emanoel Alves Nazario;0,92;0,77;1,00;0,97;0,75;0,94;0,77;;0,97;0,90;1
+Vinicius Vieira Murara;Yago Hanniel Kalinke da Silva;0,87;0,77;0,93;0,93;0,75;0,94;0,77;1,00;0,97;0,90;1
+Emanoel Alves Nazario;Fabricio Silva;0,94;0,91;0,99;0,93;0,97;0,92;0,92;;0,89;0,97;1
+Yuri Nunes;João Rodrigues;0,94;0,76;0,97;0,93;0,75;0,97;0,77;0,99;0,97;0,86;1
+Yuri Nunes;Fabricio Silva;0,96;0,91;0,99;0,93;0,97;0,92;0,92;0,95;0,89;0,97;1
+João Rodrigues;Yago Hanniel Kalinke da Silva;0,87;0,76;0,90;0,89;0,75;0,97;0,77;0,99;0,97;0,86;1
+Gabriel Arendartchuk Flôr;João Rodrigues;0,93;0,76;0,97;0,93;0,73;0,97;0,77;0,97;0,96;0,86;0
+Felipe Formigari;Lucas Martins;0,87;0,86;0,95;0,94;0,80;0,89;0,89;0,92;0,28;0,95;0
+Vinicius Vieira Murara;João Pedro Scheid;0,90;0,78;0,91;0,94;0,88;0,81;0,96;0,95;0,96;0,93;0
+Emanoel Alves Nazario;João Rodrigues;0,92;0,76;0,97;0,93;0,75;0,97;0,77;;0,97;0,86;0
+João Rodrigues;João Pedro Scheid;0,90;0,78;0,95;0,90;0,88;0,89;0,96;0,96;0,95;0,95;0
+Fabricio Silva;Yago Hanniel Kalinke da Silva;0,90;0,91;0,92;0,97;0,97;0,92;0,92;0,95;0,90;0,97;0
+Henrique Silva;Rafael Souza;0,72;0,76;0,88;0,90;0,73;0,90;0,69;0,92;0,63;0,95;0
