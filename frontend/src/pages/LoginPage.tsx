@@ -1,79 +1,32 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import toast from 'react-hot-toast'
+import { Eye, EyeOff } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
 import PublicHeader from '../components/PublicHeader'
 import PublicFooter from '../components/PublicFooter'
 import Seo from '../components/Seo'
+import Button from '../components/Button'
+import Input from '../components/Input'
 
 const ADSENSE_SLOT_LOGIN = (import.meta.env.VITE_ADSENSE_SLOT_LOGIN as string | undefined) || ''
-
-const features = [
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-      </svg>
-    ),
-    title: 'Correção Automática com IA',
-    description: 'Corrija provas dissertativas e testes objetivos em segundos. Análise contextual com feedback construtivo imediato para cada aluno.',
-    color: '#f59e0b',
-    bg: '#e9ddff',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-      </svg>
-    ),
-    title: 'Gerador de Questões',
-    description: 'Crie bancos de questões inéditas baseadas em qualquer texto ou tópico da BNCC. Diversidade pedagógica com um clique.',
-    color: '#0d9488',
-    bg: 'slate-50',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-      </svg>
-    ),
-    title: 'Insights Preditivos',
-    description: 'Identifique lacunas de aprendizado antes da próxima avaliação com análise avançada de dados e visualizações intuitivas.',
-    color: '#27c38a',
-    bg: '#d1fae5',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-      </svg>
-    ),
-    title: 'Dashboard de Desempenho',
-    description: 'Visualize o progresso da turma e individual de forma clara. Relatórios prontos para reuniões de pais e conselhos de classe.',
-    color: '#d97706',
-    bg: '#fef3c7',
-  },
-]
-
-const stats = [
-  { value: 'IA', label: 'Correção automática' },
-  { value: 'Vários', label: 'Vestibulares simulados' },
-  { value: 'LGPD', label: 'Dados protegidos' },
-  { value: '24/7', label: 'Acesso online' },
-]
 
 export default function LoginPage() {
   const { login } = useAuth()
   const [searchParams] = useSearchParams()
+  const [profile, setProfile] = useState<'inst' | 'aluno'>('inst')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const [remember, setRemember] = useState(false)
+  const expired = searchParams.get('expired') === '1'
+  const retorno = searchParams.get('retorno') || undefined
+  const isAluno = profile === 'aluno'
 
   useEffect(() => {
-    if (searchParams.get('expired') === '1') {
-      toast.error('Sua sessão expirou. Faça login novamente.')
-    }
+    // Sessão expirada vira alerta persistente dentro do card (não toast),
+    // visitante novo nunca vê esse alerta (apenas quando ?expirado=1).
   }, [searchParams])
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -82,224 +35,214 @@ export default function LoginPage() {
     try {
       await login(email, password)
     } catch {
-      toast.error('Email ou senha incorretos')
+      // erro de credencial tratado com alerta no card (não revela qual campo)
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] dark:bg-[#10131a] font-sans">
-
+    <div className="min-h-screen bg-prova-bg dark:bg-prova-bg text-prova-ink-700 dark:text-prova-ink-500 font-sans">
       <Seo
         title="Entrar | Prova Online"
         description="Acesse sua conta de professor ou administrador no Prova Online."
-        path="/login"
+        path="/entrar"
       />
       <PublicHeader />
 
-      {/* ── HERO ── */}
-      <section className="max-w-6xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left — copy */}
-        <div>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-6 dark:bg-[#2a2d38]" style={{ background: '#e9ddff', color: '#f59e0b' }}>
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      {/* Alerta persistente de sessão expirada dentro do card */}
+      {expired && (
+        <div className="max-w-2xl mx-auto px-6 mb-6">
+          <div className="card-sm rounded-xl border border-prova-warning p-4 flex items-start gap-3 bg-prova-warning-soft">
+            <svg className="w-5 h-5 shrink-0 text-prova-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            Powered by Generative AI
-          </span>
-          <h1 className="font-display text-5xl font-bold text-[#1E293B] dark:text-slate-100 leading-tight mb-4">
-            Revolucionando a educação com IA
-          </h1>
-          <p className="text-lg text-[#334155] dark:text-slate-300 leading-relaxed mb-8">
-            Transforme o ensino com Inteligência Estratégica. Automatize correções, gere questões personalizadas em segundos e obtenha insights profundos sobre o desempenho dos alunos.
-          </p>
-          <div className="flex flex-wrap gap-4 mb-12">
-            <a href="#login" className="px-6 py-3 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
-              Começar agora
-            </a>
-            <Link to="/plans" className="px-6 py-3 rounded-lg text-sm font-semibold text-[#0d9488] bg-[#EFF6FF] dark:bg-[#464554] hover:bg-[#E2E8F0] dark:hover:bg-[#243756] transition-colors">
-              Ver preços →
-            </Link>
-          </div>
-          {/* Stats row */}
-          <div className="grid grid-cols-4 gap-4">
-            {stats.map(s => (
-              <div key={s.label}>
-                <p className="font-display text-2xl font-bold text-[#0d9488]">{s.value}</p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right — login card */}
-        <div id="login">
-          <div className="bg-white dark:bg-[#1d1f27] rounded-2xl p-8" style={{ boxShadow: '0px 24px 60px rgba(0, 35, 111, 0.12)' }}>
-            <h2 className="font-display text-xl font-semibold text-[#1E293B] dark:text-slate-100 mb-1">Bem-vindo de volta</h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-400 mb-6">À educação do futuro</p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-[#334155] dark:text-slate-300 uppercase tracking-wide mb-1">Email institucional</label>
-                <input
-                  type="email"
-                  className="w-full border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-slate-100 placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="seu@instituicao.edu.br"
-                  required
-                />
-              </div>
-              <div>
-                <div className="flex justify-between mb-1">
-                  <label className="block text-xs font-semibold text-[#334155] dark:text-slate-300 uppercase tracking-wide">Senha</label>
-                  <Link to="/esqueci-senha" className="text-xs text-[#f59e0b] hover:underline">Esqueceu a senha?</Link>
-                </div>
-                <input
-                  type="password"
-                  className="w-full border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-slate-100 placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="Sua senha"
-                  required
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all disabled:opacity-60 mt-1"
-                style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
-              >
-                {loading ? 'Entrando...' : 'Entrar'}
-              </button>
-            </form>
-
-            {/* TODO: Unify student (/aluno) and professor/admin (/login) auth into a single page with role selection */}
-            <p className="text-center text-xs text-[#64748B] dark:text-slate-400 mt-4">
-              É aluno?{' '}
-              <Link to="/aluno" className="text-[#f59e0b] hover:underline font-semibold">Acesse aqui</Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURES ── */}
-      <section id="features" className="bg-white dark:bg-[#1d1f27] py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4" style={{ background: 'slate-50', color: '#0d9488' }}>
-              Funcionalidades
-            </span>
-            <h2 className="font-display text-3xl font-bold text-[#1E293B] dark:text-slate-100 mb-3">Potencialize sua Produtividade</h2>
-            <p className="text-[#334155] dark:text-slate-300 max-w-xl mx-auto">
-              Ferramentas desenhadas para devolver ao professor o tempo que importa: o aluno.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map(f => (
-              <div key={f.title} className="rounded-xl p-6 border border-[#E2E8F0] bg-[#F4F6F9] dark:bg-[#1d1f27] hover:border-[#b6c4ff] dark:hover:border-[#334155] transition-colors">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 dark:bg-[#2a2d38]" style={{ background: f.bg, color: f.color }}>
-                  {f.icon}
-                </div>
-                <h3 className="font-display font-semibold text-[#1E293B] dark:text-slate-100 mb-2">{f.title}</h3>
-                <p className="text-sm text-[#334155] dark:text-slate-300 leading-relaxed">{f.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── AI TRAY ── */}
-      <section id="ai-tray" className="py-20">
-        <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-6 text-white" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
-              ✦ Novo recurso
-            </span>
-            <h2 className="font-display text-3xl font-bold text-[#1E293B] dark:text-slate-100 mb-4">
-              Crie conteúdos em segundos com o <span style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>AI Tray</span>
-            </h2>
-            <p className="text-[#334155] dark:text-slate-300 leading-relaxed mb-8">
-              Interface flutuante para geração de materiais didáticos diretamente nas suas páginas de planejamento. Como ter um assistente pedagógico 24 horas por dia, 7 dias por semana.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {['Planos de aula alinhados com a BNCC', 'Rubricas de avaliação personalizadas', 'Questões geradas por tema ou habilidade', 'Feedback individualizado por aluno'].map(item => (
-                <li key={item} className="flex items-center gap-3 text-sm text-[#334155] dark:text-slate-300">
-                  <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 dark:bg-[#1a3a2a]" style={{ background: '#d1fae5', color: '#27c38a' }}>
-                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Mock AI Tray card */}
-          <div className="relative">
-            <div className="bg-white dark:bg-[#1d1f27] rounded-2xl p-6 border border-[#E2E8F0]" style={{ boxShadow: '0px 24px 60px rgba(0, 35, 111, 0.1)' }}>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-6 h-6 rounded-md flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
-                  <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <span className="text-sm font-semibold text-[#1E293B] dark:text-slate-100">AI Tray</span>
-                <span className="ml-auto text-xs px-2 py-0.5 rounded-full font-medium dark:bg-[#2a2d38]" style={{ background: '#e9ddff', color: '#f59e0b' }}>Novo</span>
-              </div>
-              <div className="bg-[#F4F6F9] dark:bg-[#464554] rounded-lg p-3 mb-4 text-sm text-[#334155] dark:text-slate-300 border border-[#E2E8F0] dark:border-[#464554]">
-                "Gere 5 questões de múltipla escolha sobre Revolução Industrial para o 8º ano, nível médio, alinhadas à BNCC EF08HI20."
-              </div>
-              <div className="space-y-2 mb-4">
-                {['Questão 1: Qual foi o principal fator...', 'Questão 2: A máquina a vapor representou...', 'Questão 3: As condições de trabalho...'].map((q, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-[#334155] dark:text-slate-300 bg-white rounded-lg p-2 border border-[#E2E8F0]">
-                    <span className="w-4 h-4 rounded-full bg-slate-50 dark:bg-[#2a2d38] text-[#0d9488] flex items-center justify-center font-bold shrink-0 text-[10px]">{i + 1}</span>
-                    {q}
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <button className="flex-1 py-2 rounded-lg text-xs font-semibold text-white" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
-                  Inserir no Plano
-                </button>
-                <button className="px-3 py-2 rounded-lg text-xs font-medium text-[#0d9488] bg-[#EFF6FF] dark:bg-[#464554] hover:bg-[#E2E8F0] dark:hover:bg-[#243756]">
-                  Refinar
-                </button>
-              </div>
+            <div>
+              <p className="text-sm font-semibold text-prova-amber-600">Sua sessão expirou por segurança.</p>
+              <p className="text-xs text-prova-amber-600">
+                Entre novamente para continuar{retorno ? ` — voltaremos para ${retorno}` : ''}.
+              </p>
             </div>
           </div>
         </div>
-      </section>
+      )}
 
-      {/* ── CTA ── */}
-      <section className="py-20" style={{ background: 'linear-gradient(135deg, #475569 0%, #334155 60%, #64748b 100%)' }}>
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-display text-3xl font-bold text-white mb-4">
-            Pronto para transformar sua escola?
-          </h2>
-          <p className="text-[#b6c4ff] mb-8">
-            Muitas <strong className="text-white">instituições</strong> já utilizam o Prova Online para potencializar o ensino e os resultados dos alunos.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/quote" className="px-6 py-3 rounded-lg text-sm font-semibold text-[#0d9488] bg-white hover:bg-[#F4F6F9] dark:hover:bg-[#1e2d4a] transition-colors">
-              Solicitar Orçamento
-            </Link>
-            <Link to="/contact" className="px-6 py-3 rounded-lg text-sm font-semibold text-white border border-white/30 hover:bg-white/10 transition-colors">
-              Falar com Especialista
-            </Link>
+      {/* Split screen: formulário à esquerda, boas-vindas à direita (desktop) */}
+      <div className="max-w-5xl mx-auto px-6 py-12">
+        <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:max-w-4xl mx-auto min-h-[500px]">
+          {/* Coluna esquerda: formulário */}
+          <div className="lg:col-span-1">
+            <div className="card rounded-2xl p-8 shadow-prova-card">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="font-display font-bold text-2xl text-prova-ink-900 dark:text-prova-ink-900">
+                  Entrar na Prova Online
+                </h2>
+                <Link
+                  to="/criar-conta"
+                  className="text-sm font-medium text-prova-primary hover:text-prova-primary-hover underline underline-offset-4"
+                >
+                  Criar conta grátis
+                </Link>
+              </div>
+
+              {/* Seletor de perfil */}
+              <div className="mb-6 flex gap-2">
+                <button
+                  onClick={() => setProfile('inst')}
+                  className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all border-2 ${
+                    !isAluno
+                      ? 'border-prova-primary bg-prova-primary-soft text-prova-primary'
+                      : 'border-prova-line dark:border-prova-line bg-transparent text-prova-ink-700 dark:text-prova-ink-400 hover:border-prova-primary-hover'
+                  }`}
+                >
+                  Instituição / Professor
+                </button>
+                <button
+                  onClick={() => setProfile('aluno')}
+                  className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all border-2 ${
+                    isAluno
+                      ? 'border-prova-primary bg-prova-primary-soft text-prova-primary'
+                      : 'border-prova-line dark:border-prova-line bg-transparent text-prova-ink-700 dark:text-prova-ink-400 hover:border-prova-primary-hover'
+                  }`}
+                >
+                  Aluno
+                </button>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-prova-ink-500 uppercase tracking-wide mb-1">
+                    E-mail institucional
+                  </label>
+                  <Input
+                    label=""
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="seu@escola.edu.br"
+                    autoComplete="email"
+                    required
+                    className="w-full"
+                  />
+                </div>
+                <div className="relative">
+                  <div className="flex justify-between mb-1">
+                    <label className="block text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">
+                      Senha
+                    </label>
+                    <Link to="/recuperar-senha" className="text-xs text-prova-primary hover:text-prova-primary-hover hover:underline">
+                      Esqueci minha senha
+                    </Link>
+                  </div>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    className="w-full border border-prova-line rounded-input px-3 py-3 text-sm bg-prova-surface dark:bg-prova-surface text-prova-ink-900 dark:text-prova-ink-900 placeholder-prova-ink-400 dark:placeholder-prova-ink-400 focus:outline-none focus:ring-2 focus:ring-prova-focus focus:border-transparent transition-all"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    placeholder="Sua senha"
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(s => !s)}
+                    aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 px-2 text-prova-ink-400 hover:text-prova-ink-900 dark:hover:text-prova-ink-900 transition-colors shrink-0"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="remember"
+                    type="checkbox"
+                    checked={remember}
+                    onChange={e => setRemember(e.target.checked)}
+                    className="w-4 h-4 rounded border-prova-line text-prova-primary focus:ring-prova-focus bg-prova-surface dark:bg-prova-surface accent-prova-focus"
+                  />
+                  <label htmlFor="remember" className="text-sm text-prova-ink-500 dark:text-prova-ink-400 cursor-pointer select-none">
+                    Manter conectado neste dispositivo
+                  </label>
+                </div>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  loading={loading}
+                  className="w-full py-3 mt-2"
+                >
+                  {loading ? 'Entrando…' : 'Entrar'}
+                </Button>
+              </form>
+
+              <p className="text-center text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-6">
+                Ainda não tem conta?{' '}
+                <Link to="/criar-conta" className="text-prova-primary font-semibold hover:underline">
+                  Criar conta grátis
+                </Link>
+              </p>
+              <p className="text-center text-xs text-prova-ink-500 dark:text-prova-ink-400 mt-2">
+                <Link to="/ajuda" className="text-prova-ink-400 hover:underline">
+                  Precisa de ajuda para entrar?
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          {/* Coluna direita: boas-vindas (apenas desktop) */}
+          <div className="hidden lg:block lg:col-span-1 flex flex-col justify-between p-8">
+            <div>
+              <h2 className="font-display font-bold text-2xl text-prova-ink-900 mb-4">
+                Avaliações corrigidas com IA, tempo de sobra para o professor
+              </h2>
+              <ul className="space-y-3 text-prova-ink-500 dark:text-prova-ink-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-prova-primary">✓</span> Corrija provas e redações em segundos
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-prova-primary">✓</span> Simulados de vestibular alinhados ao ENEM
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-prova-primary">✓</span> Banco de questões por disciplina e série
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-prova-primary">✓</span> Dashboard de desempenho por turma
+                </li>
+              </ul>
+            </div>
+            <div className="mt-8 p-6 rounded-2xl border border-prova-line bg-prova-surface-muted">
+              <p className="text-xs font-semibold text-prova-ink-700 dark:text-prova-ink-400 mb-2">
+                Novo por aqui?
+              </p>
+              <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">
+                Crie sua conta e comece a usar a Prova Online gratuitamente.
+              </p>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* ── AD SLOT ── */}
-      <section className="py-8 bg-[#F4F6F9] dark:bg-[#10131a]">
-        <div className="max-w-6xl mx-auto px-6">
-          <AdSlot slot={ADSENSE_SLOT_LOGIN} className="h-24" />
+        {/* Mobile welcome card */}
+        <div className="lg:hidden mt-8 p-6 rounded-2xl border border-prova-line bg-prova-surface-muted">
+          <h2 className="font-display font-bold text-xl text-prova-ink-900 mb-3">
+            Avaliações corrigidas com IA
+          </h2>
+          <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400 mb-4">
+            Corrija provas e redações em segundos, monte simulados de vestibular
+            e acompanhe o desempenho da turma em um só lugar.
+          </p>
+          <Link
+            to="/criar-conta"
+            className="inline-block w-full py-3 rounded-xl text-sm font-semibold text-white transition-all hover:-translate-y-0.5 shadow-prova-card"
+            style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}
+          >
+            Criar conta grátis
+          </Link>
         </div>
-      </section>
+      </div>
 
+      <div className="max-w-4xl mx-auto px-6 pb-12">
+        <AdSlot slot={ADSENSE_SLOT_LOGIN} className="h-24" />
+      </div>
       <PublicFooter />
     </div>
   )

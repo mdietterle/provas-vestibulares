@@ -131,7 +131,7 @@ export default function CorrectionsPage() {
             {attentionItems.map(({ cls, exam, pendingCount, correctingCount, stuckCount }) => (
               <Link
                 key={exam.id}
-                to={`/exams/${exam.id}/submissions`}
+                to={`/painel/exams/${exam.id}/submissions`}
                 className={
                   "w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-white dark:bg-[#1d1f27] border text-left hover:bg-slate-50 dark:hover:bg-slate-900/20 transition-colors " +
                   (stuckCount > 0 ? "border-red-300 dark:border-red-800" : "border-slate-200 dark:border-slate-800")
@@ -221,7 +221,7 @@ export default function CorrectionsPage() {
                         return (
                           <Link
                             key={exam.id}
-                            to={`/exams/${exam.id}/submissions`}
+                            to={`/painel/exams/${exam.id}/submissions`}
                             className="flex items-center gap-3 px-5 py-3 hover:bg-[#F4F6F9] dark:hover:bg-white/5 transition-colors"
                           >
                             <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#eef2ff] dark:bg-slate-800">

@@ -25,15 +25,17 @@ if (typeof globalThis.localStorage === 'undefined') {
 export function getPublicPaths(): string[] {
   return [
     '/',
-    '/plans',
-    '/quote',
-    '/contact',
+    '/precos',
+    '/orcamento',
+    '/contato',
+    '/recuperar-senha',
     '/privacidade',
     '/termos',
     '/sobre',
     '/ajuda',
     '/universidades',
     '/calendario',
+    '/seguranca-e-lgpd',
     ...UNIVERSITIES.map(u => `/universidades/${u.slug}`),
     ...Object.keys(STUDY_GUIDES).map(slug => `/universidades/${slug}/como-estudar`),
   ]

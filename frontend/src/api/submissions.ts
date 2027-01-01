@@ -68,6 +68,27 @@ export const submissionsApi = {
     })
   },
 
+  /** Upload de ZIP com várias provas digitalizadas para correção automática. */
+  professorUploadScanZip: (examId: number, file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post<{
+      message: string
+      processed: {
+        file: string
+        submission_id: number
+        student_id: number
+        student_name: string
+        qr_code?: string | null
+        identification_method: string
+        identification_confidence: string
+      }[]
+      errors: { file: string; error: string; read_name?: string; method?: string }[]
+    }>(`/submissions/exams/${examId}/professor-upload-scan`, form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+  },
+
   saveDraft: (submissionId: number, answers: { exam_question_id: number; selected_option_id?: number; essay_text?: string; essay_image_base64?: string }[]) =>
     api.patch(`/submissions/${submissionId}/draft`, { answers }),
 }

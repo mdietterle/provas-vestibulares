@@ -23,6 +23,8 @@ export interface Submission {
   submitted_at: string
   /** Quando o status virou 'correcting' pela última vez; null fora desse estado. */
   correcting_since?: string | null
+  /** Texto do QR code lido da prova digitalizada (EXAM:<id>:STUDENT:<id>). */
+  qr_code?: string | null
   student: User
   answers: SubmissionAnswer[]
 }

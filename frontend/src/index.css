@@ -1,177 +1,199 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design Tokens via CSS Variables ─────────────────────────────────────── */
+/* ── Design Tokens via CSS Variables (Seção 3 da especificação) ────────────── */
 :root {
-  --color-bg: #F8FAFC;
-  --color-surface: #ffffff;
-  --color-surface-low: #F1F5F9;
-  --color-surface-mid: #E2E8F0;
-  --color-surface-high: #CBD5E1;
-  --color-on-surface: #0F172A;
-  --color-on-surface-variant: #334155;
-  --color-muted: #64748B;
-  --color-outline: #CBD5E1;
-  --color-primary: #475569;
-  --color-primary-hover: #334155;
-  --color-secondary: #64748b;
-  --color-sidebar-bg: #0F172A;
-  --color-sidebar-text: #E2E8F0;
-  --color-sidebar-active: #475569;
-  --shadow-card: 0px 4px 20px rgba(15, 23, 42, 0.06);
-  --shadow-card-hover: 0px 8px 30px rgba(15, 23, 42, 0.10);
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF1F5;
+  --color-ink-900: #0E1B2E;
+  --color-ink-700: #334155;
+  --color-ink-500: #5B6B80;
+  --color-ink-400: #8494A9;
+  --color-line: #DCE3EC;
+  --color-navy-900: #0B2547;
+  --color-navy-700: #123A6D;
+  --color-primary: #0B5FA5;
+  --color-primary-hover: #094E88;
+  --color-primary-soft: #E3EFF9;
+  --color-teal-600: #0E7C7B;
+  --color-teal-soft: #E0F2F1;
+  --color-amber-600: #B45309;
+  --color-amber-500: #D97706;
+  --color-amber-soft: #FEF3C7;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-focus: #2563EB;
+  --shadow-sm: 0 1px 2px rgb(14 27 46 / 0.06);
+  --shadow-md: 0 8px 24px rgb(14 27 46 / 0.08);
+  --shadow-lg: 0 24px 48px rgb(14 27 46 / 0.12);
+  --radius-input: 10px;
+  --radius-card: 16px;
+  --radius-mock: 20px;
+  --radius-pill: 999px;
 }
 
 html.dark {
   color-scheme: dark;
-  --color-bg: #0F172A;
-  --color-surface: #1E293B;
-  --color-surface-low: #1E293B;
-  --color-surface-mid: #334155;
-  --color-surface-high: #475569;
-  --color-on-surface: #F8FAFC;
-  --color-on-surface-variant: #E2E8F0;
-  --color-muted: #94A3B8;
-  --color-outline: #334155;
-  --color-primary: #94a3b8;
-  --color-primary-hover: #cbd5e1;
-  --color-secondary: #cbd5e1;
-  --color-sidebar-bg: #020617;
-  --color-sidebar-text: #CBD5E1;
-  --color-sidebar-active: #475569;
-  --shadow-card: 0px 4px 20px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0px 8px 30px rgba(0, 0, 0, 0.4);
+  --color-bg: #0B1220;
+  --color-surface: #111B2E;
+  --color-surface-muted: #16233A;
+  --color-ink-900: #F1F5F9;
+  --color-ink-700: #CBD5E1;
+  --color-ink-500: #9FB0C6;
+  --color-ink-400: #6B7B93;
+  --color-line: #24344D;
+  --color-primary: #3B9BD4;
+  --color-primary-hover: #5AADDE;
+  --color-primary-soft: #14324E;
+  --color-teal-600: #2AB5B3;
+  --color-teal-soft: #103A3E;
+  --color-amber-600: #F2B25C;
+  --color-amber-500: #F2B25C;
+  --color-amber-soft: #3D2E12;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.35);
 }
 
 @layer base {
   body {
     @apply font-sans transition-colors duration-200;
     background-color: var(--color-bg);
-    color: var(--color-on-surface);
+    color: var(--color-ink-700);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--color-ink-900);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--color-ink-900);
+  }
+  h4, h5, h6 {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--color-ink-900);
+  }
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+  .font-brand {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
   html.dark option,
   html.dark select {
     background-color: var(--color-surface);
-    color: var(--color-on-surface);
+    color: var(--color-ink-900);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
   /* ── Buttons ─ */
   .btn {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-offset-1
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2 rounded-[var(--radius-input)]
+           font-medium text-sm transition-all duration-200 focus:outline-none focus-visible:ring-4
            disabled:opacity-40 disabled:cursor-not-allowed select-none;
   }
   .btn-primary {
-    @apply btn text-white active:scale-[0.98]
-           hover:-translate-y-0.5;
+    @apply btn text-white active:scale-[0.98] hover:-translate-y-0.5;
     background-color: var(--color-primary);
-    box-shadow: var(--shadow-card);
+    color: #ffffff;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
   }
-  .btn-primary:focus {
-    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px rgba(71, 85, 105, 0.4);
+  .btn-primary:focus-visible {
+    box-shadow: 0 0 0 4px rgb(14 27 46 / 0.15), var(--shadow-sm);
   }
   .btn-primary:hover {
     background-color: var(--color-primary-hover);
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: var(--shadow-md);
   }
   .btn-secondary {
     @apply btn border active:scale-[0.98] hover:-translate-y-0.5;
     background-color: var(--color-surface);
-    color: var(--color-primary);
-    border-color: var(--color-outline);
+    color: var(--color-ink-900);
+    border-color: var(--color-line);
   }
   .btn-secondary:hover {
-    background-color: var(--color-surface-low);
+    background-color: var(--color-surface-muted);
     border-color: var(--color-primary);
   }
-  .btn-ai {
-    @apply btn text-white focus:ring-slate-500/40 active:scale-[0.98]
-           hover:-translate-y-0.5;
-    background-color: var(--color-primary);
-    box-shadow: 0 2px 14px rgba(71, 85, 105, 0.2);
+  .btn-ghost {
+    @apply btn;
+    background: transparent;
+    color: var(--color-ink-900);
   }
-  .btn-ai:hover {
-    background-color: var(--color-primary-hover);
-    box-shadow: 0 8px 24px rgba(71, 85, 105, 0.3);
+  .btn-ghost:hover {
+    background-color: var(--color-surface-muted);
+    color: var(--color-primary);
   }
   .btn-danger {
     @apply btn bg-red-50 text-red-700 border border-red-200
            hover:bg-red-100 focus:ring-red-400/40
            dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/50 dark:hover:bg-red-900/50;
   }
-  .btn-danger-solid {
-    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/40 shadow-sm;
-  }
   .btn-sm {
-    @apply px-3 py-1.5 text-xs;
+    @apply btn min-h-[44px] px-3 py-1.5 text-xs rounded-[var(--radius-input)];
   }
   .btn-xs {
-    @apply px-2.5 py-1 text-xs rounded-md;
-  }
-  .btn-ghost {
-    @apply btn bg-transparent hover:bg-[var(--color-surface-low)];
-    color: var(--color-on-surface-variant);
-  }
-  .btn-ghost:focus {
-    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px rgba(71, 85, 105, 0.2);
-  }
-  .btn-ghost:hover {
-    color: var(--color-primary);
+    @apply btn min-h-[40px] px-2.5 py-1 text-xs rounded-md;
   }
 
   /* ── Cards ─ */
   .card {
-    @apply rounded-2xl border p-6 transition-shadow duration-200;
+    @apply rounded-[var(--radius-card)] border p-6 transition-all duration-200;
     background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    color: var(--color-on-surface);
-    box-shadow: var(--shadow-card);
-  }
-  .card-sm {
-    @apply rounded-xl border p-4;
-    background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    color: var(--color-on-surface);
-    box-shadow: var(--shadow-card);
+    border-color: var(--color-line);
+    color: var(--color-ink-700);
+    box-shadow: var(--shadow-sm);
   }
   .card-hover {
-    @apply card transition-all duration-200;
+    @apply card;
   }
   .card-hover:hover {
-    @apply -translate-y-0.5;
     border-color: var(--color-primary);
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .card-padded {
+    @apply rounded-[var(--radius-card)] border p-6;
+    background-color: var(--color-surface);
+    border-color: var(--color-line);
+    color: var(--color-ink-700);
   }
 
   /* ── Inputs ─ */
   .input {
-    @apply w-full border rounded-xl px-3 py-2 text-sm
+    @apply w-full border rounded-[var(--radius-input)] px-3 py-2.5 text-sm
            focus:outline-none focus:ring-4 focus:border-[var(--color-primary)]
            transition-all duration-150;
     background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    color: var(--color-on-surface);
+    border-color: var(--color-line);
+    color: var(--color-ink-900);
   }
   .input::placeholder {
-    color: var(--color-muted);
+    color: var(--color-ink-500);
   }
   .input:focus {
-    box-shadow: 0 0 0 4px rgba(71, 85, 105, 0.1);
+    box-shadow: 0 0 0 4px rgb(59 155 212 / 0.15);
   }
   .input-sm {
-    @apply input py-1.5 text-xs;
+    @apply input py-1.5 text-xs rounded-md;
   }
   .label {
-    @apply block text-xs font-semibold mb-1 tracking-wide;
-    color: var(--color-muted);
+    @apply block text-xs font-semibold mb-1.5 tracking-wide uppercase;
+    color: var(--color-ink-500);
   }
 
   /* ── Badges ── */
@@ -179,24 +201,24 @@ html.dark {
     @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
   }
   .badge-success {
-    @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60
-           dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800/60;
+    @apply badge bg-[#E0F2F1] text-[#15803D] ring-1 ring-[#2AB5B3]/60
+           dark:bg-[#103A3E] dark:text-[#34D3D3] dark:ring-[#2AB5B3]/60;
   }
   .badge-warning {
-    @apply badge bg-amber-50 text-amber-700 ring-1 ring-amber-200/60
-           dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800/60;
+    @apply badge bg-[#FEF3C7] text-[#B45309] ring-1 ring-[#D97706]/60
+           dark:bg-[#3D2E12] dark:text-[#F2B25C] dark:ring-[#F2B25C]/60;
   }
   .badge-neutral {
     @apply badge ring-1;
-    background-color: var(--color-surface-low);
-    color: var(--color-muted);
-    ring-color: var(--color-outline);
+    background-color: var(--color-surface-muted);
+    color: var(--color-ink-500);
+    ring-color: var(--color-line);
   }
   .badge-primary {
     @apply badge ring-1;
-    background-color: rgba(71, 85, 105, 0.1);
+    background-color: var(--color-primary-soft);
     color: var(--color-primary);
-    ring-color: rgba(71, 85, 105, 0.2);
+    ring-color: var(--color-primary) / 0.2;
   }
   .badge-danger {
     @apply badge bg-red-50 text-red-700 ring-1 ring-red-200/60
@@ -212,43 +234,43 @@ html.dark {
     @apply flex items-start justify-between mb-6 gap-4 flex-wrap;
   }
   .page-title {
-    @apply font-display text-xl font-bold leading-tight;
-    color: var(--color-on-surface);
+    @apply font-brand text-xl font-bold leading-tight;
+    color: var(--color-ink-900);
   }
   .page-subtitle {
     @apply text-sm mt-0.5;
-    color: var(--color-muted);
+    color: var(--color-ink-500);
   }
 
   /* ── Tables ── */
   .table-wrapper {
-    @apply rounded-2xl border overflow-x-auto;
+    @apply rounded-[var(--radius-card)] border overflow-x-auto;
     background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    box-shadow: var(--shadow-card);
+    border-color: var(--color-line);
+    box-shadow: var(--shadow-sm);
   }
   .table-head {
     @apply px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider border-b;
-    background-color: var(--color-surface-low);
-    border-color: var(--color-outline);
-    color: var(--color-muted);
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-line);
+    color: var(--color-ink-500);
   }
   .table-cell {
     @apply px-5 py-3.5 text-sm;
-    color: var(--color-on-surface-variant);
+    color: var(--color-ink-700);
   }
   .table-row {
     @apply border-b last:border-0 transition-colors duration-100;
-    border-color: var(--color-outline);
+    border-color: var(--color-line);
   }
   .table-row:hover {
-    background-color: var(--color-surface-low);
+    background-color: var(--color-surface-muted);
   }
 
   /* ── Section title ── */
   .section-title {
-    @apply font-display text-sm font-semibold mb-3;
-    color: var(--color-on-surface);
+    @apply font-brand text-sm font-semibold mb-3 uppercase tracking-wide;
+    color: var(--color-ink-900);
   }
 
   /* ── Nav items (sidebar) ── */
@@ -257,27 +279,27 @@ html.dark {
   }
   .nav-item-inactive {
     @apply nav-item;
-    color: var(--color-sidebar-text);
+    color: var(--color-ink-500);
   }
   .nav-item-inactive:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background-color: var(--color-surface-muted);
+    color: var(--color-primary);
   }
   .nav-item-active {
     @apply nav-item text-white;
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: var(--color-primary-soft);
   }
 
   /* ── Rich text ── */
   .rich-editor-body {
     @apply text-sm leading-relaxed min-h-[80px];
-    color: var(--color-on-surface);
+    color: var(--color-ink-700);
   }
   .rich-editor-body p { @apply mb-1; }
   .rich-editor-body p:last-child { @apply mb-0; }
   .rich-statement {
     @apply text-sm leading-relaxed;
-    color: var(--color-on-surface);
+    color: var(--color-ink-700);
   }
   .rich-statement p { @apply mb-1; }
   .rich-statement p:last-child { @apply mb-0; }

@@ -176,6 +176,22 @@ class SubjectOut(BaseModel):
 
     model_config = {"from_attributes": True}
 
+
+class SubjectDetailOut(SubjectOut):
+    """Detalhes da matéria incluindo provas do professor agrupadas por turma."""
+    exams_by_class: List["SubjectExamsByClass"] = []
+
+    model_config = {"from_attributes": True}
+
+
+class SubjectExamsByClass(BaseModel):
+    class_id: int
+    class_name: str
+    class_year: int
+    exams: List["ExamListOut"] = []
+
+    model_config = {"from_attributes": True}
+
 # ── Class ─────────────────────────────────────────────────────────────────────
 
 class ClassCreate(BaseModel):
@@ -195,6 +211,15 @@ class ClassOut(BaseModel):
     institution_id: int
     # Preenchido apenas para admin e professor da turma; sempre None para alunos.
     join_code: Optional[str] = None
+
+    model_config = {"from_attributes": True}
+
+
+class ClassDetailOut(ClassOut):
+    """Detalhes da turma incluindo provas do professor (para contexto professor)."""
+    exams: List["ExamListOut"] = []
+    teachers: List["TeachingAssignmentOut"] = []
+    students: List["UserOut"] = []
 
     model_config = {"from_attributes": True}
 
@@ -350,6 +375,13 @@ class ExamQuestionOut(BaseModel):
     order: int
     points: float
     question: QuestionOut
+    # Snapshot imutável dos dados da questão ao ser adicionada à prova
+    snapshot_statement: Optional[str] = None
+    snapshot_question_type: Optional[str] = None
+    snapshot_difficulty: Optional[str] = None
+    snapshot_criteria: Optional[str] = None
+    snapshot_image_base64: Optional[str] = None
+    snapshot_options: Optional[List[QuestionOptionOut]] = None
 
     model_config = {"from_attributes": True}
 
@@ -428,12 +460,13 @@ class SubmissionAnswerOut(BaseModel):
 class SubmissionOut(BaseModel):
     id: int
     exam_id: int
-    student_id: int
+    student_id: Optional[int] = None
     status: SubmissionStatus
     total_score: Optional[float]
     submitted_at: datetime
     correcting_since: Optional[datetime] = None
-    student: UserOut
+    qr_code: Optional[str] = None
+    student: Optional[UserOut] = None
     answers: List[SubmissionAnswerOut]
 
     model_config = {"from_attributes": True}
@@ -447,12 +480,12 @@ class SubmissionOut(BaseModel):
 class SubmissionListOut(BaseModel):
     id: int
     exam_id: int
-    student_id: int
+    student_id: Optional[int] = None
     status: SubmissionStatus
     total_score: Optional[float]
     submitted_at: datetime
     correcting_since: Optional[datetime] = None
-    student: UserOut
+    student: Optional[UserOut] = None
 
     model_config = {"from_attributes": True}
 

@@ -3,6 +3,7 @@ import toast from 'react-hot-toast'
 import { questionsApi } from '../../api'
 import type { Question, Subject } from '../../types'
 import Modal from '../../components/Modal'
+import RichTextEditor from '../../components/RichTextEditor'
 import { resolveImageSrc } from '../../utils/image'
 
 const SUMMATION_VALUES = [1, 2, 4, 8, 16, 32]
@@ -244,13 +245,10 @@ export default function QuestionFormModal({ editing, subjects, onClose, onSaved 
 
         <div>
           <label className="label">Enunciado</label>
-          <textarea
-            className="input"
-            rows={4}
-            placeholder="Digite o enunciado da questão..."
+          <RichTextEditor
             value={form.statement}
-            onChange={(e) => setForm({ ...form, statement: e.target.value })}
-            required
+            onChange={html => setForm({ ...form, statement: html })}
+            placeholder="Digite o enunciado da questão..."
           />
         </div>
 

@@ -1,12 +1,13 @@
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
 from app.deps import get_current_user, require_admin
-from app.models import Subject, User
-from app.schemas import SubjectCreate, SubjectOut, SubjectUpdate
+from app.models import Class, Exam, ExamQuestion, Subject, User, UserRole
+from app.schemas import ExamListOut
+from app.schemas import SubjectCreate, SubjectDetailOut, SubjectExamsByClass, SubjectOut, SubjectUpdate
 
 router = APIRouter(prefix="/subjects", tags=["subjects"])
 
@@ -45,7 +46,7 @@ def create_subject(
     return subj
 
 
-@router.get("/{subject_id}", response_model=SubjectOut)
+@router.get("/{subject_id}", response_model=SubjectDetailOut)
 def get_subject(
     subject_id: int,
     db: Session = Depends(get_db),
@@ -54,6 +55,51 @@ def get_subject(
     subj = db.get(Subject, subject_id)
     if not subj or subj.institution_id != current_user.institution_id:
         raise HTTPException(404, "Matéria não encontrada")
+
+    if current_user.role == UserRole.PROFESSOR:
+        from sqlalchemy import func
+
+        # Provas do professor nesta matéria
+        exams = (
+            db.query(Exam)
+            .filter(Exam.subject_id == subject_id, Exam.professor_id == current_user.id)
+            .options(joinedload(Exam.class_), joinedload(Exam.subject), joinedload(Exam.professor))
+            .order_by(Exam.created_at.desc())
+            .all()
+        )
+
+        # Contagem de questões por prova
+        q_counts = dict(
+            db.query(ExamQuestion.exam_id, func.count(ExamQuestion.id))
+            .filter(ExamQuestion.exam_id.in_([e.id for e in exams]))
+            .group_by(ExamQuestion.exam_id)
+            .all()
+        ) if exams else {}
+
+        # Agrupar por turma
+        classes_map = {}
+        for e in exams:
+            c = e.class_
+            if c.id not in classes_map:
+                classes_map[c.id] = {
+                    "class_id": c.id,
+                    "class_name": c.name,
+                    "class_year": c.year,
+                    "exams": [],
+                }
+            item = ExamListOut.model_validate(e)
+            item.question_count = q_counts.get(e.id, 0)
+            classes_map[c.id]["exams"].append(item.model_dump(mode="json"))
+
+        exams_by_class = list(classes_map.values())
+
+        return SubjectDetailOut(
+            id=subj.id,
+            name=subj.name,
+            institution_id=subj.institution_id,
+            exams_by_class=exams_by_class,
+        )
+
     return subj
 
 

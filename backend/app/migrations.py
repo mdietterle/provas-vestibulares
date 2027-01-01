@@ -31,6 +31,8 @@ def run_migrations() -> None:
         )""",
         "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS scan_file VARCHAR(500)",
         "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS correcting_since TIMESTAMP",
+        "ALTER TABLE exam_submissions ADD COLUMN IF NOT EXISTS qr_code VARCHAR(200)",
+        "ALTER TABLE IF EXISTS exam_submissions ALTER COLUMN student_id DROP NOT NULL",
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT",
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP",
         """CREATE TABLE IF NOT EXISTS enem_questions (
@@ -353,6 +355,46 @@ def run_migrations() -> None:
     migrations.append("ALTER TABLE IF EXISTS simulados ADD COLUMN IF NOT EXISTS current_index INTEGER DEFAULT 0")
     migrations.append("ALTER TABLE IF EXISTS simulado_questions ALTER COLUMN selected_letter TYPE VARCHAR(40)")
 
+    # FK CASCADE para deletar questões vinculadas a provas/respostas
+    migrations.append("""
+        DO $$
+        BEGIN
+            -- exam_questions.question_id -> questions.id
+            IF EXISTS (
+                SELECT 1 FROM information_schema.table_constraints tc
+                JOIN information_schema.key_column_usage kcu ON tc.constraint_name = kcu.constraint_name
+                WHERE tc.table_name = 'exam_questions' AND kcu.column_name = 'question_id'
+                  AND tc.constraint_type = 'FOREIGN KEY'
+            ) THEN
+                ALTER TABLE exam_questions DROP CONSTRAINT IF EXISTS exam_questions_question_id_fkey;
+                ALTER TABLE exam_questions ADD CONSTRAINT exam_questions_question_id_fkey
+                    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+            END IF;
+            -- submission_answers.exam_question_id -> exam_questions.id
+            IF EXISTS (
+                SELECT 1 FROM information_schema.table_constraints tc
+                JOIN information_schema.key_column_usage kcu ON tc.constraint_name = kcu.constraint_name
+                WHERE tc.table_name = 'submission_answers' AND kcu.column_name = 'exam_question_id'
+                  AND tc.constraint_type = 'FOREIGN KEY'
+            ) THEN
+                ALTER TABLE submission_answers DROP CONSTRAINT IF EXISTS submission_answers_exam_question_id_fkey;
+                ALTER TABLE submission_answers ADD CONSTRAINT submission_answers_exam_question_id_fkey
+                    FOREIGN KEY (exam_question_id) REFERENCES exam_questions(id) ON DELETE CASCADE;
+            END IF;
+            -- question_options.question_id -> questions.id
+            IF EXISTS (
+                SELECT 1 FROM information_schema.table_constraints tc
+                JOIN information_schema.key_column_usage kcu ON tc.constraint_name = kcu.constraint_name
+                WHERE tc.table_name = 'question_options' AND kcu.column_name = 'question_id'
+                  AND tc.constraint_type = 'FOREIGN KEY'
+            ) THEN
+                ALTER TABLE question_options DROP CONSTRAINT IF EXISTS question_options_question_id_fkey;
+                ALTER TABLE question_options ADD CONSTRAINT question_options_question_id_fkey
+                    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE;
+            END IF;
+        END $$
+    """)
+
     # Question reports
     migrations.append("""CREATE TABLE IF NOT EXISTS question_reports (
         id SERIAL PRIMARY KEY,
@@ -420,6 +462,14 @@ def run_migrations() -> None:
     # SimuladoQuestion polymorphic FK columns (Phase 1 backfill target)
     migrations.append("ALTER TABLE IF EXISTS simulado_questions ADD COLUMN IF NOT EXISTS vestibular_question_id INTEGER REFERENCES vestibular_questions(id)")
     migrations.append("ALTER TABLE IF EXISTS simulado_questions ADD COLUMN IF NOT EXISTS vq_exam_type VARCHAR(30)")
+
+    # Snapshot columns for exam_questions (immutable question copy at exam creation)
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_statement TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_question_type VARCHAR(20)")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_difficulty VARCHAR(20)")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_criteria TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_image_base64 TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_options JSONB")
 
     # Exam status and deadline columns
     migrations.append("ALTER TABLE IF EXISTS exams ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'draft'")

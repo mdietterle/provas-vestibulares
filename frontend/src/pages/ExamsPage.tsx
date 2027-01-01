@@ -561,7 +561,7 @@ export default function ExamsPage() {
                 {/* Actions */}
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
-                    to={`/exams/${exam.id}`}
+                    to={`/painel/exams/${exam.id}`}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-600 dark:text-slate-400"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -582,7 +582,7 @@ export default function ExamsPage() {
                             Entregue
                           </span>
                           <Link
-                            to={`/exams/${exam.id}/result`}
+                            to={`/painel/exams/${exam.id}/result`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-600 dark:text-slate-400"
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -594,7 +594,7 @@ export default function ExamsPage() {
                       ) : (
                         <>
                           <Link
-                            to={`/exams/${exam.id}/submit`}
+                            to={`/painel/exams/${exam.id}/submit`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90"
                             style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
                           >
@@ -604,7 +604,7 @@ export default function ExamsPage() {
                             Responder
                           </Link>
                           <Link
-                            to={`/exams/${exam.id}/scan`}
+                            to={`/painel/exams/${exam.id}/scan`}
                             title="Enviar foto da folha de respostas"
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-slate-500 dark:text-[#c4a4ff]"
                           >
@@ -637,7 +637,7 @@ export default function ExamsPage() {
                         </button>
                       )}
                       <Link
-                        to={`/exams/${exam.id}/submissions`}
+                        to={`/painel/exams/${exam.id}/submissions`}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#464554] text-xs font-semibold transition-colors hover:bg-gray-50 dark:hover:bg-[#0f1c37] text-gray-700 dark:text-slate-300"
                       >
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

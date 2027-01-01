@@ -17,8 +17,8 @@ function Avatar({ name }: { name: string }) {
   const initials = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('')
   return (
     <div
-      className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 select-none"
-      style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+      className="w-8 h-8 rounded-full flex items-center justify-center text-prova-bg text-xs font-bold shrink-0 select-none"
+      style={{ background: 'linear-gradient(135deg,var(--color-navy-900) 0%,var(--color-navy-700) 100%)' }}
     >
       {initials}
     </div>
@@ -32,11 +32,11 @@ function StatusBadge({ active }: { active: boolean }) {
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
         active
-          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-          : 'bg-gray-100 text-gray-600 dark:bg-[#464554] dark:text-slate-300'
+          ? 'bg-prova-teal-soft text-prova-teal-600 dark:bg-prova-teal-soft/30 dark:text-prova-teal-600'
+          : 'bg-prova-surface-muted text-prova-ink-500 dark:bg-prova-ink-400/20 dark:text-prova-ink-400'
       }`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#27c38a]' : 'bg-gray-400 dark:bg-[#908fa0]'}`} />
+      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-prova-teal-600' : 'bg-prova-ink-400 dark:bg-prova-ink-500'}`} />
       {active ? 'Ativo' : 'Inativo'}
     </span>
   )
@@ -53,8 +53,8 @@ function IconBtn({ onClick, title, children, danger }: {
       title={title}
       className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
         danger
-          ? 'text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
-          : 'text-[#334155] dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-[#1a2947]'
+          ? 'text-prova-danger dark:text-prova-danger hover:bg-prova-danger/10 dark:hover:bg-prova-danger/20'
+          : 'text-prova-ink-700 dark:text-prova-ink-400 hover:bg-prova-surface-muted dark:hover:bg-prova-ink-400/10'
       }`}
     >
       {children}
@@ -68,15 +68,15 @@ function BulkSummary({ result, createdLabel }: { result: ProfessorCsvImportResul
   return (
     <>
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-3 text-center"><p className="text-2xl font-bold text-green-700 dark:text-green-400">{result.created}</p><p className="text-xs text-green-600 dark:text-green-500">{createdLabel}</p></div>
-        <div className="bg-amber-50 dark:bg-amber-900/20 rounded-lg p-3 text-center"><p className="text-2xl font-bold text-amber-700 dark:text-amber-400">{result.skipped}</p><p className="text-xs text-amber-600 dark:text-amber-500">Já cadastrados</p></div>
-        <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-3 text-center"><p className="text-2xl font-bold text-red-700 dark:text-red-400">{result.errors.length}</p><p className="text-xs text-red-600 dark:text-red-500">Avisos</p></div>
+        <div className="bg-prova-success/10 rounded-lg p-3 text-center"><p className="text-2xl font-bold text-prova-success dark:text-prova-success">{result.created}</p><p className="text-xs text-prova-success dark:text-prova-success">{createdLabel}</p></div>
+        <div className="bg-prova-amber-soft rounded-lg p-3 text-center"><p className="text-2xl font-bold text-prova-amber-600 dark:text-prova-amber-500">{result.skipped}</p><p className="text-xs text-prova-amber-600 dark:text-prova-amber-500">Já cadastrados</p></div>
+        <div className="bg-prova-danger/10 rounded-lg p-3 text-center"><p className="text-2xl font-bold text-prova-danger dark:text-prova-danger">{result.errors.length}</p><p className="text-xs text-prova-danger dark:text-prova-danger">Avisos</p></div>
       </div>
       {result.errors.length > 0 && (
-        <div className="max-h-40 overflow-y-auto rounded-lg border border-red-200 bg-red-50 dark:bg-red-900/10 p-3">
-          <p className="text-xs font-semibold text-red-700 mb-1">Avisos por linha:</p>
+        <div className="max-h-40 overflow-y-auto rounded-lg border border-prova-danger/20 bg-prova-danger/10 p-3">
+          <p className="text-xs font-semibold text-prova-danger mb-1">Avisos por linha:</p>
           {result.errors.map((err, i) => (
-            <p key={i} className="text-xs text-red-600">Linha {err.row}{err.email ? ` (${err.email})` : ''}: {err.message}</p>
+            <p key={i} className="text-xs text-prova-danger">Linha {err.row}{err.email ? ` (${err.email})` : ''}: {err.message}</p>
           ))}
         </div>
       )}
@@ -350,7 +350,7 @@ export default function ProfessorsPage() {
       {/* Search + filters */}
       <div className="flex flex-wrap gap-2 items-center">
         <div className="relative flex-1 min-w-52">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9da5bc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -362,15 +362,15 @@ export default function ProfessorsPage() {
           />
         </div>
 
-        <div className="flex rounded-lg overflow-hidden border border-[#d0d9f0]">
+        <div className="flex rounded-lg overflow-hidden border border-prova-line">
           {(['all', 'active', 'inactive'] as const).map((s, i) => (
             <button
               key={s}
               onClick={() => setFilterStatus(s)}
-              className={`px-3 py-1.5 text-xs font-medium transition-colors ${i > 0 ? 'border-l border-[#d0d9f0]' : ''} ${
+              className={`px-3 py-1.5 text-xs font-medium transition-colors ${i > 0 ? 'border-l border-prova-line' : ''} ${
                 filterStatus === s
-                  ? 'bg-slate-600 text-white'
-                  : 'bg-white text-[#5a6480] hover:bg-[#f4f6fb]'
+                  ? 'bg-prova-primary text-prova-bg'
+                  : 'bg-prova-surface text-prova-ink-700 hover:bg-prova-surface-muted'
               }`}
             >
               {s === 'all' ? 'Todos' : s === 'active' ? 'Ativos' : 'Inativos'}
@@ -378,7 +378,7 @@ export default function ProfessorsPage() {
           ))}
         </div>
 
-        <span className="text-xs text-[#8490b0] ml-auto">
+        <span className="text-xs text-prova-ink-500 ml-auto">
           {filtered.length} de {professors.length}
         </span>
       </div>
@@ -403,20 +403,20 @@ export default function ProfessorsPage() {
                   <div className="flex items-center gap-2.5">
                     <Avatar name={p.name} />
                     <div>
-                      <p className="font-medium text-[#1E293B] text-[13px]">{p.name}</p>
+                      <p className="font-medium text-prova-ink-900 text-[13px]">{p.name}</p>
                       {p.car_access && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#eef2ff] dark:bg-slate-800 text-slate-500 dark:text-slate-400">CAR</span>
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-prova-surface-muted text-prova-ink-500 dark:bg-prova-ink-400/20 dark:text-prova-ink-400">CAR</span>
                       )}
                     </div>
                   </div>
                 </td>
 
-                <td className="table-cell text-[#6b7a9a]">{p.email}</td>
+                <td className="table-cell text-prova-ink-500">{p.email}</td>
 
                 <td className="table-cell">
                   <button
                     onClick={() => openAssignments(p)}
-                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 text-[#2845b5] dark:text-slate-400 hover:bg-[#e5edff] dark:hover:bg-[#20335a] transition-colors"
+                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-prova-surface-muted text-prova-primary dark:text-prova-ink-400 hover:bg-prova-primary-soft dark:hover:bg-prova-ink-400/20 transition-colors"
                   >
                     Gerenciar
                   </button>
@@ -454,14 +454,14 @@ export default function ProfessorsPage() {
               <tr>
                 <td colSpan={5}>
                   <div className="empty-state">
-                    <svg className="w-10 h-10 text-[#c5d0ea] mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.2}>
+                    <svg className="w-10 h-10 text-prova-ink-500 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
-                    <p className="text-sm font-medium text-[#374060]">
+                    <p className="text-sm font-medium text-prova-ink-500">
                       {search || filterStatus !== 'all' ? 'Nenhum professor encontrado' : 'Nenhum professor cadastrado'}
                     </p>
                     {!search && filterStatus === 'all' && (
-                      <button onClick={openCreate} className="mt-2 text-sm font-medium text-slate-500 hover:underline">
+                      <button onClick={openCreate} className="mt-2 text-sm font-medium text-prova-ink-500 dark:text-prova-ink-400 hover:underline">
                         Cadastrar primeiro professor
                       </button>
                     )}
@@ -489,40 +489,40 @@ export default function ProfessorsPage() {
               <input type="email" className="input" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="professor@escola.com.br" required />
             </div>
             {editing ? (
-              <p className="text-xs text-[#64748B] bg-[#F4F6F9] border border-[#E2E8F0] rounded-lg px-3 py-2">
-                Para redefinir a senha deste professor, use <Link to="/user-access" className="font-semibold text-slate-500 hover:underline">Controle de Acesso</Link>.
+              <p className="text-xs text-prova-ink-500 bg-prova-surface-muted border border-prova-line rounded-lg px-3 py-2">
+                Para redefinir a senha deste professor, use <Link to="/user-access" className="font-semibold text-prova-ink-500 dark:text-prova-ink-400 hover:underline">Controle de Acesso</Link>.
               </p>
             ) : (
               <div>
                 {!editing && (
-                  <div className="flex items-start gap-3 p-3 rounded-lg border border-[#b6c4ff] dark:border-[#464554] bg-[#EFF6FF] dark:bg-slate-800">
-                    <svg className="w-5 h-5 text-[#f59e0b] dark:text-slate-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <div className="flex items-start gap-3 p-3 rounded-lg border border-prova-line bg-prova-surface shadow-sm">
+                    <svg className="w-5 h-5 text-prova-amber-600 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
-                    <p className="text-xs text-[#334155] leading-relaxed">
+                    <p className="text-xs text-prova-ink-700 leading-relaxed">
                       O professor receberá um <strong>e-mail de convite</strong> com um link para definir sua própria senha.
                     </p>
                   </div>
                 )}
               </div>
             )}
-            <label className="flex items-center gap-3 cursor-pointer select-none rounded-xl border border-[#E2E8F0] px-4 py-3 hover:bg-[#F4F6F9] transition-colors">
+            <label className="flex items-center gap-3 cursor-pointer select-none rounded-xl border border-prova-line px-4 py-3 hover:bg-prova-surface-muted transition-colors">
               <input
                 type="checkbox"
                 checked={form.car_access}
                 onChange={e => setForm({ ...form, car_access: e.target.checked })}
-                className="w-4 h-4 rounded accent-slate-500"
+                className="w-4 h-4 rounded accent-prova-primary"
               />
               <div>
-                <p className="text-sm font-semibold text-[#1E293B]">Acesso ao CAR <span className="font-normal text-[#64748B]">(Correção Automática de Redações)</span></p>
-                <p className="text-xs text-[#64748B]">Permite usar o módulo de correção automática de redações por IA</p>
+                <p className="text-sm font-semibold text-prova-ink-900">Acesso ao CAR <span className="font-normal text-prova-ink-500">(Correção Automática de Redações)</span></p>
+                <p className="text-xs text-prova-ink-500">Permite usar o módulo de correção automática de redações por IA</p>
               </div>
             </label>
             <div className="flex gap-3 justify-end pt-2">
-              <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-lg text-sm font-medium text-[#334155] bg-[#EFF6FF] hover:bg-[#E2E8F0]">
+              <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-lg text-sm font-medium text-prova-ink-700 bg-prova-surface-muted hover:bg-prova-primary-soft hover:text-prova-bg transition-colors">
                 Cancelar
               </button>
-              <button type="submit" disabled={saving} className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-60" style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}>
+              <button type="submit" disabled={saving} className="px-4 py-2 rounded-lg text-sm font-semibold text-prova-bg disabled:opacity-60" style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}>
                 {saving ? 'Salvando...' : 'Salvar'}
               </button>
             </div>
@@ -538,15 +538,15 @@ export default function ProfessorsPage() {
         >
           <div className="space-y-5">
             {justCreated && (
-              <div className="flex items-start gap-3 p-3 rounded-xl border text-sm text-emerald-800 dark:text-emerald-300 bg-[#f0fdf8] dark:bg-emerald-900/20 border-[#bbf7d0] dark:border-emerald-800">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5 text-[#16a34a] dark:text-emerald-400">
+              <div className="flex items-start gap-3 p-3 rounded-xl border text-sm text-prova-success bg-prova-success/10 border-prova-success/20">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5 text-prova-success">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <p>Professor cadastrado. Agora escolha as matérias e turmas que ele vai lecionar — ou pule este passo e faça isso depois pelo botão "Gerenciar".</p>
               </div>
             )}
             <form onSubmit={handleAddAssignments} className="space-y-3">
-              <p className="text-xs font-semibold text-[#334155] uppercase tracking-wide">Adicionar atribuição</p>
+              <p className="text-xs font-semibold text-prova-ink-900 uppercase tracking-wide">Adicionar atribuição</p>
               <select
                 className="input"
                 value={assignSubjectId}
@@ -557,7 +557,7 @@ export default function ProfessorsPage() {
               </select>
               {assignSubjectId > 0 && (
                 <div>
-                  <p className="text-xs text-[#64748B] mb-1.5">Turmas em que vai lecionar esta matéria</p>
+                  <p className="text-xs text-prova-ink-500 mb-1.5">Turmas em que vai lecionar esta matéria</p>
                   <div className="flex flex-wrap gap-2">
                     {classes.map(c => {
                       const checked = assignClassIds.includes(c.id)
@@ -568,13 +568,13 @@ export default function ProfessorsPage() {
                           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                             already ? 'opacity-40 cursor-not-allowed' :
                             checked
-                              ? 'bg-[#eef2ff] dark:bg-slate-800 border-[#c7d2fe] dark:border-[#464554] text-slate-600 dark:text-slate-400'
-                              : 'bg-white dark:bg-[#1d1f27] border-[#E2E8F0] dark:border-[#464554] text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#1a2947]'
+                              ? 'bg-prova-primary-soft border-prova-primary text-prova-bg'
+                              : 'bg-prova-surface border-prova-line text-prova-ink-500 dark:text-prova-ink-400 hover:bg-prova-surface-muted'
                           }`}
                         >
                           <input
                             type="checkbox"
-                            className="accent-slate-600"
+                            className="accent-prova-primary"
                             checked={checked}
                             disabled={already}
                             onChange={() => setAssignClassIds(ids => checked ? ids.filter(id => id !== c.id) : [...ids, c.id])}
@@ -591,7 +591,7 @@ export default function ProfessorsPage() {
                   type="submit"
                   disabled={!assignSubjectId || assignClassIds.length === 0 || addingAssignment}
                   className="px-4 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-40 shrink-0"
-                  style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%)' }}
                 >
                   {addingAssignment ? 'Adicionando...' : assignClassIds.length > 1 ? `Adicionar (${assignClassIds.length} turmas)` : 'Adicionar'}
                 </button>
@@ -599,23 +599,23 @@ export default function ProfessorsPage() {
             </form>
 
             <div>
-              <p className="text-xs font-semibold text-[#334155] uppercase tracking-wide mb-2">
+              <p className="text-xs font-semibold text-prova-ink-900 uppercase tracking-wide mb-2">
                 Atribuições atuais ({assignments.length})
               </p>
               {assignments.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#c5c5d3] py-8 text-center">
-                  <p className="text-sm text-[#64748B]">Nenhuma matéria atribuída</p>
+                <div className="rounded-xl border border-dashed border-prova-line py-8 text-center">
+                  <p className="text-sm text-prova-ink-500">Nenhuma matéria atribuída</p>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {assignments.map(a => (
-                    <div key={a.id} className="flex items-center justify-between bg-[#F4F6F9] dark:bg-slate-800 rounded-lg px-4 py-2.5 border border-[#E2E8F0]">
+                    <div key={a.id} className="flex items-center justify-between bg-prova-surface-muted rounded-lg px-4 py-2.5 border border-prova-line">
                       <div className="flex items-center gap-2 text-sm">
-                        <span className="font-semibold text-[#1E293B]">{subjectLabel(a.subject_id)}</span>
-                        <span className="text-[#c5c5d3]">·</span>
-                        <span className="text-[#334155]">{classLabel(a.class_id)}</span>
+                        <span className="font-semibold text-prova-ink-900">{subjectLabel(a.subject_id)}</span>
+                        <span className="text-prova-ink-500">·</span>
+                        <span className="text-prova-ink-700">{classLabel(a.class_id)}</span>
                       </div>
-                      <button onClick={() => handleRemoveAssignment(a.id)} className="text-xs font-semibold text-red-500 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors">
+                      <button onClick={() => handleRemoveAssignment(a.id)} className="text-xs font-semibold text-prova-danger dark:text-prova-danger hover:text-prova-danger transition-colors">
                         Remover
                       </button>
                     </div>
@@ -625,7 +625,7 @@ export default function ProfessorsPage() {
             </div>
 
             {justCreated && (
-              <div className="flex justify-end pt-2 border-t border-[#E2E8F0]">
+              <div className="flex justify-end pt-2 border-t border-prova-line">
                 <button onClick={closeAssignments} className="btn-primary btn-sm">Concluir</button>
               </div>
             )}
@@ -647,17 +647,17 @@ export default function ProfessorsPage() {
               </>
             ) : !bulkPreview ? (
               <>
-                <p className="text-sm text-[#64748B]">
+                <p className="text-sm text-prova-ink-500">
                   Envie um arquivo CSV com as colunas <strong>nome</strong>, <strong>email</strong>,{' '}
                   <strong>materias</strong> (opcional) e <strong>turmas</strong> (opcional). Use <strong>;</strong> para
                   separar várias matérias ou turmas. Cada professor recebe um convite por e-mail para definir a senha.
                 </p>
-                <pre className="text-xs rounded-lg bg-[#F4F6F9] dark:bg-slate-800 p-3 overflow-x-auto">{'nome,email,materias,turmas\nAna Souza,ana@escola.com,Matemática;Física,1 Ano EM'}</pre>
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-xl p-8 text-center hover:border-[#0d9488] transition-colors">
+                <pre className="text-xs rounded-lg bg-prova-surface-muted p-3 overflow-x-auto">{'nome,email,materias,turmas\nAna Souza,ana@escola.com,Matemática;Física,1 Ano EM'}</pre>
+                <div className="border-2 border-dashed border-prova-line rounded-xl p-8 text-center hover:border-prova-primary transition-colors">
                   <input type="file" accept=".csv" onChange={e => setBulkFile(e.target.files?.[0] || null)} className="hidden" id="csv-upload-prof" />
                   <label htmlFor="csv-upload-prof" className="cursor-pointer flex flex-col items-center gap-2">
-                    <svg className="w-10 h-10 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
-                    <span className="text-sm font-medium text-[#334155]">{bulkFile ? bulkFile.name : 'Clique para selecionar o arquivo CSV'}</span>
+                    <svg className="w-10 h-10 text-prova-ink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                    <span className="text-sm font-medium text-prova-ink-700">{bulkFile ? bulkFile.name : 'Clique para selecionar o arquivo CSV'}</span>
                   </label>
                 </div>
                 <div className="flex justify-end pt-2">

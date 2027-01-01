@@ -207,14 +207,14 @@ class Question(Base):
     options: Mapped[List["QuestionOption"]] = relationship(
         back_populates="question", cascade="all, delete-orphan"
     )
-    exam_questions: Mapped[List["ExamQuestion"]] = relationship(back_populates="question")
+    exam_questions: Mapped[List["ExamQuestion"]] = relationship(back_populates="question", cascade="all, delete-orphan")
 
 
 class QuestionOption(Base):
     __tablename__ = "question_options"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id"), nullable=False)
+    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     is_correct: Mapped[bool] = mapped_column(Boolean, default=False)
     order: Mapped[int] = mapped_column(Integer, default=0)
@@ -252,13 +252,21 @@ class ExamQuestion(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     exam_id: Mapped[int] = mapped_column(ForeignKey("exams.id"), nullable=False)
-    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id"), nullable=False)
+    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), nullable=False)
     order: Mapped[int] = mapped_column(Integer, default=0)
     points: Mapped[float] = mapped_column(default=1.0)
+    # Snapshot dos dados da questão no momento da adição à prova
+    # Garante que edições posteriores na questão não afetem provas já criadas
+    snapshot_statement: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_question_type: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    snapshot_difficulty: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    snapshot_criteria: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_image_base64: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_options: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
     exam: Mapped["Exam"] = relationship(back_populates="exam_questions")
     question: Mapped["Question"] = relationship(back_populates="exam_questions")
-    submission_answers: Mapped[List["SubmissionAnswer"]] = relationship(back_populates="exam_question")
+    submission_answers: Mapped[List["SubmissionAnswer"]] = relationship(back_populates="exam_question", cascade="all, delete-orphan")
 
     __table_args__ = (UniqueConstraint("exam_id", "question_id"),)
 
@@ -283,10 +291,11 @@ class ExamVestibularQuestion(Base):
 
 
 class SubmissionStatus(str, PyEnum):
-    PENDING = "pending"       # aluno entregou, aguardando correção
-    CORRECTING = "correcting" # correção em andamento
-    DONE = "done"             # corrigido, aguardando professor disponibilizar
-    RELEASED = "released"     # nota visível ao aluno
+    PENDING = "pending"                    # aluno entregou, aguardando correção
+    PENDING_IDENTIFICATION = "pending_identification"  # prova recebida, aluno ainda não identificado
+    CORRECTING = "correcting"              # correção em andamento
+    DONE = "done"                          # corrigido, aguardando professor disponibilizar
+    RELEASED = "released"                  # nota visível ao aluno
 
 
 class ExamSubmission(Base):
@@ -294,11 +303,14 @@ class ExamSubmission(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     exam_id: Mapped[int] = mapped_column(ForeignKey("exams.id"), nullable=False)
-    student_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    student_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id"), nullable=True)
     status: Mapped[SubmissionStatus] = mapped_column(Enum(SubmissionStatus), default=SubmissionStatus.PENDING)
     total_score: Mapped[Optional[float]] = mapped_column(nullable=True)
     submitted_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     scan_file: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    # Texto do QR code lido da prova digitalizada (formato EXAM:<id>:STUDENT:<id>),
+    # usado para identificar a prova e o aluno na correção automática.
+    qr_code: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
     # Marca quando o status virou CORRECTING pela última vez. Serve só pra distinguir
     # "rodando agora" de "travado há muito tempo" na UI — não é atualizado em nenhuma
     # outra transição de status.
@@ -318,7 +330,7 @@ class SubmissionAnswer(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     submission_id: Mapped[int] = mapped_column(ForeignKey("exam_submissions.id"), nullable=False, index=True)
-    exam_question_id: Mapped[int] = mapped_column(ForeignKey("exam_questions.id"), nullable=False, index=True)
+    exam_question_id: Mapped[int] = mapped_column(ForeignKey("exam_questions.id", ondelete="CASCADE"), nullable=False, index=True)
     selected_option_id: Mapped[Optional[int]] = mapped_column(ForeignKey("question_options.id"), nullable=True)
     essay_text: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     essay_image_base64: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

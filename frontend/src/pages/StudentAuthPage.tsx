@@ -20,8 +20,8 @@ const normalizeClassCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9]/g, 
 const MIN_CLASS_CODE_LENGTH = 6
 
 const inputClass =
-  'w-full border border-[#c5c5d3] dark:border-[#464554] rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[#1d1f27] text-[#1E293B] dark:text-[#F8FAFC] placeholder-[#64748B] dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0d9488] focus:border-transparent transition-all'
-const labelClass = 'block text-xs font-semibold text-[#334155] dark:text-slate-300 uppercase tracking-wide mb-1'
+  'w-full border border-[prova-ink-500] dark:border-[prova-ink-700] rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-[prova-surface-muted] text-[prova-ink-900] dark:text-[prova-ink-500] placeholder-[prova-ink-500] dark:placeholder-prova-ink-400 focus:outline-none focus:ring-2 focus:ring-[prova-ink-500] focus:border-transparent transition-all'
+const labelClass = 'block text-xs font-semibold text-[prova-ink-700] dark:text-prova-ink-300 uppercase tracking-wide mb-1'
 
 function EyeIcon({ open }: { open: boolean }) {
   if (open) {
@@ -63,7 +63,7 @@ function PasswordField({
       <input
         id={id}
         type={show ? 'text' : 'password'}
-        className={`${inputClass} pr-10 ${invalid ? 'border-red-400 dark:border-red-500 focus:ring-red-400' : ''}`}
+        className={`${inputClass} pr-10 ${invalid ? 'border-prova-danger-soft dark:border-prova-danger-soft0 focus:ring-prova-danger-soft' : ''}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -74,7 +74,7 @@ function PasswordField({
         type="button"
         onClick={onToggleShow}
         aria-label={show ? 'Ocultar senha' : 'Mostrar senha'}
-        className="absolute right-0 top-0 h-full px-3 flex items-center text-[#9ca3af] hover:text-[#334155] dark:hover:text-[#cbd5e1] transition-colors"
+        className="absolute right-0 top-0 h-full px-3 flex items-center text-[prova-ink-500] hover:text-[prova-ink-700] dark:hover:text-[prova-ink-500] transition-colors"
       >
         <EyeIcon open={show} />
       </button>
@@ -87,14 +87,14 @@ function Brand() {
     <div className="flex items-center justify-center gap-2 mb-6">
       <div
         className="w-9 h-9 rounded-xl flex items-center justify-center"
-        style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+        style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
       >
         <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
         </svg>
       </div>
-      <span className="font-display font-bold text-[#0d9488] dark:text-slate-400 text-lg tracking-tight">Prova Online</span>
+      <span className="font-display font-bold text-[prova-ink-500] dark:text-prova-ink-400 text-lg tracking-tight">Prova Online</span>
     </div>
   )
 }
@@ -108,25 +108,25 @@ function IntroPanel() {
   ]
   return (
     <div className="max-w-md mx-auto lg:mx-0">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1E293B] dark:text-[#e1e2ec] mb-3 leading-tight">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[prova-ink-900] dark:text-[prova-ink-500] mb-3 leading-tight">
         Sua preparação para o vestibular começa aqui
       </h1>
-      <p className="text-[#64748B] dark:text-slate-300 leading-relaxed mb-6">
+      <p className="text-[prova-ink-500] dark:text-prova-ink-300 leading-relaxed mb-6">
         Crie sua conta gratuita com o código da sua turma e comece a estudar hoje: simulados
         ilimitados, correção instantânea com Inteligência Artificial e acompanhamento do seu progresso.
       </p>
 
       <a
         href="#vestibulares"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 bg-[#e9ddff] dark:bg-slate-800 text-[#f59e0b] dark:text-slate-400 hover:brightness-95 transition-all"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 bg-[prova-ink-500] dark:bg-prova-ink-700 text-[prova-amber-600] dark:text-prova-ink-400 hover:brightness-95 transition-all"
       >
         {EXAM_TYPES.length} vestibulares disponíveis — veja a lista completa ↓
       </a>
 
       <ul className="space-y-3">
         {features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-sm text-[#334155] dark:text-slate-300">
-            <svg className="w-4 h-4 mt-0.5 shrink-0 text-[#27c38a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <li key={f} className="flex items-start gap-2.5 text-sm text-[prova-ink-700] dark:text-prova-ink-300">
+            <svg className="w-4 h-4 mt-0.5 shrink-0 text-[prova-ink-500]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
             <span>{f}</span>
@@ -192,7 +192,7 @@ export default function StudentAuthPage() {
   }, [classCode, mode])
 
   // Já autenticado → vai direto para o dashboard do aluno
-  if (!authLoading && user) return <Navigate to="/" replace />
+  if (!authLoading && user) return <Navigate to="/painel" replace />
 
   const switchMode = (next: Mode) => {
     setMode(next)
@@ -264,22 +264,22 @@ export default function StudentAuthPage() {
         path="/aluno"
       />
       <PublicHeader />
-      <div className="flex-1 flex flex-col items-center px-4 py-12 bg-[linear-gradient(160deg,#EFF6FF_0%,#f6f2ff_100%)] dark:bg-none dark:bg-[#10131a]">
+      <div className="flex-1 flex flex-col items-center px-4 py-12 bg-[linear-gradient(160deg,prova-primary-soft_0%,#f6f2ff_100%)] dark:bg-none dark:bg-[prova-ink-500]">
       <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-10 items-center">
         <IntroPanel />
 
         <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-        <div className="bg-white dark:bg-[#1d1f27] rounded-2xl p-8" style={{ boxShadow: '0px 24px 60px rgba(0, 35, 111, 0.12)' }}>
+        <div className="bg-white dark:bg-[prova-surface-muted] rounded-2xl p-8" style={{ boxShadow: '0px 24px 60px rgba(0, 35, 111, 0.12)' }}>
           <Brand />
 
           <>
               {/* Tabs */}
-              <div className="flex gap-1 mb-6 bg-[#EEF2F7] dark:bg-[#464554] rounded-lg p-1">
+              <div className="flex gap-1 mb-6 bg-[prova-line] dark:bg-[prova-ink-700] rounded-lg p-1">
                 <button
                   type="button"
                   onClick={() => switchMode('login')}
                   className={`flex-1 py-2 rounded-md text-sm font-semibold transition-all ${
-                    mode === 'login' ? 'bg-white dark:bg-[#1d1f27] shadow text-[#0d9488] dark:text-slate-400' : 'text-[#64748B] dark:text-slate-300 hover:text-[#334155] dark:hover:text-[#cbd5e1]'
+                    mode === 'login' ? 'bg-white dark:bg-[prova-surface-muted] shadow text-[prova-ink-500] dark:text-prova-ink-400' : 'text-[prova-ink-500] dark:text-prova-ink-300 hover:text-[prova-ink-700] dark:hover:text-[prova-ink-500]'
                   }`}
                 >
                   Entrar
@@ -288,17 +288,17 @@ export default function StudentAuthPage() {
                   type="button"
                   onClick={() => switchMode('register')}
                   className={`flex-1 py-2 rounded-md text-sm font-semibold transition-all ${
-                    mode === 'register' ? 'bg-white dark:bg-[#1d1f27] shadow text-[#0d9488] dark:text-slate-400' : 'text-[#64748B] dark:text-slate-300 hover:text-[#334155] dark:hover:text-[#cbd5e1]'
+                    mode === 'register' ? 'bg-white dark:bg-[prova-surface-muted] shadow text-[prova-ink-500] dark:text-prova-ink-400' : 'text-[prova-ink-500] dark:text-prova-ink-300 hover:text-[prova-ink-700] dark:hover:text-[prova-ink-500]'
                   }`}
                 >
                   Criar conta
                 </button>
               </div>
 
-              <h2 className="font-display text-xl font-semibold text-[#1E293B] dark:text-[#e1e2ec] mb-1">
+              <h2 className="font-display text-xl font-semibold text-[prova-ink-900] dark:text-[prova-ink-500] mb-1">
                 {mode === 'login' ? 'Bem-vindo de volta' : 'Crie sua conta de aluno'}
               </h2>
-              <p className="text-sm text-[#64748B] dark:text-slate-300 mb-6">
+              <p className="text-sm text-[prova-ink-500] dark:text-prova-ink-300 mb-6">
                 {mode === 'login' ? 'Acesse seus simulados e desempenho' : 'É rápido — comece a praticar hoje'}
               </p>
 
@@ -319,7 +319,7 @@ export default function StudentAuthPage() {
                   <div>
                     <div className="flex justify-between mb-1">
                       <label className={labelClass}>Senha</label>
-                      <Link to="/esqueci-senha?from=aluno" className="text-xs text-[#f59e0b] hover:underline">Esqueceu a senha?</Link>
+                      <Link to="/esqueci-senha?from=aluno" className="text-xs text-[prova-amber-600] hover:underline">Esqueceu a senha?</Link>
                     </div>
                     <input
                       type="password"
@@ -332,13 +332,13 @@ export default function StudentAuthPage() {
                     />
                   </div>
 
-                  {error && <p className="text-sm text-red-500">{error}</p>}
+                  {error && <p className="text-sm text-prova-danger-soft0">{error}</p>}
 
                   <button
                     type="submit"
                     disabled={submitting}
                     className="w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all disabled:opacity-60 mt-1"
-                    style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
                   >
                     {submitting ? 'Entrando...' : 'Entrar'}
                   </button>
@@ -376,7 +376,7 @@ export default function StudentAuthPage() {
                     <input
                       id="register-class-code"
                       type="text"
-                      className={`${inputClass} font-mono tracking-widest uppercase ${codeError ? 'border-red-400 dark:border-red-500 focus:ring-red-400' : ''}`}
+                      className={`${inputClass} font-mono tracking-widest uppercase ${codeError ? 'border-prova-danger-soft dark:border-prova-danger-soft0 focus:ring-prova-danger-soft' : ''}`}
                       value={classCode}
                       onChange={(e) => setClassCode(normalizeClassCode(e.target.value))}
                       placeholder="Ex.: ABCD2345"
@@ -388,18 +388,18 @@ export default function StudentAuthPage() {
                       required
                     />
                     <div id="register-class-code-help" aria-live="polite">
-                      {checkingCode && <p className="text-xs text-[#64748B] dark:text-slate-300 mt-1">Verificando código...</p>}
-                      {codeError && <p className="text-xs text-red-500 mt-1">{codeError}</p>}
+                      {checkingCode && <p className="text-xs text-[prova-ink-500] dark:text-prova-ink-300 mt-1">Verificando código...</p>}
+                      {codeError && <p className="text-xs text-prova-danger-soft0 mt-1">{codeError}</p>}
                       {classInfo && (
-                        <div className="mt-2 border border-[#0d9488] dark:border-slate-400 rounded-lg px-3 py-2.5 bg-[#0d94880d] dark:bg-[#464554]">
-                          <p className="text-sm font-semibold text-[#0d9488] dark:text-slate-300 truncate">
+                        <div className="mt-2 border border-[prova-ink-500] dark:border-prova-ink-400 rounded-lg px-3 py-2.5 bg-[prova-ink-500] dark:bg-[prova-ink-700]">
+                          <p className="text-sm font-semibold text-[prova-ink-500] dark:text-prova-ink-300 truncate">
                             {classInfo.class_name} · {classInfo.year}
                           </p>
-                          <p className="text-xs text-[#64748B] dark:text-slate-300 mt-0.5 truncate">{classInfo.institution_name}</p>
+                          <p className="text-xs text-[prova-ink-500] dark:text-prova-ink-300 mt-0.5 truncate">{classInfo.institution_name}</p>
                         </div>
                       )}
                       {!checkingCode && !codeError && !classInfo && (
-                        <p className="text-xs text-[#64748B] dark:text-slate-300 mt-1">
+                        <p className="text-xs text-[prova-ink-500] dark:text-prova-ink-300 mt-1">
                           Peça o código ao seu professor ou à secretaria da escola.
                         </p>
                       )}
@@ -431,17 +431,17 @@ export default function StudentAuthPage() {
                       invalid={passwordsMismatch}
                     />
                     {passwordsMismatch && (
-                      <p className="text-xs text-red-500 mt-1">As senhas não coincidem.</p>
+                      <p className="text-xs text-prova-danger-soft0 mt-1">As senhas não coincidem.</p>
                     )}
                   </div>
 
-                  {error && <p className="text-sm text-red-500">{error}</p>}
+                  {error && <p className="text-sm text-prova-danger-soft0">{error}</p>}
 
                   <button
                     type="submit"
                     disabled={submitting || !classInfo}
                     className="w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all disabled:opacity-60 mt-1"
-                    style={{ background: 'linear-gradient(135deg, #475569 0%, #64748b 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
                   >
                     {submitting ? 'Criando conta...' : 'Criar conta'}
                   </button>
@@ -450,13 +450,13 @@ export default function StudentAuthPage() {
             </>
         </div>
 
-        <p className="text-center text-xs text-[#64748B] dark:text-slate-300 mt-6">
+        <p className="text-center text-xs text-[prova-ink-500] dark:text-prova-ink-300 mt-6">
           É professor ou administrador?{' '}
-          <Link to="/login" className="text-[#f59e0b] dark:text-slate-400 font-semibold hover:underline">Acesse por aqui</Link>
+          <Link to="/entrar" className="text-[prova-amber-600] dark:text-prova-ink-400 font-semibold hover:underline">Acesse por aqui</Link>
         </p>
-        <p className="text-center text-xs text-[#64748B] dark:text-slate-300 mt-2">
+        <p className="text-center text-xs text-[prova-ink-500] dark:text-prova-ink-300 mt-2">
           Precisa de ajuda?{' '}
-          <Link to="/ajuda" className="text-[#f59e0b] dark:text-slate-400 font-semibold hover:underline">Central de Ajuda</Link>
+          <Link to="/ajuda" className="text-[prova-amber-600] dark:text-prova-ink-400 font-semibold hover:underline">Central de Ajuda</Link>
         </p>
 
         <div className="mt-6">
@@ -466,13 +466,13 @@ export default function StudentAuthPage() {
       </div>
 
       <section id="vestibulares" className="w-full max-w-5xl mt-16 scroll-mt-20">
-        <p className="text-center text-xs font-semibold text-[#334155] dark:text-slate-300 uppercase tracking-wide mb-6">
+        <p className="text-center text-xs font-semibold text-[prova-ink-700] dark:text-prova-ink-300 uppercase tracking-wide mb-6">
           {EXAM_TYPES.length} vestibulares disponíveis
         </p>
         <div className="space-y-5">
           {REGION_ORDER.filter(region => EXAM_TYPES.some(t => t.region === region)).map(region => (
             <div key={region} className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-300 w-24 shrink-0">
+              <span className="text-xs font-bold uppercase tracking-wider text-[prova-ink-500] dark:text-prova-ink-300 w-24 shrink-0">
                 {region}
               </span>
               <div className="flex flex-wrap gap-1.5">

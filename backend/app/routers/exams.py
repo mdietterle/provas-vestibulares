@@ -247,7 +247,23 @@ def create_exam(
             and question.professor_id != current_user.id
         ):
             raise HTTPException(403, f"Questão {eq.question_id} é privada de outro professor")
-        db.add(ExamQuestion(exam_id=exam.id, question_id=eq.question_id, order=eq.order, points=eq.points))
+        # Snapshot dos dados da questão no momento da adição à prova
+        options_snapshot = [
+            {"id": opt.id, "text": opt.text, "is_correct": opt.is_correct, "order": opt.order}
+            for opt in question.options
+        ]
+        db.add(ExamQuestion(
+            exam_id=exam.id,
+            question_id=eq.question_id,
+            order=eq.order,
+            points=eq.points,
+            snapshot_statement=question.statement,
+            snapshot_question_type=question.question_type.value,
+            snapshot_difficulty=question.difficulty,
+            snapshot_criteria=question.criteria,
+            snapshot_image_base64=question.image_base64,
+            snapshot_options=options_snapshot,
+        ))
 
     seen_vq_ids: set[int] = set()
     for vq_in in payload.vestibular_questions:
@@ -319,7 +335,16 @@ def create_exam_redacao(
     db.add(exam)
     db.flush()
 
-    db.add(ExamQuestion(exam_id=exam.id, question_id=question.id, order=0, points=payload.points))
+    options_snapshot = [
+        {"id": opt.id, "text": opt.text, "is_correct": opt.is_correct, "order": opt.order}
+        for opt in question.options
+    ]
+    db.add(ExamQuestion(
+        exam_id=exam.id, question_id=question.id, order=0, points=payload.points,
+        snapshot_statement=question.statement, snapshot_question_type=question.question_type.value,
+        snapshot_difficulty=question.difficulty, snapshot_criteria=question.criteria,
+        snapshot_image_base64=question.image_base64, snapshot_options=options_snapshot,
+    ))
 
     db.commit()
     db.refresh(exam)
@@ -332,27 +357,55 @@ def get_exam(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    exam = db.get(Exam, exam_id)
-    _assert_exam_view_access(db, exam, current_user)
+    try:
+        exam = db.get(Exam, exam_id)
+        _assert_exam_view_access(db, exam, current_user)
 
-    # Serializa sempre pelo ExamOut: sem isso o professor recebia só as colunas
-    # da tabela (sem subject, class_, professor e questões) e a tela quebrava.
-    exam_dict = ExamOut.model_validate(exam).model_dump(mode="json")
+        # Serializa sempre pelo ExamOut: sem isso o professor recebia só as colunas
+        # da tabela (sem subject, class_, professor e questões) e a tela quebrava.
+        exam_dict = ExamOut.model_validate(exam).model_dump(mode="json")
 
-    if current_user.role == UserRole.STUDENT:
-        submission = (
-            db.query(ExamSubmission)
-            .filter(ExamSubmission.exam_id == exam_id, ExamSubmission.student_id == current_user.id)
-            .first()
-        )
-        submission_status = submission.status if submission else None
+        # Substituir dados da questão pelo snapshot imutável (se existir)
+        for eq_dict in exam_dict.get("exam_questions", []):
+            if eq_dict.get("snapshot_statement"):
+                # Usar snapshot para campos imutáveis
+                snapshot_question = {
+                    "id": eq_dict["question_id"],
+                    "statement": eq_dict["snapshot_statement"],
+                    "question_type": eq_dict["snapshot_question_type"],
+                    "difficulty": eq_dict["snapshot_difficulty"],
+                    "criteria": eq_dict["snapshot_criteria"],
+                    "image_base64": eq_dict["snapshot_image_base64"],
+                    "options": eq_dict["snapshot_options"] or [],
+                    # Campos obrigatórios do QuestionOut que não estão no snapshot
+                    "is_public": False,
+                    "subject_id": eq_dict["question"].get("subject_id"),
+                    "professor_id": eq_dict["question"].get("professor_id"),
+                    "subject": eq_dict["question"].get("subject"),
+                    "professor": eq_dict["question"].get("professor"),
+                    "created_at": eq_dict["question"].get("created_at"),
+                }
+                eq_dict["question"] = snapshot_question
 
-        # Strip answer keys unless submission is RELEASED
-        if submission_status != SubmissionStatus.RELEASED:
-            _strip_answer_keys(exam_dict)
-        _strip_professor_details(exam_dict)
+        if current_user.role == UserRole.STUDENT:
+            submission = (
+                db.query(ExamSubmission)
+                .filter(ExamSubmission.exam_id == exam_id, ExamSubmission.student_id == current_user.id)
+                .first()
+            )
+            submission_status = submission.status if submission else None
 
-    return exam_dict
+            # Strip answer keys unless submission is RELEASED
+            if submission_status != SubmissionStatus.RELEASED:
+                _strip_answer_keys(exam_dict)
+            _strip_professor_details(exam_dict)
+
+        return exam_dict
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Get exam error (exam {exam_id}): {e}")
+        raise HTTPException(500, f"Erro ao buscar prova: {e}")
 
 
 def _strip_professor_details(data: dict) -> None:
@@ -406,7 +459,16 @@ def update_exam(
             question = db.get(Question, eq.question_id)
             if not question:
                 raise HTTPException(404, f"Questão {eq.question_id} não encontrada")
-            db.add(ExamQuestion(exam_id=exam.id, question_id=eq.question_id, order=eq.order, points=eq.points))
+            options_snapshot = [
+                {"id": opt.id, "text": opt.text, "is_correct": opt.is_correct, "order": opt.order}
+                for opt in question.options
+            ]
+            db.add(ExamQuestion(
+                exam_id=exam.id, question_id=eq.question_id, order=eq.order, points=eq.points,
+                snapshot_statement=question.statement, snapshot_question_type=question.question_type.value,
+                snapshot_difficulty=question.difficulty, snapshot_criteria=question.criteria,
+                snapshot_image_base64=question.image_base64, snapshot_options=options_snapshot,
+            ))
 
     if payload.vestibular_questions is not None:
         for evq in exam.exam_vestibular_questions:
@@ -464,7 +526,12 @@ def apply_exam(
     db.flush()
 
     for eq in questions:
-        db.add(ExamQuestion(exam_id=new_exam.id, question_id=eq.question_id, order=eq.order, points=eq.points))
+        db.add(ExamQuestion(
+            exam_id=new_exam.id, question_id=eq.question_id, order=eq.order, points=eq.points,
+            snapshot_statement=eq.snapshot_statement, snapshot_question_type=eq.snapshot_question_type,
+            snapshot_difficulty=eq.snapshot_difficulty, snapshot_criteria=eq.snapshot_criteria,
+            snapshot_image_base64=eq.snapshot_image_base64, snapshot_options=eq.snapshot_options,
+        ))
 
     for evq in exam.exam_vestibular_questions:
         db.add(ExamVestibularQuestion(
