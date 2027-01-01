@@ -463,6 +463,14 @@ def run_migrations() -> None:
     migrations.append("ALTER TABLE IF EXISTS simulado_questions ADD COLUMN IF NOT EXISTS vestibular_question_id INTEGER REFERENCES vestibular_questions(id)")
     migrations.append("ALTER TABLE IF EXISTS simulado_questions ADD COLUMN IF NOT EXISTS vq_exam_type VARCHAR(30)")
 
+    # Snapshot columns for exam_questions (immutable question copy at exam creation)
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_statement TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_question_type VARCHAR(20)")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_difficulty VARCHAR(20)")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_criteria TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_image_base64 TEXT")
+    migrations.append("ALTER TABLE IF EXISTS exam_questions ADD COLUMN IF NOT EXISTS snapshot_options JSONB")
+
     # Exam status and deadline columns
     migrations.append("ALTER TABLE IF EXISTS exams ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'draft'")
     migrations.append('ALTER TABLE IF EXISTS exams ADD COLUMN IF NOT EXISTS deadline TIMESTAMP')
