@@ -176,6 +176,22 @@ class SubjectOut(BaseModel):
 
     model_config = {"from_attributes": True}
 
+
+class SubjectDetailOut(SubjectOut):
+    """Detalhes da matéria incluindo provas do professor agrupadas por turma."""
+    exams_by_class: List["SubjectExamsByClass"] = []
+
+    model_config = {"from_attributes": True}
+
+
+class SubjectExamsByClass(BaseModel):
+    class_id: int
+    class_name: str
+    class_year: int
+    exams: List[ExamListOut] = []
+
+    model_config = {"from_attributes": True}
+
 # ── Class ─────────────────────────────────────────────────────────────────────
 
 class ClassCreate(BaseModel):
@@ -195,6 +211,15 @@ class ClassOut(BaseModel):
     institution_id: int
     # Preenchido apenas para admin e professor da turma; sempre None para alunos.
     join_code: Optional[str] = None
+
+    model_config = {"from_attributes": True}
+
+
+class ClassDetailOut(ClassOut):
+    """Detalhes da turma incluindo provas do professor (para contexto professor)."""
+    exams: List["ExamListOut"] = []
+    teachers: List[TeachingAssignmentOut] = []
+    students: List[UserOut] = []
 
     model_config = {"from_attributes": True}
 
