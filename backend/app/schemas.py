@@ -188,7 +188,7 @@ class SubjectExamsByClass(BaseModel):
     class_id: int
     class_name: str
     class_year: int
-    exams: List[ExamListOut] = []
+    exams: List["ExamListOut"] = []
 
     model_config = {"from_attributes": True}
 
