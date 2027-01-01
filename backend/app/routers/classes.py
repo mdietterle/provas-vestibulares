@@ -12,6 +12,7 @@ from app.deps import get_current_user, require_admin, require_professor
 from app.models import Class, Institution, StudentClass, TeachingAssignment, User, UserRole
 from app.schemas import (
     ClassCreate,
+    ClassDetailOut,
     ClassJoinCodeLookupOut,
     ClassJoinCodeOut,
     ClassOut,
@@ -187,7 +188,7 @@ def create_class(
     return class_
 
 
-@router.get("/{class_id}", response_model=ClassOut)
+@router.get("/{class_id}", response_model=ClassDetailOut)
 def get_class(
     class_id: int,
     db: Session = Depends(get_db),
@@ -196,6 +197,52 @@ def get_class(
     class_ = db.get(Class, class_id)
     if not class_ or class_.institution_id != current_user.institution_id:
         raise HTTPException(404, "Turma não encontrada")
+
+    # Professor da turma: inclui provas próprias, professores e alunos
+    if current_user.role == UserRole.PROFESSOR and _can_manage_class(db, current_user, class_):
+        from app.models import Exam, ExamQuestion, Subject
+        from sqlalchemy import func
+
+        # Provas do professor na turma (via exam.class_id e professor_id)
+        exams = (
+            db.query(Exam)
+            .filter(Exam.class_id == class_id, Exam.professor_id == current_user.id)
+            .order_by(Exam.created_at.desc())
+            .all()
+        )
+        # Contagem de questões por prova
+        q_counts = dict(
+            db.query(ExamQuestion.exam_id, func.count(ExamQuestion.id))
+            .filter(ExamQuestion.exam_id.in_([e.id for e in exams]))
+            .group_by(ExamQuestion.exam_id)
+            .all()
+        )
+        exam_list = []
+        for e in exams:
+            item = ExamListOut.model_validate(e)
+            item.question_count = q_counts.get(e.id, 0)
+            exam_list.append(item.model_dump(mode="json"))
+
+        # Professores da turma (assignments)
+        assignments = (
+            db.query(TeachingAssignment)
+            .filter(TeachingAssignment.class_id == class_id)
+            .all()
+        )
+        teachers = [TeachingAssignmentOut.model_validate(a) for a in assignments]
+
+        # Alunos da turma
+        enrollments = db.query(StudentClass).filter(StudentClass.class_id == class_id).all()
+        student_ids = [e.student_id for e in enrollments]
+        students = db.query(User).filter(User.id.in_(student_ids)).all() if student_ids else []
+
+        return ClassDetailOut(
+            **class_.__dict__,
+            exams=exam_list,
+            teachers=[t.model_dump(mode="json") for t in teachers],
+            students=[UserOut.model_validate(s).model_dump(mode="json") for s in students],
+        )
+
     return _class_out(class_, _can_manage_class(db, current_user, class_))
 
 
