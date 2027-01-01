@@ -414,7 +414,7 @@ export default function SimuladoExamPage() {
       setAnswers(preAnswers)
     } catch {
       toast.error('Simulado não encontrado')
-      navigate('/simulados')
+      navigate('/painel/simulados')
     } finally {
       setLoading(false)
     }

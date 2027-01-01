@@ -89,7 +89,7 @@ export default function SimuladoDashboardPage() {
       {/* Header */}
       <div className="flex items-center gap-4">
         <button
-          onClick={() => navigate('/simulados')}
+          onClick={() => navigate('/painel/simulados')}
           className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-prova-primary-soft transition-colors"
         >
           <svg className="w-4 h-4 text-prova-ink-700 dark:text-prova-ink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -102,7 +102,7 @@ export default function SimuladoDashboardPage() {
         </div>
         <div className="ml-auto">
           <button
-            onClick={() => navigate('/simulados')}
+            onClick={() => navigate('/painel/simulados')}
             className="px-4 py-2 rounded-xl text-sm font-bold text-white"
             style={{ background: 'var(--color-prova-primary)' }}
           >
@@ -119,7 +119,7 @@ export default function SimuladoDashboardPage() {
           <p className="text-base font-semibold text-prova-ink-900 dark:text-prova-ink-500 mb-1">Nenhum dado ainda</p>
           <p className="text-sm text-prova-ink-500 dark:text-prova-ink-400">Realize seu primeiro simulado para ver seu desempenho aqui.</p>
           <button
-            onClick={() => navigate('/simulados')}
+            onClick={() => navigate('/painel/simulados')}
             className="mt-6 px-6 py-3 rounded-xl text-sm font-bold text-white"
             style={{ background: 'var(--color-prova-primary)' }}
           >
@@ -250,7 +250,7 @@ export default function SimuladoDashboardPage() {
                           </td>
                           <td className="px-4 py-3 text-right">
                             <button
-                              onClick={() => navigate(`/simulados/${s.id}`)}
+                              onClick={() => navigate(`/painel/simulados/${s.id}`)}
                               className="text-xs font-semibold text-prova-ink-500 hover:underline"
                             >
                               {s.status === 'done' ? 'Ver resultado' : 'Abrir'}
