@@ -199,7 +199,7 @@ export default function SimuladoPage() {
             </p>
           </div>
           <button
-            onClick={() => navigate(`/simulados/${today.simulado_id}`)}
+            onClick={() => navigate(`/painel/simulados/${today.simulado_id}`)}
             className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600"
           >
             {today.status === 'done' ? 'Ver resultado' : today.status === 'correcting' ? 'Aguardar correção' : 'Continuar'}
@@ -272,7 +272,7 @@ export default function SimuladoPage() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-semibold text-[prova-ink-900]">Histórico de simulados</h2>
           <button
-            onClick={() => navigate('/simulados/dashboard')}
+            onClick={() => navigate('/painel/simulados/dashboard')}
             className="text-sm text-prova-ink-500 font-semibold hover:underline"
           >
             Ver dashboard completo →
@@ -334,7 +334,7 @@ export default function SimuladoPage() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button
-                        onClick={() => navigate(`/simulados/${s.id}`)}
+                        onClick={() => navigate(`/painel/simulados/${s.id}`)}
                         className="text-xs font-semibold text-prova-ink-500 hover:underline"
                       >
                         {s.status === 'done' ? 'Ver resultado' : s.status === 'pending' ? 'Continuar' : 'Aguardar'}
