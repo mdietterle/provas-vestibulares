@@ -588,7 +588,7 @@ export default function SimuladoExamPage() {
       {/* Header */}
       <div className="flex items-center gap-4">
         <button
-          onClick={() => navigate('/simulados')}
+          onClick={() => navigate('/painel/simulados')}
           aria-label="Voltar"
           className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[prova-primary-soft] transition-colors"
         >
@@ -797,13 +797,13 @@ export default function SimuladoExamPage() {
       {isDone && (
         <div className="flex gap-3">
           <button
-            onClick={() => navigate('/simulados')}
+            onClick={() => navigate('/painel/simulados')}
             className="flex-1 py-3 rounded-xl border border-[prova-line] text-sm font-semibold text-[prova-ink-700] hover:bg-[prova-surface-soft] transition-colors"
           >
             Voltar aos simulados
           </button>
           <button
-            onClick={() => navigate('/simulados/dashboard')}
+            onClick={() => navigate('/painel/simulados/dashboard')}
             className="flex-1 py-3 rounded-xl text-sm font-bold text-white transition-colors"
             style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
           >
