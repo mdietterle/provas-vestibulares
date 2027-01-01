@@ -255,6 +255,14 @@ class ExamQuestion(Base):
     question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), nullable=False)
     order: Mapped[int] = mapped_column(Integer, default=0)
     points: Mapped[float] = mapped_column(default=1.0)
+    # Snapshot dos dados da questão no momento da adição à prova
+    # Garante que edições posteriores na questão não afetem provas já criadas
+    snapshot_statement: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_question_type: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    snapshot_difficulty: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    snapshot_criteria: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_image_base64: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    snapshot_options: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
     exam: Mapped["Exam"] = relationship(back_populates="exam_questions")
     question: Mapped["Question"] = relationship(back_populates="exam_questions")
