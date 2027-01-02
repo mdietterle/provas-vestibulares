@@ -43,7 +43,7 @@ function StartSimuladoModal({
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
-        <h2 className="text-lg font-bold text-[prova-ink-900] mb-1">Simulado {type.label}</h2>
+        <h2 className="text-lg font-bold text-prova-ink-900 mb-1">Simulado {type.label}</h2>
         <p className="text-sm text-prova-surface-soft0 mb-5">Escolha a matéria e a quantidade de questões.</p>
 
         <div className="space-y-4">
@@ -97,7 +97,7 @@ function StartSimuladoModal({
 }
 
 function ScoreBadge({ score }: { score: number | null }) {
-  if (score === null) return <span className="text-sm text-[prova-ink-500]">—</span>
+  if (score === null) return <span className="text-sm text-prova-ink-500">—</span>
   const color = score >= 70 ? 'prova-success' : score >= 50 ? 'prova-amber-600' : 'prova-danger'
   return (
     <span className="text-sm font-bold" style={{ color }}>
@@ -169,8 +169,8 @@ export default function SimuladoPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-[prova-ink-900]">Simulados</h1>
-        <p className="text-sm text-[prova-ink-500] mt-1">
+        <h1 className="text-2xl font-bold text-prova-ink-900">Simulados</h1>
+        <p className="text-sm text-prova-ink-500 mt-1">
           {/* TODO: Contradiction — landing/FAQ say "simulados ilimitados"; backend enforces 1/day. Using permissive text until product decides. */}
           Pratique com questões reais dos principais vestibulares. Simulados ilimitados, corrigidos por IA.
         </p>
@@ -191,10 +191,10 @@ export default function SimuladoPage() {
             </svg>
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold text-[prova-ink-500] dark:text-blue-300">
+            <p className="text-sm font-semibold text-prova-ink-500 dark:text-blue-300">
               {today.status === 'done' ? 'Simulado de hoje concluído' : today.status === 'correcting' ? 'Simulado em correção' : 'Simulado de hoje em andamento'}
             </p>
-            <p className="text-xs text-[prova-primary] dark:text-prova-primary-soft mt-0.5">
+            <p className="text-xs text-prova-primary dark:text-prova-primary-soft mt-0.5">
               Tipo: {EXAM_TYPE_LABEL[today.exam_type || ''] || today.exam_type}
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function SimuladoPage() {
       {/* Create new simulado */}
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-          <h2 className="text-base font-semibold text-[prova-ink-900]">
+          <h2 className="text-base font-semibold text-prova-ink-900">
             {canCreate ? 'Escolha o tipo de simulado' : 'Simulado de hoje já realizado'}
           </h2>
           {canCreate && (
@@ -219,7 +219,7 @@ export default function SimuladoPage() {
               placeholder="Buscar por vestibular..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="border border-[prova-line] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500 w-full sm:w-64"
+              className="border border-prova-line rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-prova-ink-500 w-full sm:w-64"
             />
           )}
         </div>
@@ -231,7 +231,7 @@ export default function SimuladoPage() {
 
             return (
               <div key={region}>
-                <h3 className="text-[11px] font-bold text-[prova-ink-500] uppercase tracking-widest mb-3 border-b border-[prova-line] pb-1">
+                <h3 className="text-[11px] font-bold text-prova-ink-500 uppercase tracking-widest mb-3 border-b border-prova-line pb-1">
                   {region}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -242,15 +242,15 @@ export default function SimuladoPage() {
                       disabled={!canCreate}
                       className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-left transition-all ${
                         canCreate
-                          ? 'border-[prova-line] hover:border-[prova-ink-500] hover:bg-[prova-ink-500] hover:shadow-sm bg-white'
-                          : 'border-[prova-line] opacity-60 cursor-not-allowed bg-prova-surface-soft'
+                          ? 'border-prova-line hover:border-prova-ink-500 hover:bg-prova-ink-500 hover:shadow-sm bg-white'
+                          : 'border-prova-line opacity-60 cursor-not-allowed bg-prova-surface-soft'
                       }`}
                     >
                       <div
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ background: type.gradient }}
                       />
-                      <span className="text-sm font-semibold text-[prova-ink-900] truncate" title={type.label}>
+                      <span className="text-sm font-semibold text-prova-ink-900 truncate" title={type.label}>
                         {type.label}
                       </span>
                     </button>
@@ -260,7 +260,7 @@ export default function SimuladoPage() {
             )
           })}
           {filteredExams.length === 0 && (
-            <div className="py-8 text-center text-sm text-[prova-ink-500]">
+            <div className="py-8 text-center text-sm text-prova-ink-500">
               Nenhum vestibular encontrado para "{search}".
             </div>
           )}
@@ -270,7 +270,7 @@ export default function SimuladoPage() {
       {/* History */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-[prova-ink-900]">Histórico de simulados</h2>
+          <h2 className="text-base font-semibold text-prova-ink-900">Histórico de simulados</h2>
           <button
             onClick={() => navigate('/painel/simulados/dashboard')}
             className="text-sm text-prova-ink-500 font-semibold hover:underline"
@@ -286,35 +286,35 @@ export default function SimuladoPage() {
             ))}
           </div>
         ) : history.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[prova-primary-soft] p-10 text-center">
-            <svg className="w-10 h-10 text-[prova-primary-soft] dark:text-[prova-ink-500] mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <div className="rounded-xl border border-dashed border-prova-primary-soft p-10 text-center">
+            <svg className="w-10 h-10 text-prova-primary-soft dark:text-prova-ink-500 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <p className="text-sm text-[prova-ink-500]">Nenhum simulado realizado ainda.</p>
+            <p className="text-sm text-prova-ink-500">Nenhum simulado realizado ainda.</p>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-[prova-line] overflow-x-auto">
+          <div className="bg-white rounded-xl border border-prova-line overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[prova-line]">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Tipo</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Data</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Questões</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Status</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-[prova-ink-500] uppercase tracking-wide">Nota</th>
+                <tr className="border-b border-prova-line">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">Tipo</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">Data</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">Questões</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">Status</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-prova-ink-500 uppercase tracking-wide">Nota</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[prova-line]">
+              <tbody className="divide-y divide-prova-line">
                 {history.map(s => (
-                  <tr key={s.id} className="hover:bg-[prova-surface-soft] transition-colors">
-                    <td className="px-4 py-3 font-semibold text-[prova-ink-900]">
+                  <tr key={s.id} className="hover:bg-prova-surface-soft transition-colors">
+                    <td className="px-4 py-3 font-semibold text-prova-ink-900">
                       {EXAM_TYPE_LABEL[s.exam_type] || s.exam_type}
                     </td>
-                    <td className="px-4 py-3 text-[prova-ink-700]">
+                    <td className="px-4 py-3 text-prova-ink-700">
                       {new Date(s.created_at).toLocaleDateString('pt-BR')}
                     </td>
-                    <td className="px-4 py-3 text-[prova-ink-700]">{s.question_count}</td>
+                    <td className="px-4 py-3 text-prova-ink-700">{s.question_count}</td>
                     <td className="px-4 py-3">
                       <span
                         className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold text-white"
