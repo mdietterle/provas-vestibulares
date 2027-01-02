@@ -757,7 +757,7 @@ export default function SimuladoExamPage() {
       {isPending && (() => {
         const isLast = currentIndex === total - 1
         return (
-          <div className="sticky bottom-6 flex gap-2">
+          <div className="flex gap-2 pb-12 pt-6">
             <button
               onClick={handlePrev}
               disabled={submitting || currentIndex === 0}
@@ -769,7 +769,7 @@ export default function SimuladoExamPage() {
               onClick={handleNext}
               disabled={submitting}
               className="flex-1 py-4 rounded-xl text-white font-bold text-base transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: 'linear-gradient(135deg, prova-ink-700 0%, prova-ink-500 100%)' }}
+              style={{ background: 'linear-gradient(135deg, var(--color-prova-ink-700) 0%, var(--color-prova-ink-500) 100%)' }}
             >
               {submitting ? (
                 <span className="flex items-center justify-center gap-2">
